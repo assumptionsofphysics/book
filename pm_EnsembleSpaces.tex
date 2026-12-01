@@ -1484,7 +1484,7 @@ We may want to extend the notion of separate decomposability to orthogonal decom
 
 \section{Affine combinations and vector space embedding}
 
-In this section we will see how the bounds of entropy constrain ensemble spaces to embed into vector spaces. Moreover, the ensemble space must be bounded along any direction. In other words, the existence of an entropy rules out physically pathological cases that a convex space may otherwise allow.
+In this section we will see how the bounds of entropy constrain ensemble spaces to embed into vector spaces. In other words, the existence of an entropy rules out physically pathological cases that a convex space may otherwise allow.
 
 %First of all, the bounds make it possible to define a unique inverse for statistical mixture. This allows us to define affine combinations, and to show that the ensemble space is embedded into a vector space. Lastly, the bounds will force this embedding to be into a subset of a bounded set of the vector space.
 
@@ -1843,21 +1843,19 @@ We should note that this construction is provisional as it assumes the origin of
 	\end{proof}
 	
 	\begin{defn}
-		Given an internal point $\ens[a]$, the \textbf{natural embedding} of $\Ens$ into $V_{\ens[a]}$ is the map $\iota_{\ens[a]} : \Ens \hookrightarrow V_{\ens[a]}$, defined as $\iota_{\ens[a]}(\ens) \to [1(\ens - \ens[a])]$, that maps each ensemble to its difference from $\ens[a]$.
+		Given an internal point $\ens[a]$, the \textbf{affine embedding} of $\Ens$ into $V_{\ens[a]}$ is the map $\iota_{\ens[a]} : \Ens \hookrightarrow V_{\ens[a]}$, defined as $\iota_{\ens[a]}(\ens) \to [1(\ens - \ens[a])]$, that maps each ensemble to its difference from $\ens[a]$.
 	\end{defn}
 	
 	\begin{coro}
-		The natural embedding of $\Ens$ into $V_{\ens[a]}$  is injective.
+		The affine embedding of $\Ens$ into $V_{\ens[a]}$  is injective.
 	\end{coro}
 	
 	\begin{proof}
 		In each equivalence class, there is at most one element with coefficient one. Therefore the mapping is injective.
 	\end{proof}
 	
-	%TODO: review the term natural embedding to specify that it an affine embedding
-	
 	\begin{coro}
-		The natural embedding of $\Ens$ into $V_{\ens[a]}$ preserves affine combinations. That is, $\iota\left(\sum_{i=1}^n r_i \ens_i \right) = \sum_{i=1}^n r_i \iota(\ens_i)$.
+		The affine embedding of $\Ens$ into $V_{\ens[a]}$ preserves affine combinations. That is, $\iota\left(\sum_{i=1}^n r_i \ens_i \right) = \sum_{i=1}^n r_i \iota(\ens_i)$.
 	\end{coro}
 	
 	\begin{proof}
@@ -1879,13 +1877,11 @@ We should note that this construction is provisional as it assumes the origin of
 	\end{prop}
 	
 	\begin{proof}
-		Note that the natural embeddings of $\Ens$ in $V_{\ens[a]}$ and $V_{\ens[b]}$ are invertible onto their images, and therefore they give an affine map between $V_{\ens[a]}$ and $V_{\ens[b]}$. That is, $r(\ens[c] - \ens[b]) \mapsto r(\ens[c]-\ens[a])$ is an affine map. Moreover, $r(\ens[c] - \ens[b]) \mapsto r(\ens[c]-\ens[a]) + v$ will be an affine map for any $v \in V_{\ens[a]}$. An affine map is linear if and only if it maps the zero vector to the zero vector. Note that $r(\ens[b] - \ens[b])$ is the zero vector for $V_{\ens[b]}$, which means the above map is affine if and only if $r(\ens[b] - \ens[b]) \mapsto r(\ens[a] - \ens[a]) \sim r(\ens[b]-\ens[a]) - r (\ens[b]-\ens[a])$ and therefore $v = -r(\ens[b]-\ens[a])$.
+		Note that the affine embeddings of $\Ens$ in $V_{\ens[a]}$ and $V_{\ens[b]}$ are invertible onto their images, and therefore they give an affine map between $V_{\ens[a]}$ and $V_{\ens[b]}$. That is, $r(\ens[c] - \ens[b]) \mapsto r(\ens[c]-\ens[a])$ is an affine map. Moreover, $r(\ens[c] - \ens[b]) \mapsto r(\ens[c]-\ens[a]) + v$ will be an affine map for any $v \in V_{\ens[a]}$. An affine map is linear if and only if it maps the zero vector to the zero vector. Note that $r(\ens[b] - \ens[b])$ is the zero vector for $V_{\ens[b]}$, which means the above map is affine if and only if $r(\ens[b] - \ens[b]) \mapsto r(\ens[a] - \ens[a]) \sim r(\ens[b]-\ens[a]) - r (\ens[b]-\ens[a])$ and therefore $v = -r(\ens[b]-\ens[a])$.
 	\end{proof}
 \end{mathSection}
 
-We leave open whether the ensemble space embeds continuously in a topological vector space, and whether the topological vector space would have to be locally convex. The first step would be to check whether this is true in the finite-dimensional case.
-
-TODO: update this paragraph with new insights
+The above construction has to be considered provisional as it is only guaranteed to work in finite dimension. In infinite dimension, in fact, internal points may not exist.
 
 \begin{mathSection}
 	\begin{remark}
@@ -1930,13 +1926,9 @@ Intuitively, this tells us that we cannot have a mixture of two different elemen
 
 \subsection{Affine subsets and affine hull}
 
-TODO: review with Christine
-
 Since ensemble spaces embed in vector spaces, it is useful to define affine sets and affine hulls as closures over not only convex combinations but affine combinations. We can then relate these constructions to the intersection of subspaces of the embedding vector spaces with the ensemble space. This allows us to define affine basis and affine dimensionality of the ensemble space in a way that they map to the usual notions of basis and dimensionality in vector spaces.
 
 A set is affine if it allows all possible finite affine combinations. To extend this to the infinite case we use the topology. A set is closed and affine if it includes all limits of finite affine combinations. Note that we have not yet defined infinite affine combinations, which is left as an open problem.
-
-TODO: create open problem for infinite affine combinations; if the limit of finite affine combinations exists, does it also exist the limit of the convex combinations used to define the finite affine combinations?
 
 \begin{mathSection}
 	\begin{defn}
@@ -2070,15 +2062,13 @@ In general, the closure of an affine set is not an affine set. This would be tru
 
 Having defined the affine hull, we can now define the notion of algebraic interior, exterior and boundary relative to a set and its affine hull. Intuitively, given a set $A \subseteq \Ens$, its algebraic interior includes all those points from which we can move in any direction within the set. Its algebraic exterior, instead, consists of all those points that have a finite region that separates them from $A$. Finally, the algebraic boundary consists of all the points that sit in the middle.
 
-TODO: change algebraic exterior point to external point
-
 \begin{mathSection}
 \begin{defn}
 	Let $A \subseteq \Ens$ be a subset of an ensemble space. An ensemble $\ens \in A$ is an \textbf{internal point relative to $A$} if for every $\ens[a] \in \ahull(A)$ there exists $\epsilon > 0$ such that the affine combination $r\ens[a] + \bar{r}\ens$ exists and belongs to $A$ for every $r \in (-\epsilon,\epsilon)$. The \textbf{relative algebraic interior} of $A$, noted $I_A$, is the set of all internal points relative to $A$.
 	
-	An ensemble $\ens \in \ahull(A)\setminus A$ is an \textbf{exterior point relative to $A$} if for every $\ens[a] \in \ahull(A)$ there exists $\epsilon > 0$ such that, for every $r \in (-\epsilon,\epsilon)$, the affine combination $r\ens[a] + \bar{r}\ens$ does not belong to $A$ whenever it exists. The \textbf{relative algebraic exterior} of $A$, noted $E_A$, is the set of all exterior points relative to $A$.
+	An ensemble $\ens \in \ahull(A)\setminus A$ is an \textbf{external point relative to $A$} if for every $\ens[a] \in \ahull(A)$ there exists $\epsilon > 0$ such that, for every $r \in (-\epsilon,\epsilon)$, the affine combination $r\ens[a] + \bar{r}\ens$ does not belong to $A$ whenever it exists. The \textbf{relative algebraic exterior} of $A$, noted $E_A$, is the set of all external points relative to $A$.
 	
-	An ensemble $\ens \in \ahull(A)$ is a \textbf{boundary point relative to $A$} if it is neither internal nor exterior relative to $A$. The \textbf{relative algebraic boundary} of $A$, noted $B_A$, is the set of all boundary points relative to $A$. That is, $B_A = \ahull(A)\setminus(I_A\cup E_A)$.
+	An ensemble $\ens \in \ahull(A)$ is a \textbf{boundary point relative to $A$} if it is neither internal nor external relative to $A$. The \textbf{relative algebraic boundary} of $A$, noted $B_A$, is the set of all boundary points relative to $A$. That is, $B_A = \ahull(A)\setminus(I_A\cup E_A)$.
 \end{defn}
 \end{mathSection}
 
@@ -2097,7 +2087,6 @@ Most notably, many key results about vector space bases are true for affine base
 
 \begin{remark}
 	We use the affine hull to match the standard definitions in a vector space. In the infinite case, however, there may be a need for another definition that uses the closed affine hull.
-	TODO: is this needed?
 \end{remark}
 
 \begin{thrm}
@@ -2149,6 +2138,18 @@ Most notably, many key results about vector space bases are true for affine base
 \begin{defn}
 	The \textbf{affine dimension} of an ensemble space is the cardinality of any affine basis minus one. That is, $\dim(\Ens) = |\mathcal{B}|-1$ where $\mathcal{B} \subseteq \Ens$ is an affine basis of $\Ens$.
 \end{defn}
+
+\begin{defn}
+	A \textbf{line} $L \subseteq \Ens$ is a one-dimensional affine subset of $\Ens$.
+\end{defn}
+
+\begin{prop}
+	Given two distinct $\ens[a], \ens[b] \in \Ens$, there is only one line that contains them.
+\end{prop}
+
+\begin{proof}
+	The affine hull $\ahull(\{\ens[a],\ens[b]\})$ is one-dimensional. Any line containing both ensembles has $\{\ens[a],\ens[b]\}$ as an affine basis and therefore equals this affine hull.
+\end{proof}
 \end{mathSection}
 
 We can also see that affine independence and affine hull in ensemble spaces are related to the notions of linear independence and linear span, respectively, in the embedding vector spaces.
@@ -2252,7 +2253,7 @@ With a notion of dimension, we should be able to show that, in finite dimension,
 \end{proof}
 
 \begin{coro}
-	For every finite-dimensional ensemble space $\Ens$, there exists a natural embedding $\iota_{\ens[a]} : \Ens \to V_{\ens[a]}$ where $\ens[a]$ is an internal point.
+	For every finite-dimensional ensemble space $\Ens$, there exists an affine embedding $\iota_{\ens[a]} : \Ens \to V_{\ens[a]}$ where $\ens[a]$ is an internal point.
 \end{coro}
 
 \begin{conj}
@@ -2261,11 +2262,9 @@ With a notion of dimension, we should be able to show that, in finite dimension,
 
 Lastly, with the notion of affine independence we can define the notion of simplex, which is going to be useful to characterize classical ensemble spaces.
 
-TODO: show that the boundary is actually the algebraic boundary
-
 \begin{mathSection}
 \begin{defn}
-	A \textbf{simplex} $\Delta \subseteq \Ens$ is a polytope that can be generated by affinely independent ensembles. That is, there exists a finite non-empty set $A = \{\ens[a]_1, \dots, \ens[a]_n\} \subseteq \Ens$ of affinely independent ensembles such that $\Delta = \hull(A)$. The \textbf{boundary} of a simplex is the set $B_\Delta=\bigcup_{i=1}^{n} \hull(A\setminus\{\ens[a]_i\})$.
+	A \textbf{simplex} $\Delta \subseteq \Ens$ is a polytope that can be generated by affinely independent ensembles. That is, there exists a finite non-empty set $A = \{\ens[a]_1, \dots, \ens[a]_n\} \subseteq \Ens$ of affinely independent ensembles such that $\Delta = \hull(A)$.
 \end{defn}
 
 \begin{coro}
@@ -2274,6 +2273,20 @@ TODO: show that the boundary is actually the algebraic boundary
 
 \begin{proof}
 	A simplex $\Delta$ is a polytope and is therefore compact. Its boundary $B_{\Delta}$ is either empty or it is the union of finitely many simplexes, which are compact sets. Therefore $B_{\Delta}$ is compact.
+\end{proof}
+
+\begin{prop}
+	Given a simplex $\Delta \subseteq \Ens$, $B_\Delta=\bigcup_{i=1}^{n} \hull(A\setminus\{\ens[a]_i\})$. Moreover, $I_{\Delta} = \Delta \setminus B_{\Delta}$ and $E_{\Delta} = \ahull(\Delta) \setminus \Delta$.
+\end{prop}
+
+\begin{proof}
+	Write $\Delta = \hull(A) = \hull(\{\ens[a]_1, \ldots, \ens[a]_n\}\})$, where $A$ is affinely independent. Firstly, we show $\bigcup_{i=1}^{n} \hull(A\setminus\{\ens[a]_i\}) \subseteq B_\Delta$. Suppose $\ens[e] \in \bigcup_{i=1}^{n} \hull(A\setminus\{\ens[a]_i\})$. That is, $\ens[e] = \sum_{i=1}^n p_i\ens[a]_i$ where $p_j = 0$ for some $j \in [1,n]$. Denote $\ens[c] = \sum_{i=1}^n \frac{1}{n}\ens[a]_i$. For any $r \in (0,1)$, $r\ens[c] + \bar{r}\ens[e] \in \Delta$ by convexity of $\Delta$. For all $r < 0$, the affine combination $r\ens[c] + \bar{r}\ens[e]$ either does not exist, or falls outside $\Delta$. That is, if $r\ens[c] + \bar{r}\ens[e]$ exists, then the affine coefficient of $\ens[a]_j$ is $\frac{r}{n} + \bar{r}p_j < 0$. Therefore, $\ens[e]$ must be a boundary point relative to $\Delta$.
+	
+	Now we show $\Delta \setminus B_{\Delta} \subseteq I_{\Delta}$. If $\ens[e] \in \Delta \setminus \left(\bigcup_{i=1}^{n} \hull(A\setminus\{\ens[a]_i\})\right)$, then $\ens[e] = \sum_{i=1}^n p_i\ens[a]_i$ where each $p_i \in (0,1)$. Suppose $\ens[a] = \sum_{i=1}^n r_i\ens[a]_i \in \ahull(\Delta)$. Then there exists $\epsilon > 0$ such that if $r \in (-\epsilon, \epsilon)$, all affine coefficients of $r\ens[a] + \bar{r}\ens[e] = \sum_{i=1}^n (rr_i + \bar{r}p_i)\ens[a]_i$ are positive. As a result, $r\ens[a] + \bar{r}\ens[e] \in \Delta$, so $\ens[e]$ is a internal point relative to $\Delta$.
+	
+	Finally, we demonstrate $\ahull(\Delta) \setminus \Delta \subseteq E_{\Delta}$. Suppose $\ens[e] = \sum_{i=1}^n \lambda_i\ens[a]_i \in \ahull(\Delta) \setminus \Delta$, and let $\ens[a] = \sum_{i=1}^n r_i\ens[a]_i \in \ahull(\Delta)$. Since $\ens[e] \in \ahull(\Delta) \setminus \Delta$, $\lambda_j < 0$ for some $j \in [1,n]$. Then there exists $\epsilon > 0$ such that for all $r \in (-\epsilon, \epsilon)$, $rr_j + \bar{r}\lambda_j < 0$. Thus, if $r\ens[a] + \bar{r}\ens[e]$ exists, then $r\ens[a] + \bar{r}\ens[e] = \sum_{i=1}^n (rr_i + \bar{r}\lambda_i)\ens[a]_i \notin \Delta$. Hence, $\ens[e]$ is an external point relative to $\Delta$.
+	
+	Since we partitioned $\ahull(\Delta)$ into these three sets, the equalities follow because $I_{\Delta}$, $E_{\Delta}$, and $B_{\Delta}$ are disjoint.
 \end{proof}
 \end{mathSection}
 
@@ -2286,182 +2299,6 @@ It would be interesting to have equivalent characterizations for simplexes in fi
 \begin{conj}\label{em-es-conjChoquetSimplexMonodecomposable}
 	A Choquet simplex is monodecomposable.
 \end{conj}
-
-\subsection{Boundedness of lines}
-
-Another constraint that the entropy imposes is that the ensemble space is bounded along every direction. That is, if we take two ensembles, these will identify an affine line in the embedding vector space that will, at some point, exit the ensemble space in both directions.
-
-\begin{figure}[h]
-	\centering
-	\begin{tikzpicture}
-		%\draw [help lines] (0,0) grid (10,3);
-		\coordinate (O) at (1, 1);
-		\coordinate (x) at (0, 0);
-		\coordinate (y) at (3, 1);
-		\coordinate (z) at (1, 3);
-		
-		\node[below left] at (z) {$V_{\ens}$};
-		\node[above] at (2,2.6) {$\Ens$};
-		\node[below right] at (O) {$\ens$};
-		
-		\draw[-] (O) -- (x);
-		\draw[-] (O) -- (y);
-		\draw[-] (O) -- (z);
-		
-		\draw[-, thick] plot [smooth cycle] coordinates {(0.5,1.5)(1.5,0.3)(2.7,1)(2.6,2.5)(1,2.5)};
-		
-		\draw[dashed] (2, 2) -- (3, 2.5);
-		\draw[-, thick] (1.5, 1.75) -- (2, 2) node[below] {$b$};
-		\draw[dashed] (0.4,1.2) -- (1.5, 1.75) node[below] {$a$};
-	\end{tikzpicture}
-	%\includegraphics[width=0.4\textwidth]{tempimages/BoundedEnsembleSpace.jpg}
-	\caption{$\Ens$ is the ensemble space and $V_{\ens}$ is the embedding vector space with origin $\ens$. Any affine line, like the dashed one in the picture, will intersect $\Ens$ over a finite range limited by the two elements $a$ and $b$ of the vector space (but not necessarily of the ensemble space).}
-\end{figure}
-
-The proof proceeds as follows. Suppose we take three points and assign them an entropy value consistent with the entropic bounds: can we always pick an entropy value that satisfies the bounds for any subsequent point in a given direction? The answer is negative and figure \ref{pm-es-directionallyBound} represents the problem pictorially. On the horizontal axis we can imagine all the ensembles over a line, and on the vertical axis their entropy. We fix the entropy for the origin, the blue and the red point. What are the values for the next point, the green one, that satisfy the entropy bounds? Because of strict concavity, the green point must remain below the blue line. The green line represents the upper bound for the blue point, which means the green point must be above the purple line. If we go far enough, the blue and purple line meet, leaving no possible value for the entropy.
-
-\begin{figure}[H]
-	\centering
-	\begin{tikzpicture}
-		%\draw [help lines] (0,0) grid (4,4);
-		\def\ax{0}
-		\def\bx{1.9}
-		\def\cx{3.8}
-		\def\dx{5.7}
-		
-		\def\aS{0}
-		\def\bS{1}
-		\def\cS{1.5}
-		\def\dS{1.55}
-		
-		\def\xmin{-1}
-		\def\xmax{21.5}
-		
-		\begin{axis}[
-			height=5.5cm,
-			width=14cm,
-			axis lines=middle,
-			ylabel={$S$},
-			xlabel={$x$},
-			xlabel style={below left},
-			xmin=\xmin,xmax=\xmax,
-			ymin=-0.5,ymax=8.5
-			]
-			\addplot[only marks, black] coordinates { (\ax,\aS) };
-			\addplot[only marks, blue!75!black] coordinates { (\bx,\bS) };
-			\addplot[only marks, red!75!black] coordinates { (\cx,\cS) };
-			\addplot[only marks, green!75!black] coordinates { (\dx,\dS) };
-			\addplot[blue!75!black,samples=10,domain=\xmin:\xmax]{(x - \bx)/(\cx - \bx)*(\cS - \bS) + \bS};
-			\addplot[green!75!black,samples=50,domain=0:\dx]{-(x/\dx) * ln((x/\dx))/ln 2 - (1-(x/\dx)) * ln(1-(x/\dx))/ln 2 + x / \dx * \dS};
-			\addplot[blue!60!red,samples=300,domain=\bx:\xmax]{x/\bx*(\bS-(-(\bx/x) * ln((\bx/x))/ln 2 - (1-(\bx/x)) * ln(1-(\bx/x))/ln 2))};
-		\end{axis}
-	\end{tikzpicture}
-	%\includegraphics[width=0.7\textwidth]{tempimages/BoundsFromEntropy.png}
-	\caption{Visual representation of the bounds. See proof for details.}\label{pm-es-directionallyBound}
-\end{figure}
-
-\begin{mathSection}
-\begin{defn}
-	A \textbf{line} $A \subseteq \Ens$ is a maximal convex subset such that for any three elements one can be expressed as a mixture of the other two. That is, for all distinct $\ens_1, \ens_2, \ens_3 \in A$ there exists a permutation $\sigma : \{1,2,3\} \to \{1,2,3\}$ and $p \in (0,1)$ such that $\ens_{\sigma(1)} = p \ens_{\sigma(2)} + \bar{p} \ens_{\sigma(3)}$.
-\end{defn}
-
-%TODO: line can also be defined as a one-dimensional affine set
-
-\begin{prop}
-	Given two distinct $\ens[a], \ens[b] \in \Ens$, there is only one line that contains them.
-\end{prop}
-
-\begin{proof}
-	Since an ensemble space embeds into a vector space, given two distinct ensembles there is only one affine line that connects them. A line is the intersection of the affine line with the ensemble space.
-\end{proof}
-
-\begin{thrm}[Lines are bounded]
-	Let $A \subseteq \Ens$ be a line. Then we can find a bounded interval $V \subset \mathbb{R}$ and an invertible function $f : A \to V$ such that $f(p \ens[a] + \bar{p} \ens[b]) = p f(\ens[a]) + \bar{p} f(\ens[b])$ for all $\ens[a], \ens[b] \in A$.
-\end{thrm}
-
-\begin{proof}
-	Let $A \subseteq \Ens$ be a line. Pick $\ens_0, \ens_1 \in A$. For any $\ens[a] \in A$, we can write it as an affine combination of $\ens_0$ and  $\ens_1$. That is, $\ens[a] = \bar{x}\ens_0 + x\ens_1$ where $x \in \mathbb{R}$. Note that $\ens[a]$ uniquely determines $x$. Therefore we can define $f(\ens[a]) \mapsto x$, and it will be an invertible function.
-	
-	We can verify that, given $\ens[a], \ens[b] \in A$, we have
-	\begin{equation}
-		\begin{aligned}
-			f(p\ens[a] + \bar{p} \ens[b]) &= f(p\bar{x}_a \ens_0 + px_a \ens_1 + \bar{p}\bar{x}_b \ens_0 + \bar{p}x_b \ens_1) = f((p\bar{x}_a + \bar{p}\bar{x}_b) \ens_0 + (px_a + \bar{p}x_b) \ens_1) \\
-			&= px_a + \bar{p}x_b = pf(\ens[a]) + \bar{p}f(\ens[b]).
-		\end{aligned}
-	\end{equation}
-	
-	We are going to show that the image $V=f(A)$ must be a bounded set, or it would eventually violate the entropy bounds. Given a value $x \in V$, there will be an entropy value $S(f^{-1}(x))$ which we can write as a function of the real value $S(x)$. This function will need to satisfy continuity, strict concavity and the upper variability bound.
-
-	We are going to show that the function $S(x)$ cannot extend to plus infinity. The same argument can be applied by symmetry for minus infinity. We are going to assume that $S(0) = 0$ without loss of generality. If $S$ is not defined at zero, or if the value is different, we can apply a translation on the argument or on the value, which will not affect the concavity of the function.
-	
-	Let $0 < a < b \in V$ be two distinct values, with $S(a)$ and $S(b)$ their respective entropies. We are going to show that if we pick a $c > b$ sufficiently large, we are not going to find a value for $S(c)$ that satisfies the bounds. In the picture, we have the three points, $a$ in blue, $b$ in red, $c$ in green. The horizontal axis represents the value, the position of the ensemble along the affine line, while the vertical axis represents the entropy. Consider the points $a$, $b$ and $c$. Since the entropy is strictly concave, $c$ must be placed under the blue line which represents an upper bound on $S(c)$. Now consider $0$, $a$ and $c$. Since $a$ is a mixture of $0$ and $c$, $S(a)$ will need to satisfy the upper bound given by $S(0)$ and $S(c)$. In the diagram, the green line represents the upper bound on $S(a)$ for the specific choice of $c$ and $S(c)$. Since $a$ and $S(a)$ are fixed, this puts a lower bound on $S(c)$, which is represented by the purple curve. That is, the purple curve represents the minimum value we have to assign to $S(c)$ such that $S(a)$ still satisfies the upper bound between $0$ and $c$. As the picture shows, the two bounds meet at some point and cannot both be satisfied.
-	
-	From strict concavity, noting that $\frac{c-b}{c-a} + \frac{b-a}{c-a} = 1$, we have:
-	\begin{equation}
-		\begin{aligned}
-			S(b) &= S\left(\frac{c-b}{c-a} a + \frac{b-a}{c-a} c\right) > \frac{c-b}{c-a} S(a) + \frac{b-a}{c-a} S(c)\\
-			(b-a)S(c) &< (c-a) S(b) - (c-b) S(a) = (c-a) S(b) - (c-a) S(a) + (b-a) S(a) \\
-			S(c) &< \frac{S(b) - S(a)}{(b-a)} (c-a) + S(a) \\
-		\end{aligned}
-	\end{equation}
-	
-	From the upper bound, noting that $\frac{c-a}{c} + \frac{a}{c} = 1$ and recalling we assumed $S(0) = 0$, we have:
-	\begin{equation}
-		\begin{aligned}
-			S(a) &= S\left(\frac{c-a}{c} 0 + \frac{a}{c} c\right) \leq I\left(\frac{c-a}{c}, \frac{a}{c}\right) + \frac{c-a}{c} S(0) +\frac{a}{c} S(c) \\
-			\frac{a}{c} S(c) &\geq S(a) - I\left(\frac{c-a}{c}, \frac{a}{c}\right) \\
-			S(c) &\geq \frac{c}{a} \left[ S(a) - I\left(\frac{c-a}{c}, \frac{a}{c}\right) \right]
-		\end{aligned}
-	\end{equation}
-	
-	Combining the bounds, we have:
-	\begin{equation}
-		\begin{aligned}
-			\frac{S(b) - S(a)}{(b-a)} (c-a) + S(a) &> \frac{c}{a} \left[ S(a) - I\left(\frac{c-a}{c}, \frac{a}{c}\right) \right] \\
-			(c-a) S(b) - (c-a)S(a) + (b-a) S(a) &> \frac{c(b-a)}{a} S(a) - \frac{c(b-a)}{a} I\left(\frac{c-a}{c}, \frac{a}{c}\right) \\
-			a (c-a) S(b) - a(c-b) S(a) &> c(b-a)S(a) - c(b-a) I\left(\frac{c-a}{c}, \frac{a}{c}\right) \\
-			a (c-a) S(b) + (-ac +ab -bc +ac) S(a) &> - c(b-a) I\left(\frac{c-a}{c}, \frac{a}{c}\right) \\
-			a (c-a) S(b) -b (c-a) S(a) &> - c(b-a) I\left(\frac{c-a}{c}, \frac{a}{c}\right) \\
-			a  S(b) - b S(a) &> - \frac{c(b-a)}{(c-a)} I\left(\frac{c-a}{c}, \frac{a}{c}\right) \\
-		\end{aligned}
-	\end{equation}
-	
-	Since $b > a$, $c > a$ and $I(p,\bar{p}) > 0$ for all $p \in (0,1)$, the right hand side of the inequality is always negative. As $c$ increases, the right hand side will go to zero, since $\lim\limits_{c\to \infty}\frac{c(b-a)}{c-a} = b-a$ and $\lim\limits_{c\to \infty} I\left(\frac{c-a}{c}, \frac{a}{c}\right) = I(1,0) = 0$. The left hand side is a constant. If the constant is positive, the inequality is always satisfied. If it is negative, it will not be satisfied for all $c$.
-	
-	From strict concavity, noting that $\frac{b-a}{b} + \frac{a}{b} = 1$, we have
-	\begin{equation}
-		\begin{aligned}
-			S(a) &= S\left(\frac{b-a}{b} 0 + \frac{a}{b} b\right) > \frac{b-a}{b} S(0) + \frac{a}{b} S(b) = \frac{a}{b} S(b)\\
-			b S(a) &> a S(b)  \\
-			0 &> a S(b) - b S(a)\\
-		\end{aligned}
-	\end{equation}
-	This shows that the left hand side of the previous inequality is negative, and therefore the bounds cannot be satisfied over the whole $\mathbb{R}$.
-	
-	This means that $V = f(A)$ must be bounded and therefore every line is a segment as embedded in the vector space.
-\end{proof}
-
-\begin{remark}
-	Note that this does not mean that, along each direction, the line is closed in the vector space. That is, it may not include the extreme points in the convex space. An open bounded interval, in fact, is still a convex space and we would be able to define an entropy on it.
-\end{remark}
-\end{mathSection}
-
-TODO: maybe re-express with new definition of bounded?
-
-Since every direction is bounded, recalling \ref{pm-es-convergenceToOneIsBoundedness}, we can show that $p_i \ens + \bar{p}_i \ens[a]_i \to \ens$ whenever $p_i \to 1$, provided that all $\ens[a]_i$ are on the same line.
-
-\begin{mathSection}
-	\begin{prop}
-		Let $L \subseteq \Ens$ be a line. Let $\ens \in L$ and $\ens[a]_i \in L$. Then $p_i \ens + \bar{p}_i \ens[a]_i \to \ens$ if $p_i \to 1$.
-	\end{prop}
-	
-	\begin{proof}
-		Pick $\ens[a] \in L$ such that $\ens[a] \neq \ens$. Then every $\ens[a]_i$ can be expressed as an affine combination $\ens[a]_i = r_i \ens + \bar{r}_i \ens[a]$. We have $p_i \ens + \bar{p}_i \ens[a]_i = p_i \ens + \bar{p}_i \left( r_i \ens + \bar{r}_i \ens[a] \right) = \left( p_i + \bar{p}_i r_i \right) \ens + \bar{p}_i\bar{r}_i \ens[a]$. Since the ensemble space is directionally bounded, the sequence $r_i$ is bounded from below and above. This means that $\bar{p}_i \to 0$ implies $p_i + \bar{p}_i r_i \to 1$ and $\bar{p}_i\bar{r}_i \to 0$. Therefore by continuity $\left( p_i + \bar{p}_i r_i \right) \ens + \bar{p}_i\bar{r}_i \ens[a] \to 1 \ens + 0 \ens[a] = \ens$.
-	\end{proof}
-\end{mathSection}
-This is not, however, enough to show that $\Ens$ is bounded. A set, in fact, could be bounded in every direction but still be unbounded as there is always a direction with a greater bound. That is, directional boundedness is a pointwise one-dimensional property, while boundedness around a point is a uniform property over all directions.
-
-In general, an ensemble space will not be bounded. Consider the space of Schwartz probability sequences. Since the topology is generated by semi-norms with no upper bound (with the exception of $|i^0 p_i|$), the whole space cannot be shrunk into any open neighborhood with bounded semi-norm with a finite mixing coefficient. Therefore, in general, ensemble spaces are not be bounded.
 
 \section{Entropic geometry}
 
@@ -2616,7 +2453,7 @@ Though the mixing entropy is not a distance function, we can find interesting bo
 	We have $MS(\ens[a],\ens[b]) \ge MS(\ens[a],p\ens[a]+\bar{p}\ens[b]) + MS(\ens[b],p\ens[a]+\bar{p}\ens[b])$. Since $MS(p\ens[a]+\bar{p}\ens[b],\ens[b]) \ge 0$ with equality holding if and only if $p=0$ or $\ens[a]=\ens[b]$, the result follows.
 \end{proof}
 
-\begin{prop}
+\begin{prop}\label{pm-es-mixingEntropyUniformBound}
 	Let $\ens[a], \ens[c] \in \Ens$ and $\ens[b] = p\ens[a] + \bar{p}\ens[c]$ with $p \in (0,1)$. Then $MS(\ens[a],\ens[b]) \leq \frac{1}{1+p}I\left(\frac{1+p}{2},\frac{1-p}{2}\right)$.
 \end{prop}
 
@@ -3154,7 +2991,7 @@ First we define the \textbf{fraction} of one element with respect to another. Fo
 	\end{prop}
 	
 	\begin{proof}
-		If $\ens = \ens[a]$, then $\fraction_{\ens}(\ens[a]) = 1$. Conversely, suppose $\fraction_{\ens}(\ens[a]) = 1$ and $\ens \neq \ens[a]$. By the definition of the supremum, we can find coefficients $p_i \in (0,1)$ tending to $1$ and ensembles $\ens[b]_i \in \Ens$ such that $\ens = p_i \ens[a] + \bar{p}_i \ens[b]_i$. All $\ens[b]_i$ lie on the bounded line through $\ens[a]$ and $\ens$. Therefore, by \ref{pm-es-convergenceToOneIsBoundedness}, $\ens = p_i \ens[a] + \bar{p}_i \ens[b]_i \to \ens[a]$.		Since $\Ens$ is Hausdorff by \ref{pm-es-Hausdorff}, the constant sequence at $\ens$ has a unique limit. Therefore $\ens = \ens[a]$, a contradiction.
+		If $\ens = \ens[a]$, then $\fraction_{\ens}(\ens[a]) = 1$. Conversely, suppose $\fraction_{\ens}(\ens[a]) = 1$ and $\ens \neq \ens[a]$. By the definition of the supremum, we can find coefficients $p_i \in (0,1)$ tending to $1$ and ensembles $\ens[b]_i \in \Ens$ such that $\ens = p_i \ens[a] + \bar{p}_i \ens[b]_i$. By \ref{pm-es-mixingEntropyUniformBound}, $0 \leq MS(\ens[a],\ens) \leq \frac{1}{1+p_i}I\left(\frac{1+p_i}{2},\frac{1-p_i}{2}\right)$. The right-hand side tends to zero as $p_i \to 1$, so $MS(\ens[a],\ens)=0$. Therefore $\ens=\ens[a]$, a contradiction.
 		
 		Note that $\ens[a]$ is a component of $\ens$ if we can write $\ens = \lambda \ens[a] + \bar{\lambda} \ens[b]$ for some $\lambda \in (0,1]$ and $\ens[b] \in \Ens$. In this case, $\fraction_{\ens}(\ens[a]) \geq \lambda > 0$. Conversely, if $\fraction_{\ens}(\ens[a]) > 0$ we can find $\lambda \in (0,\fraction_{\ens}(\ens[a])]$ such that $\ens = \lambda \ens[a] + \bar{\lambda} \ens[b]$ for some $\ens[b] \in \Ens$.
 	\end{proof}
@@ -3637,12 +3474,12 @@ In this section we show how the statistical quantities can be used to construct 
 \end{proof}
 
 \begin{prop}
-	Let $\Ens$ be an ensemble space and let $\ens[a]\in\Ens$ be an internal point. Equip the embedding vector space $V_{\ens[a]}$ with the topology generated by the seminorms induced by the statistical quantities. Then $V_{\ens[a]}$ is a locally convex topological vector space, and the natural embedding $\iota_{\ens[a]}:\Ens\to V_{\ens[a]}$ is continuous. If the statistical quantities separate ensembles, then $V_{\ens[a]}$ is Hausdorff.
+	Let $\Ens$ be an ensemble space and let $\ens[a]\in\Ens$ be an internal point. Equip the embedding vector space $V_{\ens[a]}$ with the topology generated by the seminorms induced by the statistical quantities. Then $V_{\ens[a]}$ is a locally convex topological vector space, and the affine embedding $\iota_{\ens[a]}:\Ens\to V_{\ens[a]}$ is continuous. If the statistical quantities separate ensembles, then $V_{\ens[a]}$ is Hausdorff.
 \end{prop}
 \begin{proof}
 	By the preceding proposition, each statistical quantity $F$ induces a seminorm $F_{\ens[a]}$ on $V_{\ens[a]}$. The topology generated by these seminorms makes addition and scalar multiplication continuous. Since finite intersections of seminorm balls form convex neighborhoods of zero, $V_{\ens[a]}$ is a locally convex topological vector space.
 	
-	To show continuity of the natural embedding, let $v=[r(\ens[b]-\ens[a])] \in V_{\ens[a]}$. For every statistical quantity $F$ and every $\ens \in \Ens$, we have
+	To show continuity of the affine embedding, let $v=[r(\ens[b]-\ens[a])] \in V_{\ens[a]}$. For every statistical quantity $F$ and every $\ens \in \Ens$, we have
 	\begin{equation}
 		\begin{aligned}
 			F_{\ens[a]}(\iota_{\ens[a]}(\ens)-v)
@@ -4009,7 +3846,7 @@ We now show that if we start with the mere notion of orthogonality defined from 
 
 \subsection{Separate and orthogonal subspaces}
 
-Since orthogonality and separateness are irreflexive symmetric relations, they will both give a lattice of subspaces. Here we present results and conjectures about these subspaces that we have yet to prove.
+Since orthogonality and separateness are irreflexive symmetric relations, they will both give a lattice of subspaces. Here we present some results about these subspaces.
 
 \begin{mathSection}
 \begin{defn}
@@ -4017,7 +3854,144 @@ Since orthogonality and separateness are irreflexive symmetric relations, they w
 \end{defn}
 \end{mathSection}
 
-We can further characterize the lattice of separate subspaces as a Boolean algebra. Since the lattice is already orthocomplemented, we just need to show that if two subspaces are disjoint, then one is a subset of the complement of the other. Each separate subspace contains all the components of its ensembles, so any component shared by ensembles from two subspaces must itself belong to both. Disjoint subspaces are therefore separate, which gives the lattice its Boolean structure.
+Currently, we are using all possible sets instead of restricting ourselves to Borel sets, which should be the better strategy. To do that, we still need to check whether the separate/orthogonal closure of a Borel set is a Borel set.
+
+In the classical case, since both orthogonality and separateness coincide with disjoint support, a subspace consists of all the probability distributions whose support is within a given set $U$. Two sets $U$ and $V$ will correspond to the same subspace if they differ by a measure zero subset (i.e. $\mu(U\Delta V)=0$).
+
+\begin{mathSection}
+	\begin{prop}
+		Let $\Ens$ be a discrete or continuous classical ensemble space over a sample space $X$. Then $A \subseteq \Ens$ is an $\ortho$-subspace if and only if there exists a measurable $U \subseteq X$ such that $A = \{ p \in \Ens \, | \, p(U) = 1\}$.
+	\end{prop}
+	
+	\begin{proof}
+		Let $A \subseteq \Ens$ be an $\ortho$-subspace. Since $L^1(X,\mu)$ is separable, choose a countable $L^1$-dense subset $D \subseteq A$ and let
+		\begin{equation}
+			U = \bigcup_{p \in D} \left\{x \in X \, \middle| \, \frac{dp}{d\mu}(x)>0\right\},
+		\end{equation}
+		where $\mu$ is the counting measure in the discrete case and the Liouville measure in the continuous case. Every $p \in D$ satisfies $p(U)=1$, so by $L^1$-continuity the same holds for every $p \in A$. Thus $\lambda \in A^{\ortho}$ if and only if $\lambda(U)=0$: the forward implication follows by countable additivity, and the reverse follows because every $p \in A$ is concentrated on $U$. Taking the orthogonal complement again gives $A = (A^{\ortho})^{\ortho} = \{p \in \Ens \, | \, p(U)=1\}$.
+		
+		Conversely, let $A = \{ p \in \Ens \, | \, p(U) = 1\}$ for some $U \subseteq X$. Then $A^{\ortho} = \{ p \in \Ens \, | \, p(U) = 0\}$. The orthogonal complement of the orthogonal complement will return $A$, which means $A = (A^{\ortho})^{\ortho}$ is a subspace.
+	\end{proof}
+\end{mathSection}
+
+In the quantum case, the orthogonality coincides with orthogonality in the Hilbert space, and therefore an $\ortho$-subspace coincides with the set of density operators supported by a given subspace.
+
+\begin{mathSection}
+	\begin{prop}
+		Let $\Ens$ be a quantum ensemble space over a Hilbert space $\mathcal{H}$. Then $A \subseteq \Ens$ is an $\ortho$-subspace if and only if there exists a closed subspace $U \subseteq \mathcal{H}$ with a corresponding projector $\mathbf{1}_{U}$ such that $A = \{ \rho \in \Ens \, | \, \tr[\mathbf{1}_{U} \, \rho] = 1\}$. 
+	\end{prop}
+	
+	\begin{proof}
+		Recall that to each closed subspace $U \subseteq \mathcal{H}$ is associated a projector $\mathbf{1}_U$ whose eigenvectors with eigenvalue $1$ span $U$. Given a density operator $\rho \in \Ens$, its support is the subspace $U=\support(\rho)$, the closed linear span of its eigenvectors with non-zero eigenvalues. Therefore $\tr[\mathbf{1}_{U} \, \rho] = 1$ and $\tr[\mathbf{1}_{U^{\ortho}} \, \rho] = 0$.
+		
+		Also recall that, for a quantum ensemble space, $\rho \ortho \sigma$ if and only if $\tr[ \mathbf{1}_{\support(\rho)} \, \sigma] = 0$. Let $A \subseteq \Ens$ be an $\ortho$-subspace. Let $U = \bigvee_{\rho \in A} \support(\rho)$ be the closed linear span of all supports. Then $\sigma \in A^{\ortho}$  (i.e. is orthogonal to all elements of $A$) if and only if $\tr[\mathbf{1}_{U} \, \sigma] = 0$. Conversely, $\rho \in A$ if and only if it is orthogonal to all elements of $A^{\ortho}$, which is the case if and only if $\tr[\mathbf{1}_{U} \, \rho] = 1$. Therefore if $A$ is a subspace, there is a subspace $U \subseteq \mathcal{H}$ such that $A = \{ \rho \in \Ens \, | \, \tr[\mathbf{1}_{U} \, \rho] = 1\}$.
+		
+		Now let $A = \{ \rho \in \Ens \, | \, \tr[\mathbf{1}_{U} \, \rho] = 1\}$ for some subspace $U \subseteq \mathcal{H}$. The orthogonal complement $A^{\ortho}$ will be the set of all density operators $\sigma \in \Ens$ such that $\tr[\mathbf{1}_{U} \, \sigma] = 0$. The complement of the complement will return $A$, which means $A = (A^{\ortho})^{\ortho}$ is a subspace.
+	\end{proof}
+\end{mathSection}
+
+Another question is whether the lattice of $\ortho$-subspaces has to be necessarily orthomodular, as one requires, for example, in quantum logic. The cut triangle \ref{pm-es-cutTriangle} is a counterexample. The only orthogonality relationships are $\ens[2] \ortho p \ens[3] + \bar{p}\ens[b]$ and $\ens[3] \ortho p \ens[2] + \bar{p}\ens[a]$. This means that the only $\ortho$-subspaces are the bottom $\bot = \emptyset$, $2= \{\ens[2]\}$, $3= \{\ens[3]\}$, $A2= \{p \ens[2] + \bar{p}\ens[a]\}$, $B3= \{p \ens[3] + \bar{p}\ens[b]\}$ and the top $\top = \Ens$. As we can see in Fig. \ref{pm-es-fig-cutTriangleOrthoSubspaces}, the subspaces form an $O_6$ lattice, which is not orthomodular. In fact, $3 \subseteq B3$ but $3 \vee (3^{\ortho} \wedge B3) = 3 \vee (A2 \wedge B3) = 3 \vee \bot = 3 \neq B3$. The lack of orthomodularity is due to the multiple complements where one is a subset of the other.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}
+		%\draw [help lines] (0,0) grid (10,3);
+		
+		% Cut triangle
+		\coordinate (center) at (1.5,1.2);
+		\def\angle{90}
+		\def\radius{1.5}
+		\coordinate (t) at ($(center)+\radius*({cos(0+\angle)},{sin(0+\angle)})$);
+		\coordinate (e2) at ($(center)+\radius*({cos(120+\angle)},{sin(120+\angle)})$);
+		\coordinate (e3) at ($(center)+\radius*({cos(240+\angle)},{sin(240+\angle)})$);
+		\coordinate (a) at ($(e2)!0.5!(t)$);
+		\coordinate (b) at ($(e3)!0.5!(t)$);
+		\draw[fill=ensembleFill, thick] (a) -- (e2) node[midway,left] {$A2$} -- (e3) -- (b) node[midway,right] {$B3$} -- cycle;
+		\filldraw [black] (a) circle (1pt) node[above left] {$\ens[a]$};
+		\filldraw [black] (e2) circle (1pt) node[below left] {$\ens[2]$};
+		\filldraw [black] (e3) circle (1pt) node[below right] {$\ens[3]$};
+		\filldraw [black] (b) circle (1pt) node[above right] {$\ens[b]$};
+		\draw [dashed] (a) -- (t) -- (b);
+		
+		\node (t) at (6,3) {$\top = \Ens$};
+		\node (A2) at (5,2) {$A2$};
+		\node (B3) at (7,2) {$B3$};
+		\node (X) at (5,1) {$2=\{\ens[2]\}$};
+		\node (Y) at (7,1) {$3=\{\ens[3]\}$};
+		\node (b) at (6,0) {$\bot = \emptyset$};
+		\draw (b) -- (X) -- (A2) -- (t) -- (B3) -- (Y) -- (b);
+		\draw[color=red!75!black] (X) -- (B3);
+		\draw[color=red!75!black] (Y) -- (A2);
+		\draw[color=red!75!black] (t) -- (b);
+	\end{tikzpicture}
+	%\includegraphics[width=0.7\textwidth]{tempimages/CutTriangleSubspaces.jpg}
+	\caption{On the left, the cut triangle. On the right, the lattice of the orthogonal subspaces. The red lines connect the orthogonal complements.}\label{pm-es-fig-cutTriangleOrthoSubspaces}
+\end{figure}
+
+In contrast, the lattice of $\separate$-subspaces of the cut triangle is the Boolean algebra on its four extreme points. Its atoms are the four singletons. The join of two adjacent vertices is the side connecting them, while the join of two opposite vertices contains only those two vertices. The join of three vertices are the separate complements of the remaining vertex. Since each subspace is determined by the extreme points it contains, we have $2^4 = 16$ subspaces, as shown in Fig. \ref{pm-es-fig-cutTriangleSeparateSubspaces}.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[x=0.9cm,every node/.style={font=\small,fill=white,inner sep=2pt}]
+		\node (t) at (0,6) {$\top = \Ens$};
+		\node (sep3) at (-4.5,4.5) {$3^{\separate}$};
+		\node (sepB) at (-1.5,4.5) {$B^{\separate}$};
+		\node (sepA) at (1.5,4.5) {$A^{\separate}$};
+		\node (sep2) at (4.5,4.5) {$2^{\separate}$};
+		
+		\node (A2) at (-6,3) {$A2$};
+		\node (B2) at (-3,3) {$B2$};
+		\node (E23) at (-1,3) {$23$};
+		\node (AB) at (1,3) {$AB$};
+		\node (A3) at (3,3) {$A3$};
+		\node (B3) at (6,3) {$B3$};
+		
+		\node (e2) at (-4.5,1.5) {$2 = \{\ens[2]\}$};
+		\node (ea) at (-1.5,1.5) {$A = \{\ens[a]\}$};
+		\node (eb) at (1.5,1.5) {$B = \{\ens[b]\}$};
+		\node (e3) at (4.5,1.5) {$3 = \{\ens[3]\}$};
+		\node (b) at (0,0) {$\bot = \emptyset$};
+		
+		\draw (b) -- (e2);
+		\draw (b) -- (ea);
+		\draw (b) -- (eb);
+		\draw (b) -- (e3);
+		
+		\draw (e2) -- (A2);
+		\draw (e2) -- (B2);
+		\draw (e2) -- (E23);
+		\draw (ea) -- (A2);
+		\draw (ea) -- (AB);
+		\draw (ea) -- (A3);
+		\draw (eb) -- (B2);
+		\draw (eb) -- (AB);
+		\draw (eb) -- (B3);
+		\draw (e3) -- (E23);
+		\draw (e3) -- (A3);
+		\draw (e3) -- (B3);
+		
+		\draw (A2) -- (sep3);
+		\draw (A2) -- (sepB);
+		\draw (B2) -- (sep3);
+		\draw (B2) -- (sepA);
+		\draw (E23) -- (sepB);
+		\draw (E23) -- (sepA);
+		\draw (AB) -- (sep3);
+		\draw (AB) -- (sep2);
+		\draw (A3) -- (sepB);
+		\draw (A3) -- (sep2);
+		\draw (B3) -- (sepA);
+		\draw (B3) -- (sep2);
+		
+		\draw (sep3) -- (t);
+		\draw (sepB) -- (t);
+		\draw (sepA) -- (t);
+		\draw (sep2) -- (t);
+	\end{tikzpicture}
+	\caption{The Boolean lattice of $\separate$-subspaces of the cut triangle. The middle tier contains four sides, $A2$, $AB$, $B3$ and $23$, and two pairs of opposite vertices, $A3$ and $B2$. The next tier contains the complements of the four atoms. Edges indicate inclusion between consecutive tiers.}\label{pm-es-fig-cutTriangleSeparateSubspaces}
+\end{figure}
+
+The fact that the lattice of separate subspaces is a Boolean algebra is actually a more general property. Since the lattice is already orthocomplemented, we just need to show that if two subspaces are disjoint, then one is a subset of the complement of the other. Each separate subspace contains all the components of its ensembles, so any component shared by ensembles from two subspaces must itself belong to both. Disjoint subspaces are therefore separate, which gives the lattice its Boolean structure.
 
 \begin{mathSection}
 	\begin{prop}
@@ -4258,130 +4232,17 @@ As orthogonal subspaces effectively define mutually exclusive events, we can inv
 \end{remark}
 \end{mathSection}
 
-In the classical case, since both orthogonality and separateness coincide with disjoint support, a subspace consists of all the probability distribution whose support is within a given set $U$. Two sets $U$ and $V$ will correspond to the same subspace if they differ from a measure zero subset (i.e. $\mu(U\Delta V)=0$).
+There is still a lot of work that needs to be done to characterize these lattices and, in particular, understand when the $\ortho$-lattice properly characterizes a classical space.
 
-\begin{mathSection}
-\begin{prop}
-	Let $\Ens$ be a discrete or continuous classical ensemble space over a sample space $X$. Then $A \subseteq \Ens$ is an $\ortho$-subspace if and only if there exists a measurable $U \subseteq X$ such that $A = \{ p \in \Ens \, | \, p(U) = 1\}$.
-\end{prop}
+\section{Finite-dimensional ensemble spaces and subspaces}
 
-\begin{proof}
-	Let $A \subseteq \Ens$ be an $\ortho$-subspace. Since $L^1(X,\mu)$ is separable, choose a countable $L^1$-dense subset $D \subseteq A$ and let
-	\begin{equation}
-	U = \bigcup_{p \in D} \left\{x \in X \, \middle| \, \frac{dp}{d\mu}(x)>0\right\},
-	\end{equation}
-	where $\mu$ is the counting measure in the discrete case and the Liouville measure in the continuous case. Every $p \in D$ satisfies $p(U)=1$, so by $L^1$-continuity the same holds for every $p \in A$. Thus $\lambda \in A^{\ortho}$ if and only if $\lambda(U)=0$: the forward implication follows by countable additivity, and the reverse follows because every $p \in A$ is concentrated on $U$. Taking the orthogonal complement again gives $A = (A^{\ortho})^{\ortho} = \{p \in \Ens \, | \, p(U)=1\}$.
-	
-	Conversely, let $A = \{ p \in \Ens \, | \, p(U) = 1\}$ for some $U \subseteq X$. Then $A^{\ortho} = \{ p \in \Ens \, | \, p(U) = 0\}$. The orthogonal complement of the orthogonal complement will return $A$, which means $A = (A^{\ortho})^{\ortho}$ is a subspace.
-\end{proof}
-\end{mathSection}
-
-In the quantum case, the orthogonality coincides with orthogonality in the Hilbert space, and therefore an $\ortho$-subspace coincides with the set of density operators supported by a given subspace.
-
-\begin{mathSection}
-\begin{prop}
-	Let $\Ens$ be a quantum ensemble space over a Hilbert space $\mathcal{H}$. Then $A \subseteq \Ens$ is an $\ortho$-subspace if and only if there exists a closed subspace $U \subseteq \mathcal{H}$ with a corresponding projector $\mathbf{1}_{U}$ such that $A = \{ \rho \in \Ens \, | \, \tr[\mathbf{1}_{U} \, \rho] = 1\}$. 
-\end{prop}
-
-\begin{proof}
-	Recall that to each closed subspace $U \subseteq \mathcal{H}$ is associated a projector $\mathbf{1}_U$ whose eigenvectors with eigenvalue $1$ span $U$. Given a density operator $\rho \in \Ens$, its support is the subspace $U=\support(\rho)$, the closed linear span of its eigenvectors with non-zero eigenvalues. Therefore $\tr[\mathbf{1}_{U} \, \rho] = 1$ and $\tr[\mathbf{1}_{U^{\ortho}} \, \rho] = 0$.
-
-	Also recall that, for a quantum ensemble space, $\rho \ortho \sigma$ if and only if $\tr[ \mathbf{1}_{\support(\rho)} \, \sigma] = 0$. Let $A \subseteq \Ens$ be an $\ortho$-subspace. Let $U = \bigvee_{\rho \in A} \support(\rho)$ be the closed linear span of all supports. Then $\sigma \in A^{\ortho}$  (i.e. is orthogonal to all elements of $A$) if and only if $\tr[\mathbf{1}_{U} \, \sigma] = 0$. Conversely, $\rho \in A$ if and only if it is orthogonal to all elements of $A^{\ortho}$, which is the case if and only if $\tr[\mathbf{1}_{U} \, \rho] = 1$. Therefore if $A$ is a subspace, there is a subspace $U \subseteq \mathcal{H}$ such that $A = \{ \rho \in \Ens \, | \, \tr[\mathbf{1}_{U} \, \rho] = 1\}$.
-	
-	Now let $A = \{ \rho \in \Ens \, | \, \tr[\mathbf{1}_{U} \, \rho] = 1\}$ for some subspace $U \subseteq \mathcal{H}$. The orthogonal complement $A^{\ortho}$ will be the set of all density operators $\sigma \in \Ens$ such that $\tr[\mathbf{1}_{U} \, \sigma] = 0$. The complement of the complement will return $A$, which means $A = (A^{\ortho})^{\ortho}$ is a subspace.
-\end{proof}
-\end{mathSection}
-
-Note that, in general, the two notions of subspaces, and therefore their lattices, will be different. Note that a feature of classical ensemble spaces is exactly that orthogonality and separateness coincide, which also means the two lattices will coincide.
-
-Another question is whether the lattice of $\ortho$-subspaces has to be necessarily orthomodular, as one requires, for example, in quantum logic. The cut triangle \ref{pm-es-cutTriangle} is a counterexample. The only orthogonality relationships are $\ens[2] \ortho p \ens[3] + \bar{p}\ens[b]$ and $\ens[3] \ortho p \ens[2] + \bar{p}\ens[a]$. This means that the only $\ortho$-subspaces are the bottom $\bot = \emptyset$, $2= \{\ens[2]\}$, $3= \{\ens[3]\}$, $A2= \{p \ens[2] + \bar{p}\ens[a]\}$, $B3= \{p \ens[3] + \bar{p}\ens[b]\}$ and the top $\top = \Ens$. As we can see in Fig. \ref{pm-es-fig-cutTriangleOrthoSubspaces}, the subspaces form an $O_6$ lattice, which is not orthomodular. In fact, $3 \subseteq B3$ but $3 \vee (3^{\ortho} \wedge B3) = 3 \vee (A2 \wedge B3) = 3 \vee \bot = 3 \neq B3$. The lack of orthomodularity is due to the multiple complements where one is a subset of the other.
-
-\begin{figure}[H]
-	\centering
-	\begin{tikzpicture}
-		%\draw [help lines] (0,0) grid (10,3);
-		
-		% Cut triangle
-		\coordinate (center) at (1.5,1.2);
-		\def\angle{90}
-		\def\radius{1.5}
-		\coordinate (t) at ($(center)+\radius*({cos(0+\angle)},{sin(0+\angle)})$);
-		\coordinate (e2) at ($(center)+\radius*({cos(120+\angle)},{sin(120+\angle)})$);
-		\coordinate (e3) at ($(center)+\radius*({cos(240+\angle)},{sin(240+\angle)})$);
-		\coordinate (a) at ($(e2)!0.5!(t)$);
-		\coordinate (b) at ($(e3)!0.5!(t)$);
-		\draw[fill=ensembleFill, thick] (a) -- (e2) node[midway,left] {$A2$} -- (e3) -- (b) node[midway,right] {$B3$} -- cycle;
-		\filldraw [black] (a) circle (1pt) node[above left] {$\ens[a]$};
-		\filldraw [black] (e2) circle (1pt) node[below left] {$\ens[2]$};
-		\filldraw [black] (e3) circle (1pt) node[below right] {$\ens[3]$};
-		\filldraw [black] (b) circle (1pt) node[above right] {$\ens[b]$};
-		\draw [dashed] (a) -- (t) -- (b);
-
-		\node (t) at (6,3) {$\top = \Ens$};
-		\node (A2) at (5,2) {$A2$};
-		\node (B3) at (7,2) {$B3$};
-		\node (X) at (5,1) {$2=\{\ens[2]\}$};
-		\node (Y) at (7,1) {$3=\{\ens[3]\}$};
-		\node (b) at (6,0) {$\bot = \emptyset$};
-		\draw (b) -- (X) -- (A2) -- (t) -- (B3) -- (Y) -- (b);
-		\draw[color=red!75!black] (X) -- (B3);
-		\draw[color=red!75!black] (Y) -- (A2);
-		\draw[color=red!75!black] (t) -- (b);
-	\end{tikzpicture}
-	%\includegraphics[width=0.7\textwidth]{tempimages/CutTriangleSubspaces.jpg}
-	\caption{On the left, the cut triangle. On the right, the lattice of the orthogonal subspaces. The red lines connect the orthogonal complements.}\label{pm-es-fig-cutTriangleOrthoSubspaces}
-\end{figure}
-
-This leads to the following:
-\begin{conj}
-	The lattice of $\ortho$-subspaces is orthomodular if the ensemble space is orthogonally decomposable (i.e. every decomposable ensemble is orthogonally decomposable).
-\end{conj}
-If this is true, the requirement of orthomodularity is an additional requirement that can be understood physically. It would also be nice to find a necessary and sufficient characterization of the lattice for orthogonally decomposable spaces.
-
-Note, however, that the lattice of $\separate$-subspaces  of the cut triangle is orthomodular, though not commutative. This shows how the two lattices can be very different.
-
-\begin{figure}[H]
-	\centering
-	\begin{tikzpicture}
-		%\draw [help lines] (0,0) grid (10,3);
-		
-		\node (t) at (4.5,6) {$\top = \Ens$};
-		\node (2P) at (0,4.5) {$2P=AB \cup B3$};
-		\node (AP) at (3,4.5) {$AP=B3 \cup 23$};
-		\node (BP) at (6,4.5) {$BP=23 \cup A2$};
-		\node (3P) at (9,4.5) {$3P=A2 \cup AB$};
-		\node (B3) at (0,3) {$B3=\{pB+\bar{p}3\}$};
-		\node (23) at (3,3) {$23=\{p2+\bar{p}3\}$};
-		\node (A2) at (6,3) {$A2=\{pA+\bar{p}2\}$};
-		\node (AB) at (9,3) {$AB=\{pA+\bar{p}B\}$};
-		\node (3) at (0,1.5) {$3=\{\ens[3]\}$};
-		\node (2) at (3,1.5) {$2=\{\ens[2]\}$};
-		\node (A) at (6,1.5) {$A=\{\ens[a]\}$};
-		\node (B) at (9,1.5) {$B=\{\ens[b]\}$};
-		\node (b) at (4.5,0) {$\bot = \emptyset$};
-		\draw (b) -- (3) -- (B3) -- (2P) -- (t);
-		\draw (b) -- (2) -- (23) -- (AP) -- (t);
-		\draw (b) -- (A) -- (A2) -- (BP) -- (t);
-		\draw (b) -- (B) -- (AB) -- (3P) -- (t);
-		\draw (3) -- (23) -- (BP);
-		\draw (2) -- (A2) -- (3P);
-		\draw (A) -- (AB) -- (2P);
-		\draw (B) -- (B3) -- (AP);
-	\end{tikzpicture}
-	%\includegraphics[width=0.7\textwidth]{tempimages/CutTriangleSubspaces2.jpg}
-	\caption{In this diagram, the lower tier represents the singletons of the extreme points, the middle tier represents each side and the top tier represents the pairs of sides that are the $\separate$-complement of the extreme points. The red lines connect the complements. Note that the lattice is not distributive (e.g. $A\vee (3 \wedge A2) = A \vee \bot = A \neq (A\vee 3) \wedge (A \vee A2) = BP \wedge A2 = A2$). In fact, $\{\bot, 3, A, A2, BP\}$ is an $N_5$ sublattice. }
-\end{figure}
-
-
-\section{Finite-dimensional ensemble spaces}
-
-In this section we prove some interesting results that are valid in finite-dimensional ensemble spaces or finite-dimensional subsets.
+The theory of finite-dimensional ensemble spaces and subspaces is considerably simpler than the general one. In this section we collect a set of results that are valid in finite dimensions, but do not generalize to infinite dimensions.
 
 \subsection{Boundedness of finite-dimensional subsets}
 
-We now use the properties of the mixing entropy to show that every finite-dimensional affine subset is a bounded set.
+One remarkable result is that the existence of the entropy forces finite-dimensional affine subsets to be bounded. The mixing entropy, in fact, allows a uniform bound in finite dimension that forces boundedness.
 
-First, we establish a couple of generally useful facts valid for any finite-dimensional convex set $A$. Any internal point $\ens[a] \in A$ is also an internal point of a simplex that fits inside $A$ and it has the same dimension of $A$. Moreover, we can find an open ball around $\ens[a]$ that intersects $A$ fully within the simplex. That is, in the subspace topology of the affine hull of $A$, $\ens[a]$ is an interior point.
+First, we establish a couple of generally useful facts valid for any finite-dimensional convex set $A$. Any internal point $\ens[a] \in A$ is also an internal point of a simplex that fits inside $A$ and has the same dimension as $A$. Moreover, we can find an open ball around $\ens[a]$ that intersects $A$ fully within the simplex. That is, in the subspace topology of the affine hull of $A$, $\ens[a]$ is an interior point.
 
 \begin{mathSection}
 	\begin{prop}\label{pm-es-internalPointSimplex}
@@ -4477,11 +4338,25 @@ The mixing entropy bound established above tells us how much mixing is needed to
 		Since $\frac{1}{1+p}I\left(\frac{1+p}{2},\frac{1-p}{2}\right)\to0$ as $p\to1$, the upper bound on mixing entropy gives a single $p \in (0,1)$ such that, for every $\ens[c] \in A$, $MS(\ens[a],p\ens[a]+\bar{p}\ens[c]) \leq \frac{1}{1+p}I\left(\frac{1+p}{2},\frac{1-p}{2}\right) < r$.
 		Since $A$ is convex, $p\ens[a]+\bar{p}A \subseteq B_r(\ens[a])\cap A \subseteq U$. Therefore $A$ is bounded around $\ens[a]$.
 	\end{proof}
+
+	\begin{coro}
+		Every line admits an affine bijection onto a bounded interval of $\mathbb{R}$.
+	\end{coro}
+
+	\begin{proof}
+		Let $L$ be a line and choose distinct $\ens[a],\ens[b] \in L$. Let $f:L\to\mathbb{R}$ be the affine coordinate with $f(\ens[a])=0$ and $f(\ens[b])=1$. Its image is an interval by convexity.
+
+		If $f(L)$ were unbounded above, we could choose $\ens[c]_i \in L$ with $t_i=f(\ens[c]_i)>1$ and $t_i\to+\infty$. Then $\ens[b]=(1-\frac{1}{t_i})\ens[a]+\frac{1}{t_i}\ens[c]_i$, so $\fraction_{\ens[b]}(\ens[a])=1$, contradicting \ref{pm-es-fractionOneZero}. Exchanging $\ens[a]$ and $\ens[b]$ rules out unboundedness below.
+	\end{proof}
 \end{mathSection}
+
+The whole ensemble space need not be bounded in infinite dimensions. Consider the space of Schwartz probability sequences with its Schwartz topology. The seminorm $P(\ens)=\sup_{i\geq1}i|p_i|$, where $\ens=\sum_i p_i x_i$, is unbounded: $P(x_n)=n$. For every fixed $\ens$ and $\lambda\in[0,1)$, $P(\lambda\ens+\bar{\lambda}x_n)\geq\bar{\lambda}n$. Therefore no fixed mixing coefficient can shrink the whole space into a neighborhood of $\ens$ on which $P$ is bounded.
 
 \subsection{Topology for finite-dimensional ensemble spaces}
 
-TODO: add descriptions, explanations, and motivation throughout this section.
+Another remarkable result is that the topology of the algebraic interior of a finite-dimensional affine subset is exactly the topology of a finite-dimensional topological vector space. Therefore, in this case, the algebraic interior always embeds in a topological vector space.
+
+First, we show that every finite-dimensional affine subset is closed. This allows us to prove that every affine functional is continuous.
 
 \begin{mathSection}
 	\begin{lemma}\label{pm-es-passThroughSimplexBoundary}
@@ -4633,7 +4508,7 @@ TODO: add descriptions, explanations, and motivation throughout this section.
 				
 				\node at (F2) [right, xshift=6] {$F$};
 			\end{tikzpicture}
-			\caption{TODO: move c, d, F(E) on the F axis. Label the fibers F inverse of c . Given a sequence $\{\ens[c]_i\}_{i=1}^\infty$ converging to $\ens[e]$ with $F(\ens[e]_i) \le c$ for all $i$, the line segment connecting $\ens[e]_i$ with $\ens[e]$ passes through $F^{-1}(c)$. TODO: review caption}
+			\caption{A pictorial representation of the proof. The $F$ axis represents the direction in which the affine functional increases. The interval $(c,d)$ contains $F(\ens[e])$. Given a sequence $\{\ens_i\}_{i=1}^\infty$ converging to $\ens[e]$ with $F(\ens[e]_i) \le c$ for all $i$, the line segment connecting $\ens[e]_i$ with $\ens[e]$ passes through $F^{-1}(\{c\})$. The intersection points $\ens[a]_i$ lie between $\ens[e]$ and $\ens[e]_i$, so they also converge to $\ens[e]$. Since the fiber $F^{-1}(\{c\})$ is closed, this would force $F(\ens[e])=c$, contradicting $c<F(\ens[e])$.}
 		\end{figure}
 		
 		Without loss of generality, suppose $F(\ens[e]_i) \le c$ for every $i$. Note that the fiber $F^{-1}(\{c\}) = \{\ens[a] \in \Ens \mid F(\ens[a]) = c\}$ is an affine set. That is, if $\sum_{j=0}^mr_j\ens[b]_j$ is an affine combination of elements in $F^{-1}(\{c\})$, then $F(\sum_{j=0}^mr_j\ens[b]_j) = \sum_{j=0}^mr_jF(\ens[b]_j) = c$. So $F^{-1}(\{c\})$ is closed by \ref{pm-es-affineSetsClosed}.
@@ -4647,17 +4522,27 @@ TODO: add descriptions, explanations, and motivation throughout this section.
 		\end{equation}
 		Since $p_i \in [0,1]$, a subsequence of $\{p_i\}_{i=1}^\infty$ converges to $p \in [0,1]$. Therefore, the corresponding subsequence of $\{\ens[a]_i\}_{i=1}^\infty$ converges to $p\ens[e] + \bar{p}\ens[e] = \ens[e]$ by continuity of mixing. Since a subsequence of $\{\ens[a]_i\}_{i=1}^\infty \subseteq F^{-1}(\{c\})$ converges to $\ens[e]$ and $F^{-1}(\{c\})$ is closed, we get $\ens[e] \in F^{-1}(\{c\})$. Thus, $F(\ens[e]) = c$, a contradiction.
 	\end{proof}
-	
-	\begin{prop}
-		Suppose $\Ens$ is a finite-dimensional ensemble space and $\iota_{\ens[a]} : \Ens \to V_{\ens[a]}$ is a natural embedding where $\ens[a] \in \Ens$ is an internal point and $V_{\ens[a]}$ is a Hausdorff topological vector space. Then $\iota_{\ens[a]}$ is continuous. Moreover, if the topology of $\Ens$ is generated by the affine functionals, then $\iota_{\ens[a]}$ is a topological embedding.
-		
-		TODO: natural embedding naming confusion (e.g. "affine embedding")
+\end{mathSection}
+
+Since, in finite-dimensional Hausdorff topological vector spaces, the affine functionals generate the topology and composition with the embedding preserves affinity, one can carry over the topology from the topological convex space to the topological vector space and vice-versa. However, the topological embedding is only guaranteed for the algebraic interior, as example \ref{pm-es-diskRefinedByParabolas} shows.
+
+\begin{mathSection}
+	\begin{prop}\label{pm-es-affineEmbeddingContFinDim}
+		Suppose $\Ens$ is a finite-dimensional ensemble space and $\iota_{\ens[a]} : \Ens \to V_{\ens[a]}$ is an affine embedding where $\ens[a] \in \Ens$ is an internal point and $V_{\ens[a]}$ is a Hausdorff topological vector space. Then $\iota_{\ens[a]}$ is continuous. Moreover, if the topology of $\Ens$ is generated by the affine functionals, then $\iota_{\ens[a]}$ is a topological embedding.
 	\end{prop}
 	
 	\begin{proof}
 		Because $V_{\ens[a]}$ is a finite-dimensional Hausdorff topological vector space, its topology is generated by a set of coordinate functionals corresponding to a basis. Let $L : V_{\ens[a]} \to \mathbb{R}$ be any such linear functional. Since $\iota_{\ens[a]}$ preserves affine combinations, $L \circ \iota_{\ens[a]} : \Ens \to \mathbb{R}$ is an affine functional. So by \ref{pm-es-affineFunctionalContinuous}, $L \circ \iota_{\ens[a]}$ is continuous. For every open subset $U \subseteq \mathbb{R}$, $\iota_{\ens[a]}^{-1}(L^{-1}(U)) = (L \circ \iota_{\ens[a]})^{-1}(U)$ is open in $\Ens$. Then since the topology on $V_{\ens[a]}$ is generated by the linear coordinate functionals, $\iota_{\ens[a]}$ is continuous.
 		
 		Now suppose that the topology of $\Ens$ is generated by the affine functionals, and let $F : \Ens \to \mathbb{R}$ be an affine functional. Since $\iota_{\ens[a]} : \Ens \to \iota_{\ens[a]}(\Ens)$ is bijective and preserves affine combinations, $\iota_{\ens[a]}^{-1} : \iota_{\ens[a]}(\Ens) \to \Ens$ also preserves affine combinations. Therefore, $F \circ \iota_{\ens[a]}^{-1} : \iota_{\ens[a]}(\Ens) \to \mathbb{R}$ is an affine functional on a subset of a vector space. Since $\iota_{\ens[a]}(\Ens) \subseteq V_{\ens[a]}$ is a full-dimensional subset, $F \circ \iota_{\ens[a]}^{-1}$ extends to an affine functional on all of $V_{\ens[a]}$, hence $F \circ \iota_{\ens[a]}^{-1}$ is continuous as an affine map. Therefore, for every open subset $U \subseteq \mathbb{R}$, $\iota_{\ens[a]}(F^{-1}(U)) = (F \circ \iota_{\ens[a]}^{-1})^{-1}(U)$ is open. Since the topology on $\Ens$ is generated by the affine functionals, $\iota_{\ens[a]}^{-1} : \iota_{\ens[a]}(\Ens) \to \Ens$ is continuous, so $\iota_{\ens[a]}$ is a topological embedding.
+	\end{proof}
+	
+	\begin{coro}
+		If $\Ens$ is a finite-dimensional ensemble space with affine embedding $\iota_{\ens[a]} : \Ens \to V_{\ens[a]}$ where $\ens[a]$ is an internal point, then the restriction of $\iota_{\ens[a]}$ onto $I_{\Ens}$ is a topological embedding.
+	\end{coro}
+	
+	\begin{proof}
+		Given an open set $U \subseteq I_{\Ens}$, suppose $\ens[e] \in U$. Since $\ens[e] \in I_{\Ens}$, let $\Delta_{\ens[e]}$ be a full-dimensional simplex such that $\Delta_{\ens[e]} \subseteq U$ and $\ens[e] \in \Delta_{\ens[e]} \setminus B_{\Delta_{\ens[e]}}$. Because $\iota_{\ens[a]}$ preserves affine combinations and affine independence, $\iota_{\ens[a]}(\Delta_{\ens[e]})$ is a simplex in $V_{\ens[a]}$, and so $\iota_{\ens[a]}(\Delta_{\ens[e]} \setminus B_{\Delta_{\ens[e]}}) = \interior(\iota_{\ens[a]}(\Delta_{\ens[e]}))$ is open in $V_{\ens[a]}$. Consequently, $\iota_{\ens[a]}(U) = \bigcup_{\ens[e] \in U} \interior(\iota_{\ens[a]}(\Delta_{\ens[e]}))$ is open in $V_{\ens[a]}$, and $\iota_{\ens[a]}$ is an open map onto its image. Since the restriction $\iota_{\ens[a]} : I_{\Ens} \to V_{\ens[a]}$ is a continuous injection by \ref{pm-es-affineEmbeddingContFinDim}, it is a topological embedding.
 	\end{proof}
 \end{mathSection}
 
@@ -4701,7 +4586,7 @@ The cut triangle is an example of a simple classical space with a constraint, wh
 	%\includegraphics[width=0.4\textwidth]{tempimages/MultipleDecomposition.jpg}
 \end{figure}
 
-This ensemble space is the standard two simplex, a triangle, where the top is cut off. This is the space of probability distributions $[p_1, p_2, p_3]$ such that $p_1 \leq \frac{1}{2}$, where entropy is the Shannon entropy. The extreme points of the space are $\ens[2] = [0,1,0]$, $\ens[3] = [0,0,1]$, $\ens[a] = [\frac{1}{2},\frac{1}{2},0]$ and $\ens[b] = [\frac{1}{2},0,\frac{1}{2}]$. Every ensemble that is decomposable is also separately decomposable but not necessarily orthogonally decomposable. Most ensembles, all those in the interior, are also separately multidecomposable. For example, $\ens[c]$ can be expressed as a mixture of $\ens[a]$ and $\ens[3]$, and of $\ens[b]$ and $\ens[2]$.
+This ensemble space is the standard 2-simplex, a triangle, where the top is cut off. This is the space of probability distributions $[p_1, p_2, p_3]$ such that $p_1 \leq \frac{1}{2}$, where entropy is the Shannon entropy. The extreme points of the space are $\ens[2] = [0,1,0]$, $\ens[3] = [0,0,1]$, $\ens[a] = [\frac{1}{2},\frac{1}{2},0]$ and $\ens[b] = [\frac{1}{2},0,\frac{1}{2}]$. Every ensemble that is decomposable is also separately decomposable but not necessarily orthogonally decomposable. Most ensembles, all those in the interior, are also multidecomposable. For example, $\ens[c]$ can be expressed as a mixture of $\ens[a]$ and $\ens[3]$, and of $\ens[b]$ and $\ens[2]$.
 
 \subsection{Simplex with non-orthogonal extreme points}
 
@@ -4817,26 +4702,26 @@ Note that the topology in the example is $\mathsf{T}_0$ but not $\mathsf{T}_1$. 
 	Let $\Ens$ be the interval $[0,1] \subset \mathbb{R}$ with the topology generated by sets of the form $(r,1]$. Since the topology is not $\mathsf{T}_1$, it cannot be an ensemble space, but the mixing operation is continuous.
 \end{example}
 
-To show that the mixing operation is continuous, it suffices to show that the inverse image of sets of the form $(r,1]$ is open. To do that, we show that each point in $+^{-1}((r,1]) = \{(p, a, b) \in [0,1]^3 \, | \, pa+\bar{p}b > r \}$ has an open neighborhood. First, note that sets of the form $(p,1]\times(a,1]\times(b,1]$ and $[0,p)\times(a,1]\times(b,1]$ are open because they are the product of open sets. Next note that if $pa+\bar{p}b>m$, then if $a\geq b$, for any $\lambda>p$, $c>a$ and $d>b$, $\lambda c+\bar{\lambda}d>m$. This is because the convex combination can only increase if the elements increase and/or if the coefficient of the greater element increases. In terms of sets, if $pa+\bar{p}b>m$ and $a \geq b$, $+((p,1],(a,1],(b,1]) \subseteq (m,1]$. Conversely, if $a\leq b$, $+([0,p),(a,1],(b,1]) \subseteq (m,1]$. Now, let $pa+\bar{p}b=m>r$. Then $pa+\bar{p}b>\frac{m+r}{2}$. If $a \geq b$, $+((p,1],(a,1],(b,1]) \subseteq \left(\frac{m+r}{2},1\right]\subseteq (m,1]$. If $a<b$,  $+([0,p),(a,1],(b,1]) \subseteq \left(\frac{m+r}{2},1\right]\subseteq (m,1]$. Therefore, every point in $+^{-1}((r,1])$ has an open neighborhood, and $+^{-1}((r,1])$ is an open set. This means that the mixing operation is continuous.
+To show that the mixing operation is continuous, it suffices to show that the inverse image of sets of the form $(r,1]$ is open. Let $(p,a,b)$ belong to this inverse image. Since $pa+\bar{p}b>r$, choose real numbers $u<a$ and $v<b$ such that $pu+\bar{p}v>r$. Let $U$ be the product of $\{q\in[0,1]\mid qu+\bar{q}v>r\}$, $\{c\in[0,1]\mid c>u\}$ and $\{d\in[0,1]\mid d>v\}$. The first factor is open by ordinary continuity in $q$, and the other two are open in the right topology. Thus $U$ is an open neighborhood of $(p,a,b)$. For every $(q,c,d)\in U$, we have $qc+\bar{q}d>qu+\bar{q}v>r$. Therefore $U\subseteq+^{-1}((r,1])$, so the inverse image is open and mixing is continuous.
 
 \subsection{Finitely supported distributions}
 
 This example is useful to highlight some problems with infinite-dimensional spaces. It is not clear whether it is physically significant or not.
 
 \begin{example}[Finitely supported probability measures]
-	Let $X$ be a countably infinite set and let $\Ens$ be the space of probability measure over $X$ with support over a finite set. The topology is the one from $l^1$ and the entropy is the standard Shannon entropy.
+	Let $X$ be a countably infinite set and let $\Ens$ be the space of probability measures over $X$ with support over a finite set. The topology is the one from $\ell^1$ and the entropy is the standard Shannon entropy.
 \end{example}
 
-This satisfies the axioms as they currently stand. The example has a few peculiarities. First of all, there are no internal points. In fact, given $\ens \in \Ens$, we can find an $x \in X$ such that $\fcap_{\ens}(x) = 0$. Therefore, there is no ensemble $\ens[a] \in \Ens$ and $p \in [0,1]$ such that $\ens = p x + \bar{p} \ens[a]$. Therefore, $\ens$ is not an internal point. The ensemble space, then, has no algebraic interior. It is unclear whether this is a real problem, or just a symptom that we are lacking some type of physically motivated axiom.
+This satisfies the axioms of ensemble and of mixture, though it presents peculiarities on these structures already. First of all, there are no internal points. In fact, given $\ens \in \Ens$, we can find an $x \in X$ such that $\fcap_{\ens}(x) = 0$. Therefore, there is no ensemble $\ens[a] \in \Ens$ and $p \in (0,1]$ such that $\ens = p x + \bar{p} \ens[a]$. Therefore, $\ens$ is not an internal point. The ensemble space, then, has no algebraic interior. It is unclear whether this is a real problem, or just a symptom that we are lacking some type of physically motivated axiom.
 
-This also shows that it is not true that open sets, if sufficiently small, do not contain boundary points. That is, in infinite dimensions is likely that all open sets will contain boundary points.
+This also shows that it is not true that open sets, if sufficiently small, do not contain boundary points. That is, in infinite dimensions it is likely that all open sets will contain boundary points.
 
 \subsection{Disk refined by parabolic open sets}
 
-TODO: add remark about the purpose of this counterexample.
+This counterexample shows that, even in finite dimensions, the topology of a topological convex space may not be the one of a topological vector space. The issue is that, at the boundary, one can still have pathologies.
 
 \begin{example}[Disk refined by parabolic open sets]\label{pm-es-diskRefinedByParabolas}
-	Let $\Ens$ be the unit disk with the standard Euclidean topology, which is an ensemble space. Denote $\ens[e] = (0,1) \in \Ens$. Refine the topology of $\Ens$ by adding open sets of the form $\{\ens[e]\} \cup \{(x,y) \in \Ens \mid x^2 < \varepsilon(1-y)\}$ for all $\varepsilon > 0$. We verify that $\Ens$ satisfies the ensemble space axioms.
+	Let $\Ens$ be the unit disk with the standard Euclidean topology. Endow it with the von Neumann entropy restricted to a central disk of the Bloch ball. This is an ensemble space. Denote $\ens[e] = (0,1) \in \Ens$. Refine the topology of $\Ens$ by adding open sets of the form $\{\ens[e]\} \cup \{(x,y) \in \Ens \mid x^2 < \epsilon(1-y)\}$ for all $\epsilon > 0$. We verify that $\Ens$ satisfies the ensemble space axioms.
 	
 	\begin{figure}[H]
 		\centering
@@ -4863,24 +4748,24 @@ TODO: add remark about the purpose of this counterexample.
 	
 	Equip $\Ens$ with the standard mixing operation. The algebraic properties of mixing are independent of topology, so it suffices to show continuity of mixing. Away from $\ens[e]$, the refined topology is equivalent to the standard topology, so we consider continuity of mixing approaching $\ens[e]$. Since $\Ens$ is second countable, we show sequential continuity.
 	
-	Suppose $\ens[a]_i = (a_{1_i},a_{2_i})$, $\ens[b]_i = (b_{1_i},b_{2_i}) \in \Ens$ and $p_i \in [0,1]$ are convergent sequences, where $\ens[a]_i \to \ens[a]$, $\ens[b]_i \to \ens[b]$, and $p_i \to p \in [0,1]$, with $p\ens[a] + \bar{p}\ens[b] = \ens[e]$. By continuity of mixing in the standard topology, it is sufficient to demonstrate that $p_i\ens[a]_i + \bar{p}_i\ens[b]_i$ eventually lies in each parabolic open set. If $p = 1$, then $\ens[a] = \ens[e]$ must hold, so for all $\varepsilon > 0$ we have $a_{1_i}^2 < \varepsilon(1-a_{2_i})$ eventually. Note that $b_{1_i}^2 \le 1 - b_{2_i}^2 \le 2(1 - b_{2_i})$ on the unit disk and $2\bar{p}_i < \varepsilon$ eventually. Putting this together, we get
+	Suppose $\ens[a]_i = (a_{1_i},a_{2_i})$, $\ens[b]_i = (b_{1_i},b_{2_i}) \in \Ens$ and $p_i \in [0,1]$ are convergent sequences, where $\ens[a]_i \to \ens[a]$, $\ens[b]_i \to \ens[b]$, and $p_i \to p \in [0,1]$, with $p\ens[a] + \bar{p}\ens[b] = \ens[e]$. By continuity of mixing in the standard topology, it is sufficient to demonstrate that $p_i\ens[a]_i + \bar{p}_i\ens[b]_i$ eventually lies in each parabolic open set. The cases $p_i\in\{0,1\}$ or mixtures equal to $\ens[e]$ are immediate. If only one component equals $\ens[e]$, the same estimates apply with its contributions to $x$ and $1-y$ zero. We therefore assume without loss of generality that $p_i\in(0,1)$ and $\ens[a]_i,\ens[b]_i\neq\ens[e]$. If $p = 1$, then $\ens[a] = \ens[e]$ must hold, so for all $\epsilon > 0$ we have $a_{1_i}^2 < \epsilon(1-a_{2_i})$ eventually. Note that $b_{1_i}^2 \le 1 - b_{2_i}^2 \le 2(1 - b_{2_i})$ on the unit disk and $2\bar{p}_i < \epsilon$ eventually. Putting this together, we get
 	\begin{equation}
 		\begin{aligned}
 			(p_ia_{1_i} + \bar{p}_ib_{1_i})^2 
 			&\le 2(p_ia_{1_i})^2 + 2(\bar{p}_ib_{1_i})^2 \\
-			&< 2p_i^2\varepsilon(1 - a_{2_i}) + 4\bar{p}_i^2(1 - b_{2_i}) \\ 
-			&< 2p_i\varepsilon(1 - a_{2_i}) + 2\bar{p}_i\varepsilon(1 - b_{2_i}) \\
-			&= 2\varepsilon(1 - (p_ia_{2_i} + \bar{p}_ib_{2_i}))
+			&< 2p_i^2\epsilon(1 - a_{2_i}) + 4\bar{p}_i^2(1 - b_{2_i}) \\ 
+			&< 2p_i\epsilon(1 - a_{2_i}) + 2\bar{p}_i\epsilon(1 - b_{2_i}) \\
+			&= 2\epsilon(1 - (p_ia_{2_i} + \bar{p}_ib_{2_i}))
 		\end{aligned}
 	\end{equation}
 	for sufficiently large $i$, so $p_i\ens[a]_i+\bar{p}_i\ens[b]_i \to \ens[e]$ in the refined topology. The same result holds if $p = 0$.
 	
-	Now, suppose $p \in (0,1)$. Then it must be the case that $\ens[a] = \ens[b] = \ens[e]$. That is, for all $\varepsilon > 0$, we have $a_{1_i}^2 < \varepsilon(1-a_{2_i})$ and $b_{1_i}^2 < \varepsilon(1-b_{2_i})$ eventually. Thus,
+	Now, suppose $p \in (0,1)$. Then it must be the case that $\ens[a] = \ens[b] = \ens[e]$. That is, for all $\epsilon > 0$, we have $a_{1_i}^2 < \epsilon(1-a_{2_i})$ and $b_{1_i}^2 < \epsilon(1-b_{2_i})$ eventually. Thus,
 	\begin{equation}
 		\begin{aligned}
 			(p_ia_{1_i}+\bar{p}_ib_{1_i})^2 &\le p_ia_{1_i}^2 + \bar{p}_ib_{1_i}^2 \\
-			&< p_i\varepsilon(1 - a_{2_i}) + \bar{p}_i\varepsilon(1 - b_{2_i}) \\
-			&= \varepsilon(1 - (p_ia_{2_i} + \bar{p}_ib_{2_i}))
+			&< p_i\epsilon(1 - a_{2_i}) + \bar{p}_i\epsilon(1 - b_{2_i}) \\
+			&= \epsilon(1 - (p_ia_{2_i} + \bar{p}_ib_{2_i}))
 		\end{aligned}
 	\end{equation}
 	for sufficiently large $i$, so $p_i\ens[a]_i+\bar{p}_i\ens[b]_i \to \ens[e]$ in the refined topology. Consequently, the axiom of mixture is fulfilled.
@@ -4996,20 +4881,21 @@ One may therefore expect the Shannon entropy to be continuous in this topology. 
 		\def\barw{0.25}
 		\def\hscale{0.5}
 		
-		% n=1: 2 outcomes
+		% n=1: 2 nonzero outcomes
 		\node[left] at (0,3) {$p^{(1)}$};
 		\draw[->] (0,2.4) -- (5,2.4);
 		\draw[->] (0,2.4) -- (0,3.6);
-		\filldraw[black!30] ({1*\hscale - \barw/2},2.4) rectangle +(\barw,0.5);
-		\filldraw[black!70] ({2*\hscale - \barw/2},2.4) rectangle +(\barw,0.5);
+		\foreach \i in {2,3} {
+			\filldraw[black!70] ({\i*\hscale - \barw/2},2.4) rectangle +(\barw,0.5);
+			\node[below] at ({\i*\hscale},2.4) {\small $\i$};
+		}
 		\node[below] at ({1*\hscale},2.4) {\small $1$};
-		\node[below] at ({2*\hscale},2.4) {\small $2$};
 		
 		% n=2: 5 outcomes
 		\node[left] at (0,1.5) {$p^{(2)}$};
 		\draw[->] (0,0.9) -- (5,0.9);
 		\draw[->] (0,0.9) -- (0,2.1);
-		\filldraw[black!30] ({1*\hscale - \barw/2},0.9) rectangle +(\barw,0.75);
+		\filldraw[black!30] ({1*\hscale - \barw/2},0.9) rectangle +(\barw,0.5);
 		\foreach \i in {2,3,4,5} {
 			\filldraw[black!70] ({\i*\hscale - \barw/2},0.9) rectangle +(\barw,0.125);
 			\node[below] at ({\i*\hscale},0.9) {\small $\i$};
@@ -5020,9 +4906,9 @@ One may therefore expect the Shannon entropy to be continuous in this topology. 
 		\node[left] at (0,0) {$p^{(3)}$};
 		\draw[->] (0,-0.6) -- (5,-0.6);
 		\draw[->] (0,-0.6) -- (0,0.6);
-		\filldraw[black!30] ({1*\hscale - \barw/2},-0.6) rectangle +(\barw,0.833);
+		\filldraw[black!30] ({1*\hscale - \barw/2},-0.6) rectangle +(\barw,{2/3});
 		\foreach \i in {2,3,4,5,6,7,8,9} {
-			\filldraw[black!70] ({\i*\hscale - \barw/2},-0.6) rectangle +(\barw,0.042);
+			\filldraw[black!70] ({\i*\hscale - \barw/2},-0.6) rectangle +(\barw,{1/24});
 			\node[below] at ({\i*\hscale},-0.6) {\small $\i$};
 		}
 		\node[below] at ({1*\hscale},-0.6) {\small $1$};
@@ -5191,6 +5077,51 @@ The core of the problem is that the lattice of subspaces recovers the Boolean al
 \end{proof}
 
 Since the construction in terms of subspaces recovered the algebra of regular open (or closed) sets, and wanted to recover the points as limits, the above proposition implies that this is not possible. We would not be able to know, for example, whether the points form a circle or a real line. Even if we knew that they form a real line, and knew what half-lines we have, we would not know how to stitch them back together, as we could do it with $\{0\}$ or with $\{\infty\}$. We would need to know, at least, which intervals correspond to a finite interval (e.g. a finite entropy), which requires more structure.
+
+\subsection{Topology of affine extensions}\label{pm-es-lessonTopologyExtensions}
+
+\begin{insight}
+	Even if affine combinations are continuous on the ensemble space, the topology of a convex space need not uniquely determine a compatible locally convex topology on its affine extension.
+\end{insight}
+
+When constructing an affine extension, one may expect its topology to be uniquely determined by requiring that the original space retain its topology. This already fails for classical probability distributions, even when the underlying affine extension is fixed.
+
+\begin{example}[Different topologies on mass-one signed measures]
+	Let $\Ens$ be the space of probability distributions over $X = \{x_i\}_{i=1}^{\infty}$ with the $\ell^1$ topology. Identifying each $x_i$ with the corresponding pure state, each ensemble is written as $\ens = \sum_i p_i x_i$. Its affine extension is the space of mass-one signed measures
+	\begin{equation}
+		A = \left\{a = \sum_i a_i x_i \,\middle|\, (a_i) \in \ell^1,\; \sum_i a_i = 1\right\}.
+	\end{equation}
+	Indeed, the normalized positive and negative parts express every element of $A$ as an affine combination of probability distributions.
+	
+	On the coefficient space $\ell^1$, consider the two norms
+	\begin{equation}
+		\|a\|_1 = \sum_i |a_i|,
+		\qquad
+		\|a\|_\infty = \sup_i |a_i|.
+	\end{equation}
+	Both define locally convex topologies. Their restrictions to $\Ens$ coincide. To see this, let $\ens_n = \sum_i p_i^{(n)} x_i$ and $\ens = \sum_i p_i x_i$ be probability distributions such that $\|\ens_n-\ens\|_\infty \to 0$. Then $p_i^{(n)} \to p_i$ for every $i$, and
+	\begin{equation}
+		\|\ens_n-\ens\|_1
+		= \sum_i \left(p_i^{(n)} + p_i - 2 \min(p_i^{(n)},p_i)\right)=  2 - 2\sum_i \min(p_i^{(n)},p_i)
+		\to 0
+	\end{equation}
+	by dominated convergence, since $\min(p_i^{(n)},p_i) \leq p_i$ and $\sum_i p_i=1$. Conversely, $\|\ens_n-\ens\|_\infty \leq \|\ens_n-\ens\|_1$.
+	
+	The induced topologies on $A$, however, are different. Define
+	\begin{equation}
+		a^{(n)} = x_1 + \frac{1}{n}\sum_{i=1}^{n}
+		(x_{2i}-x_{2i-1}).
+	\end{equation}
+	Each $a^{(n)}$ has total signed mass one, while
+	\begin{equation}
+		\|a^{(n)}-x_1\|_\infty = \frac{1}{n} \to 0,
+		\qquad
+		\|a^{(n)}-x_1\|_1 = 2.
+	\end{equation}
+	Therefore the two topologies agree on probability distributions but differ on their affine extension.
+\end{example}
+
+Since probability distributions affinely span $A$, any affine map fixing every probability distribution must be the identity on $A$. Thus the two extensions cannot be identified by an affine homeomorphism preserving the original space. A compatible topology on an affine or linear extension therefore requires an additional choice or condition.
 
 \ifdraft
 
@@ -5395,7 +5326,7 @@ The main question remains the physical justification. We would like a requiremen
 Ideally, we would want to define convex integrals as follows. Let $p : \Sigma_{\Ens} \to [0,1]$ be a probability measure defined on the Borel algebra $\Sigma_{\Ens}$ of the ensemble space. A partition of $\Ens$ is a countable family of non-empty Borel sets $\{A_i\}_{i=1}^{\infty} \subseteq \Sigma_{\Ens}$ that are pairwise disjoint (i.e. $A_i \cap A_j = \emptyset$ for all $i \neq j$) and covering (i.e. $\bigcup_{i=1}^{\infty} A_i = \Ens$). Given a partition, a set of representatives for the partition is a set $\{\ens[a]_i\}_{i=1}^{\infty}$ such that $\ens[a]_i \in A_i$ for all $i$. An approximation of $p$ over a partition $\{A_i\}_{i=1}^{\infty}$ with representatives $\{\ens[a]_i\}_{i=1}^{\infty}$ is the ensemble, if it exists, given by $\sum_{i=1}^{\infty} p(A_i) \ens[a]_i$. The general idea is to find a notion of increased refinement of the partitions so that the limit of the approximations can be shown, if it exists, to be independent of the particular sequence of partitions and of the choice of representatives.
 
 \openproblem{Ensemble space completeness}{pm-es-ensembleSpaceCompleteness}{Ensemble spaces}{Convex spaces, Topological vector spaces, Uniform spaces}{}
-{We need a notion of completeness for ensemble spaces that is intrinsic to their structure as topological convex spaces. Such a notion should explain when infinite mixtures converge, when submixtures of convergent mixtures also converge, and how this relates to possible embeddings into topological vector spaces.}
+{We need a notion of completeness for ensemble spaces that is intrinsic to their structure as topological convex spaces. Such a notion should explain when infinite mixtures converge, when submixtures of convergent mixtures also converge, and how this relates to possible embeddings into topological vector spaces. It may also be needed to define convergence of the convex combinations that define affine combinations.}
 
 In topological vector spaces, completeness is defined in terms of Cauchy nets or filters. A net is Cauchy if its elements eventually become arbitrarily close to one another, where ``closeness'' is defined using neighborhoods of the zero vector and subtraction. Completeness is useful because it guarantees that Cauchy processes actually converge in the space. In the context of ensemble spaces, an analogous notion would be useful to determine when infinite mixtures are well-defined, when limits of preparation procedures remain valid ensembles, and when submixtures of convergent mixtures must themselves converge. This would be especially important in infinite-dimensional spaces, where boundedness alone is not sufficient unless one also has a suitable completeness condition.
 
