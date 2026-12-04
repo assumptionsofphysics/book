@@ -1318,39 +1318,162 @@ In this section, all coordinate families considered are assumed to be jointly ab
 	Thus $T$ is log-integrable for $\rho_{x^i}$. Proposition \ref{mr-fa-entropyCoordinateTransformation} gives $0=S[\rho_{y^j}]=S[\rho_{x^i}]+E[\ln J_T\mid\rho_{x^i}]$, proving the result.
 \end{proof}
 
-\subsection{Measurable densities and extended entropy}\label{mr-fa-measurableEntropy}
+\subsection{Entropy-uncertainty relationship}\label{mr-fa-measurableEntropy}
 
-% Source: community-articles/briefs/004-ClassicalUncertaintyPrinciple.tex:85
+\begin{lemma}\label{smoothReference}
+	Let $\rho_{x^i}$ have finite $S[\rho_{x^i}]$. There is a bounded positive smooth probability density $\eta_0$ on $\mathbb{R}^n$ such that $E[|\ln\eta_0|\mid\rho_{x^i}]<\infty$ and $D(\rho_{x^i}\Vert\eta_0)<\infty$.
+\end{lemma}
 
-\begin{defn}
-For an admissible coordinate change, write $U_\rho(T)=\ln\left(\frac{2\pi e\,\sigma_f\sigma_g}{h}\right)-E[\ln J_T\mid\rho_{qp}]$, with $U_\rho(T)=+\infty$ if a variance is infinite. When the variances and $S[\rho_{qp}]$ are finite, Proposition \ref{entropyVarianceIdentity} gives
-\begin{equation*}
-	U_\rho(T)=S[\rho_{qp}]+D(\rho_{fg}\Vert G_{fg})\geq S[\rho_{qp}].
-\end{equation*}
-\end{defn}
+\begin{proof}
+	Write $u_-=\max(-u,0)$, set $a=\min(\rho_{x^i},1)$, and let $\gamma_{x^i}$ be the standard $n$-dimensional Gaussian density. Put $r=\sqrt{\sum_{i=1}^n(x^i)^2}$ and partition $\mathbb{R}^n$ into $A_0=\{r<1\}$ and $A_k=\{k\leq r<k+1\}$ for $k\geq1$. The boundaries have zero probability.
 
-% Source: community-articles/briefs/004-ClassicalUncertaintyPrinciple.tex:90
+	For a non-negative smooth unit-mass mollifier $\kappa$ supported in the unit ball, put $\kappa_\varepsilon(x^i)=\varepsilon^{-n}\kappa(x^i/\varepsilon)$ and $b_k=(a1_{A_k})*\kappa_{\varepsilon_k}$, with $0<\varepsilon_k<\frac{1}{4}$. These functions satisfy $0\leq b_k\leq1$ and $\int b_k=\int_{A_k}a$. As $\varepsilon_k\to0$, $b_k\to a$ almost everywhere on $A_k$. Since $a>0$ at $\rho_{x^i}$-almost every point, dominated convergence allows $\varepsilon_k$ to be chosen so that $B_k=\{x^i\in A_k:b_k(x^i)<\frac{a(x^i)}{2}\}$ satisfies
+	\begin{equation*}
+		\int_{B_k}\rho_{x^i}\,dx^1\cdots dx^n\leq\frac{2^{-(k+1)}}{1+(k+1)^2}.
+	\end{equation*}
+	The supports of the $b_k$ lie within distance $\frac{1}{4}$ of their annuli, so they form a locally finite family with uniformly bounded overlap. Consequently, $\widetilde\eta_0=\gamma_{x^i}+\sum_{k=0}^{\infty}b_k$ is positive, smooth and bounded. Its integral is $Z=1+\int a\in(1,2]$. Let $\eta_0=\widetilde\eta_0/Z$.
+
+	On $A_k\setminus B_k$, we have $\eta_0\geq\frac{a}{4}$, and hence $(\ln\eta_0)_-\leq(\ln\rho_{x^i})_-+\ln4$. On $B_k$, use $\eta_0\geq\frac{\gamma_{x^i}}{2}$ and $r<k+1$ to obtain
+	\begin{equation*}
+		(\ln\eta_0)_-\leq\ln\left(2(2\pi)^{n/2}\right)+\frac{(k+1)^2}{2}.
+	\end{equation*}
+	The first bound is integrable because $S[\rho_{x^i}]$ is finite. The contribution from the bad sets is bounded by
+	\begin{equation*}
+		\sum_{k=0}^{\infty}
+		\left(\ln\left(2(2\pi)^{n/2}\right)+\frac{(k+1)^2}{2}\right)
+		\frac{2^{-(k+1)}}{1+(k+1)^2}<\infty.
+	\end{equation*}
+	Finally, $\max(\ln\eta_0,0)$ is bounded. Thus $E[|\ln\eta_0|\mid\rho_{x^i}]<\infty$. Since $S[\rho_{x^i}]$ is finite, it follows that
+	\begin{equation*}
+		D(\rho_{x^i}\Vert\eta_0)
+		=-S[\rho_{x^i}]-E[\ln\eta_0\mid\rho_{x^i}]<\infty.
+	\end{equation*}
+\end{proof}
+
+\begin{lemma}\label{smoothLogApproximation}
+	Let $\rho_{x^i}$ have finite $S[\rho_{x^i}]$. For every $\varepsilon>0$, there is a positive smooth probability density $\eta$ on $\mathbb{R}^n$ such that $E[|\ln\eta|\mid\rho_{x^i}]<\infty$ and $D(\rho_{x^i}\Vert\eta)<\varepsilon$.
+\end{lemma}
+
+\begin{proof}
+	Let $\eta_0$ be given by Lemma \ref{smoothReference}. The Donsker--Varadhan variational formula \cite[Theorem 3.3]{Rezakhanlou} gives
+	\begin{equation*}
+		D(\rho_{x^i}\Vert\eta_0)
+		=\sup_{\phi\in C_c^\infty(\mathbb{R}^n)}
+		\left(E[\phi\mid\rho_{x^i}]-\ln E[e^\phi\mid\eta_0]\right).
+	\end{equation*}
+	The supremum over bounded continuous functions in the cited formula is unchanged by restricting to smooth compactly supported functions: smooth cutoffs on expanding balls preserve both expectations in the limit by dominated convergence, and mollification then gives uniform approximation on the resulting compact supports.
+
+	Given $\varepsilon>0$, choose such a $\phi$ with
+	\begin{equation*}
+		E[\phi\mid\rho_{x^i}]-\ln E[e^\phi\mid\eta_0]
+		>D(\rho_{x^i}\Vert\eta_0)-\varepsilon.
+	\end{equation*}
+	Set $Z=E[e^\phi\mid\eta_0]$ and $\eta=\eta_0e^\phi/Z$. This is a positive smooth probability density, and
+	\begin{equation*}
+		E[|\ln\eta|\mid\rho_{x^i}]
+		\leq E[|\ln\eta_0|\mid\rho_{x^i}]+\|\phi\|_\infty+|\ln Z|<\infty.
+	\end{equation*}
+	Finally,
+	\begin{equation*}
+		D(\rho_{x^i}\Vert\eta)
+		=D(\rho_{x^i}\Vert\eta_0)-E[\phi\mid\rho_{x^i}]+\ln Z
+		<\varepsilon.
+	\end{equation*}
+\end{proof}
+
+\begin{lemma}\label{gaussianTransportError}
+	Let $\rho_{x^i}$ have finite $S[\rho_{x^i}]$, and let $\eta$ be a positive smooth probability density on $\mathbb{R}^n$ with $E[|\ln\eta|\mid\rho_{x^i}]<\infty$ and $D(\rho_{x^i}\Vert\eta)<\infty$. There is a smooth log-integrable transformation $T$ for $\rho_{x^i}$ such that $\rho_{y^j}$ has finite coordinate variances and
+	\begin{equation*}
+		0\leq
+		\ln\left((2\pi e)^{n/2}\prod_{i=1}^n\sigma_{y^i}\right)
+		-E[\ln J_T\mid\rho_{x^i}]-S[\rho_{x^i}]
+		\leq D(\rho_{x^i}\Vert\eta).
+	\end{equation*}
+\end{lemma}
+
+\begin{proof}
+	Let $\gamma$ be the standard $n$-dimensional Gaussian density. As in the proof of Proposition \ref{smoothEntropyCoordinates}, the smooth volume-transport theorem \cite[Theorem 1]{GreeneShiohama} gives a smooth diffeomorphism $T:\mathbb{R}^n\to\mathbb{R}^n$ with $\eta(x^i)=\gamma(T(x^i))J_T(x^i)$. Applying $T$ to the original density and changing variables gives
+	\begin{equation*}
+		D(\rho_{y^j}\Vert\gamma)
+		=\int_{\mathbb{R}^n}\rho_{x^i}\ln\left(\frac{\rho_{x^i}}{\eta}\right)\,dx^1\cdots dx^n
+		=D(\rho_{x^i}\Vert\eta).
+	\end{equation*}
+
+	Put $Q(y^i)=\sum_{i=1}^n(y^i)^2$ and $u=\rho_{y^j}/\gamma$. Young's inequality gives
+	\begin{equation*}
+		\frac{uQ}{4}\leq u\ln u-u+e^{Q/4}.
+	\end{equation*}
+	The right-hand side is integrable under $\gamma$, since $D(\rho_{y^j}\Vert\gamma)<\infty$ and $E[e^{Q/4}\mid\gamma]=2^{n/2}$. Integrating therefore gives
+	\begin{equation*}
+		E[Q\mid\rho_{y^j}]
+		\leq4\left(D(\rho_{x^i}\Vert\eta)-1+2^{n/2}\right)<\infty.
+	\end{equation*}
+	Thus all coordinate variances are finite. Since $\ln\gamma=-\frac{n}{2}\ln(2\pi)-\frac{Q}{2}$, its absolute expectation under $\rho_{y^j}$ is finite. The transport identity gives $\ln J_T=\ln\eta-\ln\gamma(T)$, hence
+	\begin{equation*}
+		E[|\ln J_T|\mid\rho_{x^i}]
+		\leq E[|\ln\eta|\mid\rho_{x^i}]+E[|\ln\gamma|\mid\rho_{y^j}]<\infty.
+	\end{equation*}
+	Thus $T$ is log-integrable for $\rho_{x^i}$, and Corollary \ref{mr-fa-logIntegrableEntropyChange} ensures that $S[\rho_{y^j}]$ is finite.
+
+	Let $G_{y^j}$ be the product Gaussian with the same coordinate means and variances as $\rho_{y^j}$. The logarithmic ratio $\ln(G_{y^j}/\gamma)$ is a sum of quadratic polynomials in the separate coordinates. As in the proof of Proposition \ref{entropyVarianceIdentity}, its expectations under $\rho_{y^j}$ and $G_{y^j}$ agree and are finite. Consequently,
+	\begin{equation*}
+		D(\rho_{y^j}\Vert\gamma)
+		=D(\rho_{y^j}\Vert G_{y^j})+D(G_{y^j}\Vert\gamma).
+	\end{equation*}
+	Proposition \ref{entropyVarianceIdentity} now gives
+	\begin{equation*}
+		\begin{aligned}
+			\ln\left((2\pi e)^{n/2}\prod_{i=1}^n\sigma_{y^i}\right)
+			-E[\ln J_T\mid\rho_{x^i}]-S[\rho_{x^i}]
+			&=D(\rho_{y^j}\Vert G_{y^j}),\\
+			0\leq D(\rho_{y^j}\Vert G_{y^j})
+			&\leq D(\rho_{y^j}\Vert\gamma)
+			=D(\rho_{x^i}\Vert\eta),
+		\end{aligned}
+	\end{equation*}
+	which proves the estimate.
+\end{proof}
 
 \begin{prop}\label{measurableEntropyCoordinates}
-	Let $\rho_{qp}(q,p)$ be a probability density with well-defined entropy $S[\rho_{qp}]$, including extended values. Then
+	Let $\rho_{x^i}$ have finite $S[\rho_{x^i}]$. Then
 	\begin{equation}\label{entropyCoordinateInfimum}
-		\inf_T U_\rho(T)=S[\rho_{qp}],
+		\inf_T\left[\left(\prod_{i=1}^n\sigma_{y^i}\right)e^{-E[\ln J_T\mid\rho_{x^i}]}\right]
+		=\frac{1}{(2\pi e)^{n/2}}e^{S[\rho_{x^i}]},
 	\end{equation}
-	where the infimum is over smooth admissible coordinate changes. If $S[\rho_{qp}]$ is finite, there are smooth admissible $T_j=(f_j,g_j):\mathbb{R}^2\to\mathbb{R}^2$ with finite coordinate variances and $D(\rho_{f_jg_j}\Vert G_j)\to0$, where $G_j$ is the product Gaussian matching the separate means and variances of $\rho_{f_jg_j}$. In particular, $U_\rho(T_j)\to S[\rho_{qp}]$.
+	where the infimum is over all log-integrable transformations for $\rho_{x^i}$. The product is $+\infty$ whenever a coordinate variance is infinite.
+
+	Consequently, for any $s\in\mathbb{R}$, $S[\rho_{x^i}]\geq s$ if and only if
+	\begin{equation*}
+		\prod_{i=1}^n\sigma_{y^i}\geq\frac{1}{(2\pi e)^{n/2}}e^s e^{E[\ln J_T\mid\rho_{x^i}]}
+	\end{equation*}
+	for every such transformation. Under these equivalent conditions, equality for a given transformation holds if and only if $S[\rho_{x^i}]=s$ and $\rho_{y^j}$ is a product Gaussian.
 \end{prop}
 
-% Source: community-articles/briefs/004-ClassicalUncertaintyPrinciple.tex:98
+\begin{proof}
+	For every log-integrable transformation with finite coordinate variances, Proposition \ref{entropyVarianceIdentity} gives
+	\begin{equation*}
+		\left(\prod_{i=1}^n\sigma_{y^i}\right)e^{-E[\ln J_T\mid\rho_{x^i}]}
+		=\frac{1}{(2\pi e)^{n/2}}e^{S[\rho_{x^i}]}e^{D(\rho_{y^j}\Vert G_{y^j})}
+		\geq\frac{1}{(2\pi e)^{n/2}}e^{S[\rho_{x^i}]}.
+	\end{equation*}
+	An infinite coordinate variance makes the left-hand side infinite. This proves the lower bound in \eqref{entropyCoordinateInfimum}. If $\rho_{x^i}$ is positive and smooth, Proposition \ref{smoothEntropyCoordinates} attains this bound.
 
-\noindent\emph{Proof sketch.}
-For finite $S[\rho_{qp}]$, choose positive smooth coordinate densities $\eta_j$ on the $q,p$ plane such that $d_j=D(\rho_{qp}\Vert\eta_j)\to0$ and $E[|\ln\eta_j|\mid\rho_{qp}]<\infty$.
+	Suppose, for contradiction, that the infimum in \eqref{entropyCoordinateInfimum} is strictly greater than the stated value. Then there is an $\varepsilon>0$ such that
+	\begin{equation*}
+		\ln\left((2\pi e)^{n/2}\prod_{i=1}^n\sigma_{y^i}\right)
+		-E[\ln J_T\mid\rho_{x^i}]-S[\rho_{x^i}]
+		\geq\varepsilon
+	\end{equation*}
+	for every log-integrable transformation. Lemma \ref{smoothLogApproximation} gives a positive smooth density $\eta$ with $E[|\ln\eta|\mid\rho_{x^i}]<\infty$ and $D(\rho_{x^i}\Vert\eta)<\varepsilon$. Lemma \ref{gaussianTransportError} then gives a smooth log-integrable transformation with finite coordinate variances for which
+	\begin{equation*}
+		\ln\left((2\pi e)^{n/2}\prod_{i=1}^n\sigma_{y^i}\right)
+		-E[\ln J_T\mid\rho_{x^i}]-S[\rho_{x^i}]
+		\leq D(\rho_{x^i}\Vert\eta)<\varepsilon,
+	\end{equation*}
+	a contradiction. This proves \eqref{entropyCoordinateInfimum}.
 
-Transport each $\eta_j$ to the same product Gaussian $\gamma_{fg}$ on $\mathbb{R}^2$. Invariance of relative entropy gives $D(\rho_{f_jg_j}\Vert\gamma_{fg})=d_j$. The entropy variational inequality ensures finite coordinate variances; together with the logarithmic control of $\eta_j$, this also ensures admissibility. Let $G_j$ be the product Gaussian matching the separate means and variances of $\rho_{f_jg_j}$. The Gaussian moment identity gives $0\leq D(\rho_{f_jg_j}\Vert G_j)\leq d_j\to0$. Proposition \ref{entropyVarianceIdentity} then gives
-\begin{equation*}
-	U_\rho(T_j)=S[\rho_{qp}]+D(\rho_{f_jg_j}\Vert G_j)\longrightarrow S[\rho_{qp}].
-\end{equation*}
-Together with the lower bound, this proves \eqref{entropyCoordinateInfimum} for finite entropy.
-
-If $S[\rho_{qp}]=-\infty$, the same approximation provides smooth densities $\eta_j$ with finite logarithmic expectations tending to $+\infty$. Transporting them to a fixed uniform density on a bounded rectangle keeps the variances bounded while $E[\ln J_{T_j}\mid\rho_{qp}]\to+\infty$, so $U_\rho(T_j)\to-\infty$. If $S[\rho_{qp}]=+\infty$, every admissible frame retains infinite differential entropy and must have an infinite variance. Thus $U_\rho(T)=+\infty$ in every frame.
+	For any $s\in\mathbb{R}$, the stated inequality for every transformation is equivalent to the infimum in \eqref{entropyCoordinateInfimum} being at least $\frac{1}{(2\pi e)^{n/2}}e^s$. By \eqref{entropyCoordinateInfimum}, this holds if and only if $S[\rho_{x^i}]\geq s$. Under this condition, equality requires finite variances, and Proposition \ref{entropyVarianceIdentity} shows that it holds if and only if $S[\rho_{x^i}]=s$ and $D(\rho_{y^j}\Vert G_{y^j})=0$, that is, $\rho_{y^j}$ is a product Gaussian.
+\end{proof}
 
 \section{Projective maps and unitary evolution}\label{mr-fa-projectiveProcesses}
 
