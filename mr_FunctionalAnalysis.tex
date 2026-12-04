@@ -1194,66 +1194,128 @@ Let $\mathcal{P}(\mathcal{H})$ and $\mathcal{D}(\mathcal{H})$ be the projective 
 	Continuity at the endpoints, where $F(0)=1$ and $F(1)=0$, establishes strict monotonicity on $[0,1]$ and therefore invertibility.
 \end{proof}
 
-\section{Differential entropy and coordinate transformations}\label{mr-fa-differentialEntropy}
+\section{Shannon differential entropy}\label{mr-fa-differentialEntropy}
 
-\subsection{Admissible coordinate transformations}\label{mr-fa-entropyCoordinates}
-
-% Source: community-articles/briefs/004-ClassicalUncertaintyPrinciple.tex:38
+In this section, all coordinate families considered are assumed to be jointly absolutely continuous: their joint probability laws are absolutely continuous with respect to the corresponding Lebesgue measures, and therefore their joint probability density functions exist.
 
 \begin{defn}
-The Shannon differential entropy $S[\rho_{qp}]=-\int\rho_{qp}\ln(h \rho_{qp})\,dqdp$ is calculated on the given coordinates. Similarly for expectations $E[A\mid\rho_{qp}]=\int A(q,p)\rho_{qp}\,dqdp$. Where indicated, infinite variance or entropy is allowed. We use the extended variance $\sigma_X^2=\inf_{a\in\mathbb{R}}E[(X-a)^2\mid\rho_{qp}]\in[0,+\infty]$, which remains defined even when the mean does not exist.
+	By $\rho_{x^i}$ we denote a joint probability density function over $n$ random variables indexed by $i \in [1, n]$.
+	
+	By $E[A\mid\rho_{x^i}]$, or simply $E[A]$ when the density is clear from context, we denote the expectation of a measurable function $A:\mathbb{R}^n\to\mathbb{R}$, given by $\int_{\mathbb{R}^n} A(x^i)\rho_{x^i}\,dx^1\cdots dx^n$. This expectation is defined as an extended real value when the positive and negative parts of $A$ do not both have infinite expectation.
+	
+	By $\sigma_{A}^2\mid\rho_{x^i}$, or simply $\sigma_A^2$ when the density is clear from context, we denote the extended variance of $A$ defined by $\inf_{a\in\mathbb{R}}E[(A-a)^2\mid\rho_{x^i}]\in[0,+\infty]$, which remains defined even when the mean does not exist.
 \end{defn}
-
-% Source: community-articles/briefs/004-ClassicalUncertaintyPrinciple.tex:40
 
 \begin{defn}
-	For a distribution $\rho$ with density $\rho_{qp}$, an admissible coordinate transformation is a $C^1$ diffeomorphism $T=(f,g):\mathbb{R}^2\to U$ onto an open region $U\subseteq\mathbb{R}^2$, with $C^1$ inverse and $E[|\ln J_T|\mid\rho_{qp}]<\infty$, where $J_T=|\det DT|$ is the absolute Jacobian determinant.
+	A coordinate transformation $T:\mathbb{R}^n\to\mathbb{R}^n$, with $y^i=T^i(x^j)$, is an invertible measurable transformation that transports every joint probability density to a joint probability density. The coordinate transformation is differentiable if $T \in C^1$ and smooth if $T \in C^\infty$.
 \end{defn}
-
-% Source: community-articles/briefs/004-ClassicalUncertaintyPrinciple.tex:43
 
 \begin{defn}
-The region $U$ may be bounded. A coordinate density on $U$ is extended by zero when regarded as a function on $\mathbb{R}^2$.
+	Given $\rho_{x^i}$, its Shannon differential entropy is $S[\rho_{x^i}]=-\int_{\mathbb{R}^n}\rho_{x^i}\ln\rho_{x^i}\,dx^1\cdots dx^n$, with $0\ln0=0$. The entropy is defined as an extended real value when the positive and negative parts of the integrand do not both have infinite integral.
 \end{defn}
 
-% Source: community-articles/briefs/004-ClassicalUncertaintyPrinciple.tex:47
+\subsection{Entropy under coordinate transformations}\label{mr-fa-entropyCoordinates}
 
-\begin{prop}\label{entropyVarianceIdentity}
-	Let $\rho_{qp}(q,p)$ be a probability density with finite entropy $S[\rho_{qp}]$. Let $T: (q,p) \mapsto (f(q,p),g(q,p))$ be an admissible coordinate change such that $\rho_{fg}(f,g)$ has finite variances $(\sigma_f^2,\sigma_g^2)$. Let $G_{fg}$ be the product of two Gaussians with the same means and variances. Then
-	\begin{equation}\label{entropyVarianceEquality}
-		\sigma_f\sigma_g=\frac{h}{2\pi e}e^{S[\rho_{qp}]}e^{E[\ln J_T\mid\rho_{qp}]}e^{D(\rho_{fg}\Vert G_{fg})}
-	\end{equation}
-	where $J_T$ is the absolute Jacobian determinant of $T$.
+\begin{prop}\label{mr-fa-entropyCoordinateTransformation}
+	Whenever the right-hand side is well-defined, the change in entropy by a differentiable transformation $T$ is given by
+	$$
+		S[\rho_{y^i}]=S[\rho_{x^j}]+E[\ln J_T\mid\rho_{x^j}]
+	$$
+	where $J_T=|\det DT|$ is the absolute Jacobian determinant.
 \end{prop}
 
 \begin{proof}
-	Admissibility and the standard coordinate-transformation law for differential entropy \cite[Lemma 2]{RioulCosta} ensure that $S[\rho_{fg}]$ is finite as well. Adding and subtracting the intermediate entropies gives
+	The change-of-variables formula gives
 	\begin{equation*}
-		S[G_{fg}]=S[\rho_{qp}]+\bigl(S[\rho_{fg}]-S[\rho_{qp}]\bigr)+\bigl(S[G_{fg}]-S[\rho_{fg}]\bigr).
+		\rho_{y^i}(T(x^j))=\frac{\rho_{x^j}(x^j)}{J_T(x^j)}
 	\end{equation*}
-	The first difference is the coordinate contribution $E[\ln J_T\mid\rho_{qp}]$. For the second difference, note that, since $G_{fg}$ is a Gaussian with the same means and variances as $\rho_{fg}$, calculations show that $\int \rho_{fg} \ln G_{fg} df dg = \int G_{fg}  \ln G_{fg} df dg$. Therefore $S[G_{fg}]-S[\rho_{fg}] = D(\rho_{fg}\Vert G_{fg})$ is the Kullback--Leibler (KL) divergence between the two distributions.
+	almost surely under $\rho_{x^j}$. Taking logarithms yields
+	\begin{equation*}
+		-\ln\rho_{y^i}(T(x^j))=-\ln\rho_{x^j}(x^j)+\ln J_T(x^j).
+	\end{equation*}
+	Taking expectations under $\rho_{x^j}$ gives the stated entropy transformation formula, whenever the right-hand side is well-defined.
+\end{proof}
+
+\begin{defn}
+	A \textbf{log-integrable transformation} for $\rho_{x^i}$ is a differentiable coordinate transformation $T$ such that $E[|\ln J_T|\mid\rho_{x^i}]<\infty$.
+\end{defn}
+
+\begin{coro}\label{mr-fa-logIntegrableEntropyChange}
+	A log-integrable transformation for $\rho_{x^i}$ changes its entropy by a constant, and therefore it remains well-defined.
+\end{coro}
+
+\begin{proof}
+	Log-integrability implies $E[\ln J_T\mid\rho_{x^i}]\in\mathbb{R}$. Whenever $S[\rho_{x^i}]$ is well-defined, Proposition \ref{mr-fa-entropyCoordinateTransformation} therefore adds a finite constant to it. A finite entropy remains finite, while $+\infty$ and $-\infty$ retain their respective values.
+\end{proof}
+
+\begin{prop}\label{entropyVarianceIdentity}
+	Let $\rho_{x^i}$ have finite entropy $S[\rho_{x^i}]$. Let $T$ be a log-integrable transformation for $\rho_{x^i}$ such that $\rho_{y^j}$ has finite variances $\sigma_{y^i}^2$ for all $i \in [1,n]$. Let $G_{y^j}$ be the product of $n$ Gaussians with the same means and variances. Then
+	\begin{equation}\label{entropyVarianceEquality}
+		\prod_{i=1}^n\sigma_{y^i}=\frac{1}{(2\pi e)^{n/2}}e^{S[\rho_{x^i}]}e^{E[\ln J_T\mid\rho_{x^i}]}e^{D(\rho_{y^j}\Vert G_{y^j})}
+	\end{equation}
+	where $D(\rho_{y^j}\Vert G_{y^j})$ is the KL divergence.
+\end{prop}
+
+\begin{proof}
+	Corollary \ref{mr-fa-logIntegrableEntropyChange} ensures that $S[\rho_{y^j}]$ is finite. Each $\sigma_{y^i}>0$, since a joint probability density cannot be concentrated on a coordinate hyperplane. Thus $G_{y^j}$ is nondegenerate and has finite entropy.
+
+	Adding and subtracting the intermediate entropies gives
+	\begin{equation*}
+		S[G_{y^j}]=S[\rho_{x^i}]+\bigl(S[\rho_{y^j}]-S[\rho_{x^i}]\bigr)+\bigl(S[G_{y^j}]-S[\rho_{y^j}]\bigr).
+	\end{equation*}
+	The first difference is the coordinate contribution $E[\ln J_T\mid\rho_{x^i}]$, by Proposition \ref{mr-fa-entropyCoordinateTransformation}. For the second difference, $\rho_{y^j}$ and $G_{y^j}$ have the same coordinate means and variances. Thus $E[y^i]$ has the same value under both densities, and the logarithm of the product Gaussian is
+	\begin{equation*}
+		\ln G_{y^j}(y^j)
+		=-\sum_{i=1}^n\ln\left(\sqrt{2\pi}\,\sigma_{y^i}\right)
+		-\frac12\sum_{i=1}^n\frac{(y^i-E[y^i])^2}{\sigma_{y^i}^2}.
+	\end{equation*}
+	The matching variances give, for all $i \in [1,n]$,
+	\begin{equation*}
+		E[(y^i-E[y^i])^2\mid\rho_{y^j}]
+		=\sigma_{y^i}^2
+		=E[(y^i-E[y^i])^2\mid G_{y^j}].
+	\end{equation*}
+	Taking expectations of the logarithm therefore gives
+	\begin{equation*}
+		\begin{aligned}
+			E[\ln G_{y^j}\mid\rho_{y^j}]
+			&=-\sum_{i=1}^n\ln\left(\sqrt{2\pi}\,\sigma_{y^i}\right)
+			-\frac12\sum_{i=1}^n\frac{\sigma_{y^i}^2}{\sigma_{y^i}^2} =-\sum_{i=1}^n\ln\left(\sqrt{2\pi}\,\sigma_{y^i}\right)-\frac n2\\
+			&=E[\ln G_{y^j}\mid G_{y^j}].
+		\end{aligned}
+	\end{equation*}
+	These expectations are finite, and therefore the second difference is
+	\begin{equation*}
+		S[G_{y^j}]-S[\rho_{y^j}]
+		=E[\ln\rho_{y^j}\mid\rho_{y^j}]-E[\ln G_{y^j}\mid\rho_{y^j}]
+		=D(\rho_{y^j}\Vert G_{y^j}).
+	\end{equation*}
 
 	Substituting these contributions and the Gaussian entropy formula \cite[Section 8.4]{CoverThomas} gives
 	\begin{equation*}
-		\ln\left(\frac{2\pi e\,\sigma_f\sigma_g}{h}\right)=S[G_{fg}]=S[\rho_{qp}]+E[\ln J_T\mid\rho_{qp}]+D(\rho_{fg}\Vert G_{fg}).
+		\ln\left((2\pi e)^{n/2}\prod_{i=1}^n\sigma_{y^i}\right)
+		=S[G_{y^j}]
+		=S[\rho_{x^i}]+E[\ln J_T\mid\rho_{x^i}]+D(\rho_{y^j}\Vert G_{y^j}).
 	\end{equation*}
 	Exponentiating proves \eqref{entropyVarianceEquality}.
 \end{proof}
 
-% Source: community-articles/briefs/004-ClassicalUncertaintyPrinciple.tex:71
-
 \begin{prop}\label{smoothEntropyCoordinates}
-	Let $\rho_{qp}(q,p)$ be a positive smooth probability density with finite $S[\rho_{qp}]$. There is a smooth admissible coordinate change for which $\rho_{fg}$ is a product Gaussian with $S[\rho_{fg}]=0$. In these coordinates, $\sigma_f\sigma_g=\frac{h}{2\pi e}$ and $S[\rho_{qp}]=-E[\ln J_T\mid\rho_{qp}]$.
+	Let $\rho_{x^i}>0$ be smooth with finite $S[\rho_{x^i}]$. There is a smooth log-integrable transformation for $\rho_{x^i}$ for which $\rho_{y^j}$ is a product Gaussian with $S[\rho_{y^j}]=0$. In these coordinates, $\prod_{i=1}^n\sigma_{y^i}=\frac{1}{(2\pi e)^{n/2}}$ and $S[\rho_{x^i}]=-E[\ln J_T\mid\rho_{x^i}]$.
 \end{prop}
 
 \begin{proof}
-	Choose $s,t>0$ with $st=\frac{h}{2\pi e}$, and let $G_{fg}(f,g)=\frac{1}{2\pi st}e^{-\frac{f^2}{2s^2}}e^{-\frac{g^2}{2t^2}}$. Its entropy is $S[G_{fg}]=\ln\left(\frac{2\pi e\,st}{h}\right)=0$. By the smooth volume-transport theorem of Greene and Shiohama \cite[Theorem 1]{GreeneShiohama}, there is a smooth diffeomorphism $T:\mathbb{R}^2\to\mathbb{R}^2$ with $\rho_{qp}(q,p)=G_{fg}(T(q,p))J_T(q,p)$. The two volume forms have the same total mass, and every end has finite volume because that total mass is finite. Thus $\rho_{fg}=G_{fg}$.
-
-	Finite $S[\rho_{qp}]$ gives $E[|\ln\rho_{qp}|\mid\rho_{qp}]<\infty$. Also $E[|\ln G_{fg}(T)|\mid\rho_{qp}]=E[|\ln G_{fg}|\mid G_{fg}]<\infty$, so
+	Choose positive $\sigma_{y^i}$ with $\prod_{i=1}^n\sigma_{y^i}=\frac{1}{(2\pi e)^{n/2}}$, and let
 	\begin{equation*}
-		E[|\ln J_T|\mid\rho_{qp}]\leq E[|\ln\rho_{qp}|\mid\rho_{qp}]+E[|\ln G_{fg}|\mid G_{fg}]<\infty.
+		G_{y^j}(y^j)=\prod_{i=1}^n\frac{1}{\sqrt{2\pi}\,\sigma_{y^i}}e^{-\frac{(y^i)^2}{2\sigma_{y^i}^2}}.
 	\end{equation*}
-	Thus $T$ is admissible. The coordinate entropy formula gives $0=S[\rho_{fg}]=S[\rho_{qp}]+E[\ln J_T\mid\rho_{qp}]$, proving the result.
+	Its entropy is $S[G_{y^j}]=\ln\left((2\pi e)^{n/2}\prod_{i=1}^n\sigma_{y^i}\right)=0$. By the smooth volume-transport theorem of Greene and Shiohama \cite[Theorem 1]{GreeneShiohama}, there is a smooth diffeomorphism $T:\mathbb{R}^n\to\mathbb{R}^n$ with $\rho_{x^i}(x^i)=G_{y^j}(T(x^i))J_T(x^i)$. The two volume forms have the same total mass, and every end has finite volume because that total mass is finite. Thus $\rho_{y^j}=G_{y^j}$.
+
+	Finite $S[\rho_{x^i}]$ gives $E[|\ln\rho_{x^i}|\mid\rho_{x^i}]<\infty$. Also $E[|\ln G_{y^j}(T)|\mid\rho_{x^i}]=E[|\ln G_{y^j}|\mid G_{y^j}]<\infty$, so
+	\begin{equation*}
+		E[|\ln J_T|\mid\rho_{x^i}]\leq E[|\ln\rho_{x^i}|\mid\rho_{x^i}]+E[|\ln G_{y^j}|\mid G_{y^j}]<\infty.
+	\end{equation*}
+	Thus $T$ is log-integrable for $\rho_{x^i}$. Proposition \ref{mr-fa-entropyCoordinateTransformation} gives $0=S[\rho_{y^j}]=S[\rho_{x^i}]+E[\ln J_T\mid\rho_{x^i}]$, proving the result.
 \end{proof}
 
 \subsection{Measurable densities and extended entropy}\label{mr-fa-measurableEntropy}
