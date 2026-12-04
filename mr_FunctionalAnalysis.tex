@@ -1194,7 +1194,7 @@ Let $\mathcal{P}(\mathcal{H})$ and $\mathcal{D}(\mathcal{H})$ be the projective 
 	Continuity at the endpoints, where $F(0)=1$ and $F(1)=0$, establishes strict monotonicity on $[0,1]$ and therefore invertibility.
 \end{proof}
 
-\section{Shannon differential entropy}\label{mr-fa-differentialEntropy}
+\section{Shannon differential entropy}\label{mr-sec-shannonDifferentialEntropy}
 
 In this section, all coordinate families considered are assumed to be jointly absolutely continuous: their joint probability laws are absolutely continuous with respect to the corresponding Lebesgue measures, and therefore their joint probability density functions exist.
 
@@ -1210,13 +1210,13 @@ In this section, all coordinate families considered are assumed to be jointly ab
 	A coordinate transformation $T:\mathbb{R}^n\to\mathbb{R}^n$, with $y^i=T^i(x^j)$, is an invertible measurable transformation that transports every joint probability density to a joint probability density. The coordinate transformation is differentiable if $T \in C^1$ and smooth if $T \in C^\infty$.
 \end{defn}
 
-\begin{defn}
+\begin{defn}\label{mr-defShannonDifferentialEntropy}
 	Given $\rho_{x^i}$, its Shannon differential entropy is $S[\rho_{x^i}]=-\int_{\mathbb{R}^n}\rho_{x^i}\ln\rho_{x^i}\,dx^1\cdots dx^n$, with $0\ln0=0$. The entropy is defined as an extended real value when the positive and negative parts of the integrand do not both have infinite integral.
 \end{defn}
 
-\subsection{Entropy under coordinate transformations}\label{mr-fa-entropyCoordinates}
+\subsection{Entropy under coordinate transformations}
 
-\begin{prop}\label{mr-fa-entropyCoordinateTransformation}
+\begin{prop}\label{mr-entropyCoordinateTransformation}
 	Whenever the right-hand side is well-defined, the change in entropy by a differentiable transformation $T$ is given by
 	$$
 		S[\rho_{y^i}]=S[\rho_{x^j}]+E[\ln J_T\mid\rho_{x^j}]
@@ -1236,34 +1236,34 @@ In this section, all coordinate families considered are assumed to be jointly ab
 	Taking expectations under $\rho_{x^j}$ gives the stated entropy transformation formula, whenever the right-hand side is well-defined.
 \end{proof}
 
-\begin{defn}
+\begin{defn}\label{mr-defLogIntegrableTransformation}
 	A \textbf{log-integrable transformation} for $\rho_{x^i}$ is a differentiable coordinate transformation $T$ such that $E[|\ln J_T|\mid\rho_{x^i}]<\infty$.
 \end{defn}
 
-\begin{coro}\label{mr-fa-logIntegrableEntropyChange}
+\begin{coro}\label{mr-logIntegrableEntropyChange}
 	A log-integrable transformation for $\rho_{x^i}$ changes its entropy by a constant, and therefore it remains well-defined.
 \end{coro}
 
 \begin{proof}
-	Log-integrability implies $E[\ln J_T\mid\rho_{x^i}]\in\mathbb{R}$. Whenever $S[\rho_{x^i}]$ is well-defined, Proposition \ref{mr-fa-entropyCoordinateTransformation} therefore adds a finite constant to it. A finite entropy remains finite, while $+\infty$ and $-\infty$ retain their respective values.
+	Log-integrability implies $E[\ln J_T\mid\rho_{x^i}]\in\mathbb{R}$. Whenever $S[\rho_{x^i}]$ is well-defined, Proposition \ref{mr-entropyCoordinateTransformation} therefore adds a finite constant to it. A finite entropy remains finite, while $+\infty$ and $-\infty$ retain their respective values.
 \end{proof}
 
-\begin{prop}\label{entropyVarianceIdentity}
+\begin{prop}\label{mr-entropyVarianceIdentity}
 	Let $\rho_{x^i}$ have finite entropy $S[\rho_{x^i}]$. Let $T$ be a log-integrable transformation for $\rho_{x^i}$ such that $\rho_{y^j}$ has finite variances $\sigma_{y^i}^2$ for all $i \in [1,n]$. Let $G_{y^j}$ be the product of $n$ Gaussians with the same means and variances. Then
-	\begin{equation}\label{entropyVarianceEquality}
+	\begin{equation}\label{mr-eq-entropyVarianceEquality}
 		\prod_{i=1}^n\sigma_{y^i}=\frac{1}{(2\pi e)^{n/2}}e^{S[\rho_{x^i}]}e^{E[\ln J_T\mid\rho_{x^i}]}e^{D(\rho_{y^j}\Vert G_{y^j})}
 	\end{equation}
 	where $D(\rho_{y^j}\Vert G_{y^j})$ is the KL divergence.
 \end{prop}
 
 \begin{proof}
-	Corollary \ref{mr-fa-logIntegrableEntropyChange} ensures that $S[\rho_{y^j}]$ is finite. Each $\sigma_{y^i}>0$, since a joint probability density cannot be concentrated on a coordinate hyperplane. Thus $G_{y^j}$ is nondegenerate and has finite entropy.
+	Corollary \ref{mr-logIntegrableEntropyChange} ensures that $S[\rho_{y^j}]$ is finite. Each $\sigma_{y^i}>0$, since a joint probability density cannot be concentrated on a coordinate hyperplane. Thus $G_{y^j}$ is nondegenerate and has finite entropy.
 
 	Adding and subtracting the intermediate entropies gives
 	\begin{equation*}
 		S[G_{y^j}]=S[\rho_{x^i}]+\bigl(S[\rho_{y^j}]-S[\rho_{x^i}]\bigr)+\bigl(S[G_{y^j}]-S[\rho_{y^j}]\bigr).
 	\end{equation*}
-	The first difference is the coordinate contribution $E[\ln J_T\mid\rho_{x^i}]$, by Proposition \ref{mr-fa-entropyCoordinateTransformation}. For the second difference, $\rho_{y^j}$ and $G_{y^j}$ have the same coordinate means and variances. Thus $E[y^i]$ has the same value under both densities, and the logarithm of the product Gaussian is
+	The first difference is the coordinate contribution $E[\ln J_T\mid\rho_{x^i}]$, by Proposition \ref{mr-entropyCoordinateTransformation}. For the second difference, $\rho_{y^j}$ and $G_{y^j}$ have the same coordinate means and variances. Thus $E[y^i]$ has the same value under both densities, and the logarithm of the product Gaussian is
 	\begin{equation*}
 		\ln G_{y^j}(y^j)
 		=-\sum_{i=1}^n\ln\left(\sqrt{2\pi}\,\sigma_{y^i}\right)
@@ -1297,10 +1297,10 @@ In this section, all coordinate families considered are assumed to be jointly ab
 		=S[G_{y^j}]
 		=S[\rho_{x^i}]+E[\ln J_T\mid\rho_{x^i}]+D(\rho_{y^j}\Vert G_{y^j}).
 	\end{equation*}
-	Exponentiating proves \eqref{entropyVarianceEquality}.
+	Exponentiating proves \eqref{mr-eq-entropyVarianceEquality}.
 \end{proof}
 
-\begin{prop}\label{smoothEntropyCoordinates}
+\begin{prop}\label{mr-smoothGaussianCoordinates}
 	Let $\rho_{x^i}>0$ be smooth with finite $S[\rho_{x^i}]$. There is a smooth log-integrable transformation for $\rho_{x^i}$ for which $\rho_{y^j}$ is a product Gaussian with $S[\rho_{y^j}]=0$. In these coordinates, $\prod_{i=1}^n\sigma_{y^i}=\frac{1}{(2\pi e)^{n/2}}$ and $S[\rho_{x^i}]=-E[\ln J_T\mid\rho_{x^i}]$.
 \end{prop}
 
@@ -1315,12 +1315,12 @@ In this section, all coordinate families considered are assumed to be jointly ab
 	\begin{equation*}
 		E[|\ln J_T|\mid\rho_{x^i}]\leq E[|\ln\rho_{x^i}|\mid\rho_{x^i}]+E[|\ln G_{y^j}|\mid G_{y^j}]<\infty.
 	\end{equation*}
-	Thus $T$ is log-integrable for $\rho_{x^i}$. Proposition \ref{mr-fa-entropyCoordinateTransformation} gives $0=S[\rho_{y^j}]=S[\rho_{x^i}]+E[\ln J_T\mid\rho_{x^i}]$, proving the result.
+	Thus $T$ is log-integrable for $\rho_{x^i}$. Proposition \ref{mr-entropyCoordinateTransformation} gives $0=S[\rho_{y^j}]=S[\rho_{x^i}]+E[\ln J_T\mid\rho_{x^i}]$, proving the result.
 \end{proof}
 
-\subsection{Entropy-uncertainty relationship}\label{mr-fa-measurableEntropy}
+\subsection{Entropy-uncertainty relationship}
 
-\begin{lemma}\label{smoothReference}
+\begin{lemma}\label{mr-smoothReferenceDensity}
 	Let $\rho_{x^i}$ have finite $S[\rho_{x^i}]$. There is a bounded positive smooth probability density $\eta_0$ on $\mathbb{R}^n$ such that $E[|\ln\eta_0|\mid\rho_{x^i}]<\infty$ and $D(\rho_{x^i}\Vert\eta_0)<\infty$.
 \end{lemma}
 
@@ -1350,12 +1350,12 @@ In this section, all coordinate families considered are assumed to be jointly ab
 	\end{equation*}
 \end{proof}
 
-\begin{lemma}\label{smoothLogApproximation}
+\begin{lemma}\label{mr-smoothKLApproximation}
 	Let $\rho_{x^i}$ have finite $S[\rho_{x^i}]$. For every $\varepsilon>0$, there is a positive smooth probability density $\eta$ on $\mathbb{R}^n$ such that $E[|\ln\eta|\mid\rho_{x^i}]<\infty$ and $D(\rho_{x^i}\Vert\eta)<\varepsilon$.
 \end{lemma}
 
 \begin{proof}
-	Let $\eta_0$ be given by Lemma \ref{smoothReference}. The Donsker--Varadhan variational formula \cite[Theorem 3.3]{Rezakhanlou} gives
+	Let $\eta_0$ be given by Lemma \ref{mr-smoothReferenceDensity}. The Donsker--Varadhan variational formula \cite[Theorem 3.3]{Rezakhanlou} gives
 	\begin{equation*}
 		D(\rho_{x^i}\Vert\eta_0)
 		=\sup_{\phi\in C_c^\infty(\mathbb{R}^n)}
@@ -1381,7 +1381,7 @@ In this section, all coordinate families considered are assumed to be jointly ab
 	\end{equation*}
 \end{proof}
 
-\begin{lemma}\label{gaussianTransportError}
+\begin{lemma}\label{mr-gaussianTransportError}
 	Let $\rho_{x^i}$ have finite $S[\rho_{x^i}]$, and let $\eta$ be a positive smooth probability density on $\mathbb{R}^n$ with $E[|\ln\eta|\mid\rho_{x^i}]<\infty$ and $D(\rho_{x^i}\Vert\eta)<\infty$. There is a smooth log-integrable transformation $T$ for $\rho_{x^i}$ such that $\rho_{y^j}$ has finite coordinate variances and
 	\begin{equation*}
 		0\leq
@@ -1392,7 +1392,7 @@ In this section, all coordinate families considered are assumed to be jointly ab
 \end{lemma}
 
 \begin{proof}
-	Let $\gamma$ be the standard $n$-dimensional Gaussian density. As in the proof of Proposition \ref{smoothEntropyCoordinates}, the smooth volume-transport theorem \cite[Theorem 1]{GreeneShiohama} gives a smooth diffeomorphism $T:\mathbb{R}^n\to\mathbb{R}^n$ with $\eta(x^i)=\gamma(T(x^i))J_T(x^i)$. Applying $T$ to the original density and changing variables gives
+	Let $\gamma$ be the standard $n$-dimensional Gaussian density. As in the proof of Proposition \ref{mr-smoothGaussianCoordinates}, the smooth volume-transport theorem \cite[Theorem 1]{GreeneShiohama} gives a smooth diffeomorphism $T:\mathbb{R}^n\to\mathbb{R}^n$ with $\eta(x^i)=\gamma(T(x^i))J_T(x^i)$. Applying $T$ to the original density and changing variables gives
 	\begin{equation*}
 		D(\rho_{y^j}\Vert\gamma)
 		=\int_{\mathbb{R}^n}\rho_{x^i}\ln\left(\frac{\rho_{x^i}}{\eta}\right)\,dx^1\cdots dx^n
@@ -1413,14 +1413,14 @@ In this section, all coordinate families considered are assumed to be jointly ab
 		E[|\ln J_T|\mid\rho_{x^i}]
 		\leq E[|\ln\eta|\mid\rho_{x^i}]+E[|\ln\gamma|\mid\rho_{y^j}]<\infty.
 	\end{equation*}
-	Thus $T$ is log-integrable for $\rho_{x^i}$, and Corollary \ref{mr-fa-logIntegrableEntropyChange} ensures that $S[\rho_{y^j}]$ is finite.
+	Thus $T$ is log-integrable for $\rho_{x^i}$, and Corollary \ref{mr-logIntegrableEntropyChange} ensures that $S[\rho_{y^j}]$ is finite.
 
-	Let $G_{y^j}$ be the product Gaussian with the same coordinate means and variances as $\rho_{y^j}$. The logarithmic ratio $\ln(G_{y^j}/\gamma)$ is a sum of quadratic polynomials in the separate coordinates. As in the proof of Proposition \ref{entropyVarianceIdentity}, its expectations under $\rho_{y^j}$ and $G_{y^j}$ agree and are finite. Consequently,
+	Let $G_{y^j}$ be the product Gaussian with the same coordinate means and variances as $\rho_{y^j}$. The logarithmic ratio $\ln(G_{y^j}/\gamma)$ is a sum of quadratic polynomials in the separate coordinates. As in the proof of Proposition \ref{mr-entropyVarianceIdentity}, its expectations under $\rho_{y^j}$ and $G_{y^j}$ agree and are finite. Consequently,
 	\begin{equation*}
 		D(\rho_{y^j}\Vert\gamma)
 		=D(\rho_{y^j}\Vert G_{y^j})+D(G_{y^j}\Vert\gamma).
 	\end{equation*}
-	Proposition \ref{entropyVarianceIdentity} now gives
+	Proposition \ref{mr-entropyVarianceIdentity} now gives
 	\begin{equation*}
 		\begin{aligned}
 			\ln\left((2\pi e)^{n/2}\prod_{i=1}^n\sigma_{y^i}\right)
@@ -1434,9 +1434,9 @@ In this section, all coordinate families considered are assumed to be jointly ab
 	which proves the estimate.
 \end{proof}
 
-\begin{prop}\label{measurableEntropyCoordinates}
+\begin{prop}\label{mr-entropyUncertaintyEquivalence}
 	Let $\rho_{x^i}$ have finite $S[\rho_{x^i}]$. Then
-	\begin{equation}\label{entropyCoordinateInfimum}
+	\begin{equation}\label{mr-eq-entropyVarianceInfimum}
 		\inf_T\left[\left(\prod_{i=1}^n\sigma_{y^i}\right)e^{-E[\ln J_T\mid\rho_{x^i}]}\right]
 		=\frac{1}{(2\pi e)^{n/2}}e^{S[\rho_{x^i}]},
 	\end{equation}
@@ -1450,29 +1450,29 @@ In this section, all coordinate families considered are assumed to be jointly ab
 \end{prop}
 
 \begin{proof}
-	For every log-integrable transformation with finite coordinate variances, Proposition \ref{entropyVarianceIdentity} gives
+	For every log-integrable transformation with finite coordinate variances, Proposition \ref{mr-entropyVarianceIdentity} gives
 	\begin{equation*}
 		\left(\prod_{i=1}^n\sigma_{y^i}\right)e^{-E[\ln J_T\mid\rho_{x^i}]}
 		=\frac{1}{(2\pi e)^{n/2}}e^{S[\rho_{x^i}]}e^{D(\rho_{y^j}\Vert G_{y^j})}
 		\geq\frac{1}{(2\pi e)^{n/2}}e^{S[\rho_{x^i}]}.
 	\end{equation*}
-	An infinite coordinate variance makes the left-hand side infinite. This proves the lower bound in \eqref{entropyCoordinateInfimum}. If $\rho_{x^i}$ is positive and smooth, Proposition \ref{smoothEntropyCoordinates} attains this bound.
+	An infinite coordinate variance makes the left-hand side infinite. This proves the lower bound in \eqref{mr-eq-entropyVarianceInfimum}. If $\rho_{x^i}$ is positive and smooth, Proposition \ref{mr-smoothGaussianCoordinates} attains this bound.
 
-	Suppose, for contradiction, that the infimum in \eqref{entropyCoordinateInfimum} is strictly greater than the stated value. Then there is an $\varepsilon>0$ such that
+	Suppose, for contradiction, that the infimum in \eqref{mr-eq-entropyVarianceInfimum} is strictly greater than the stated value. Then there is an $\varepsilon>0$ such that
 	\begin{equation*}
 		\ln\left((2\pi e)^{n/2}\prod_{i=1}^n\sigma_{y^i}\right)
 		-E[\ln J_T\mid\rho_{x^i}]-S[\rho_{x^i}]
 		\geq\varepsilon
 	\end{equation*}
-	for every log-integrable transformation. Lemma \ref{smoothLogApproximation} gives a positive smooth density $\eta$ with $E[|\ln\eta|\mid\rho_{x^i}]<\infty$ and $D(\rho_{x^i}\Vert\eta)<\varepsilon$. Lemma \ref{gaussianTransportError} then gives a smooth log-integrable transformation with finite coordinate variances for which
+	for every log-integrable transformation. Lemma \ref{mr-smoothKLApproximation} gives a positive smooth density $\eta$ with $E[|\ln\eta|\mid\rho_{x^i}]<\infty$ and $D(\rho_{x^i}\Vert\eta)<\varepsilon$. Lemma \ref{mr-gaussianTransportError} then gives a smooth log-integrable transformation with finite coordinate variances for which
 	\begin{equation*}
 		\ln\left((2\pi e)^{n/2}\prod_{i=1}^n\sigma_{y^i}\right)
 		-E[\ln J_T\mid\rho_{x^i}]-S[\rho_{x^i}]
 		\leq D(\rho_{x^i}\Vert\eta)<\varepsilon,
 	\end{equation*}
-	a contradiction. This proves \eqref{entropyCoordinateInfimum}.
+	a contradiction. This proves \eqref{mr-eq-entropyVarianceInfimum}.
 
-	For any $s\in\mathbb{R}$, the stated inequality for every transformation is equivalent to the infimum in \eqref{entropyCoordinateInfimum} being at least $\frac{1}{(2\pi e)^{n/2}}e^s$. By \eqref{entropyCoordinateInfimum}, this holds if and only if $S[\rho_{x^i}]\geq s$. Under this condition, equality requires finite variances, and Proposition \ref{entropyVarianceIdentity} shows that it holds if and only if $S[\rho_{x^i}]=s$ and $D(\rho_{y^j}\Vert G_{y^j})=0$, that is, $\rho_{y^j}$ is a product Gaussian.
+	For any $s\in\mathbb{R}$, the stated inequality for every transformation is equivalent to the infimum in \eqref{mr-eq-entropyVarianceInfimum} being at least $\frac{1}{(2\pi e)^{n/2}}e^s$. By \eqref{mr-eq-entropyVarianceInfimum}, this holds if and only if $S[\rho_{x^i}]\geq s$. Under this condition, equality requires finite variances, and Proposition \ref{mr-entropyVarianceIdentity} shows that it holds if and only if $S[\rho_{x^i}]=s$ and $D(\rho_{y^j}\Vert G_{y^j})=0$, that is, $\rho_{y^j}$ is a product Gaussian.
 \end{proof}
 
 \section{Projective maps and unitary evolution}\label{mr-fa-projectiveProcesses}
