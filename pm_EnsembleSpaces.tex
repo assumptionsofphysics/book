@@ -8,6 +8,7 @@
 \newcommand\mix{\mathrm{mix}}
 \newcommand\component{\mathrm{comp}}
 \newcommand\face{\mathrm{face}}
+\newcommand\evface{\mathrm{evface}}
 \newcommand\cospan{\mathrm{cospan}}
 \newcommand\dist{\mathrm{dist}}
 \newcommand\hull{\mathrm{hull}}
@@ -4576,13 +4577,23 @@ There is still a lot of work that needs to be done to characterize these lattice
 
 \section{Random variables}\label{pm-es-randomVariables}
 
+In this section we introduce a general notion of random variables on ensemble spaces that generalizes random variables in classical probability theory and POVMs/PVMs in quantum mechanics. The general idea is to map from ensemble spaces into classical probability spaces while imposing basic consistency requirements. This creates a nice, rich theory that recovers a lot of results with very few starting points.
+
+Note that, in principle, probability spaces, with suitable adjustments, are ensemble spaces themselves. Therefore, in a larger theory, we could treat random variables as a special case of maps between ensemble spaces. We leave this idea for future work.
+
+\subsection{Basic definitions}
+
+A random variable will be defined as a map from an ensemble space to a probability space. The ensembles can be understood as preparations while the probability distributions as the outcome of a measurement. The map will need to preserve mixing, as the mixture of the preparations will lead to the mixture of the outcome distributions. Moreover, since the output measures the input, the variability increase introduced by a mixture of preparations cannot be smaller than the variability increase on the outcome. Therefore there will be a bound that the entropy of the probability distributions will need to satisfy.
+
+In general, mutual exclusivity does not transfer exactly through a random variable. If you have an event $A$ and two preparations, one that consistently produces the event with probability one and the other with probability zero, the two preparations are mutually exclusive. In fact you can, consistently, use the measurement to tell the two cases apart. However, if you took all such preparations, you will not, in general, find a complete set of mutually exclusive preparations. For example, you could find a preparation that, in principle, is mutually exclusive with all the preparations that give probability one or zero for that event, but gives a probability that is, say, one half. A sharp random variable is one that gives us a complete set of mutually exclusive preparations that either give probability one or probability zero.
+
 \begin{mathSection}
 \begin{defn}\label{pm-es-randomVariable}
 	A \textbf{random variable} assigns probability distributions of outcomes to ensembles in a way compatible with statistical mixing and entropy. Formally, let $\Ens$ be an ensemble space, $(\Omega,\Sigma)$ a measurable space, and $\mathcal{P}(\Omega,\Sigma)$ the space of probability measures on $(\Omega,\Sigma)$. A random variable with outcomes in $\Omega$ is a map $F:\Ens\to\mathcal{P}(\Omega,\Sigma)$.	We write $p_{F\mid\ens}=F(\ens)$ for the probability measure for $F$ given the preparation $\ens$ and $p_F(B\mid\ens)=F(\ens)(B)$ for the probability of an event $B\in\Sigma$ given $\ens$.
 
 	The map must satisfy the following properties, for every $\ens[a],\ens[b]\in\Ens$ and $\lambda\in[0,1]$:
 	\begin{itemize}
-		\item \textbf{Compatibility with mixing}: the mixture of the preparations gives the mixture of probability distribution. That is, $p_{F\mid\lambda\ens[a]+\bar\lambda\ens[b]}=\lambda p_{F\mid\ens[a]}+\bar\lambda p_{F\mid\ens[b]}$.
+		\item \textbf{Compatibility with mixing}: the mixture of the preparations gives the mixture of probability distributions. That is, $p_{F\mid\lambda\ens[a]+\bar\lambda\ens[b]}=\lambda p_{F\mid\ens[a]}+\bar\lambda p_{F\mid\ens[b]}$.
 		\item \textbf{Entropy bound}: during mixing, the entropy increase of the random variable cannot be greater than the entropy increase of the ensemble preparation. That is, for every finite measurable partition $\{B_i\}_{i=1}^{n}$ of $\Omega$, let $p_i=p_F(B_i\mid\ens[a])$, $q_i=p_F(B_i\mid\ens[b])$ and $r_i=p_F(B_i\mid\lambda\ens[a]+\bar\lambda\ens[b])=\lambda p_i+\bar\lambda q_i$. Then $$I(r_1,\ldots,r_n)-\lambda I(p_1,\ldots,p_n)-\bar\lambda I(q_1,\ldots,q_n)\leq S(\lambda\ens[a]+\bar\lambda\ens[b])-\lambda S(\ens[a])-\bar\lambda S(\ens[b]),$$ where $I$ is the coefficient entropy, expressed in the same unit as $S$.
 	\end{itemize}
 \end{defn}
@@ -4596,7 +4607,7 @@ There is still a lot of work that needs to be done to characterize these lattice
 \end{justification}
 
 \begin{coro}\label{pm-es-randomVariableOrthogonality}
-	Preparations that make mutually exclusive events occur almost surely are mutually exclusive. Formally, let $\ens[a], \ens[b] \in \Ens$ two ensembles and $A, B \in \Sigma$ be two disjoint events. If $p_F(A\mid\ens[a]) = 1$ and $p_F(B\mid\ens[b])=1$ then $\ens[a] \ortho \ens[b]$. Equivalently, if $p_F(A\mid\ens[a]) = 1$ and $p_F(A\mid\ens[b])=0$ then $\ens[a] \ortho \ens[b]$.
+	Preparations that make mutually exclusive events occur almost surely are mutually exclusive. Formally, let $\ens[a], \ens[b] \in \Ens$ be two ensembles and $A, B \in \Sigma$ be two disjoint events. If $p_F(A\mid\ens[a]) = 1$ and $p_F(B\mid\ens[b])=1$ then $\ens[a] \ortho \ens[b]$. Equivalently, if $p_F(A\mid\ens[a]) = 1$ and $p_F(A\mid\ens[b])=0$ then $\ens[a] \ortho \ens[b]$.
 \end{coro}
 
 \begin{proof}
@@ -4604,12 +4615,123 @@ There is still a lot of work that needs to be done to characterize these lattice
 \end{proof}
 
 \begin{defn}\label{pm-es-sharpRandomVariable}
-	A random variable is \textbf{sharp} if a preparation mutually exclusive with all preparations making an event occur almost surely, makes the event almost surely not occur. Formally, let $F:\Ens\to\mathcal{P}(\Omega,\Sigma)$ be a random variable. Then $F$ is sharp if, given  $\ens[a]\in\Ens$ and $B\in\Sigma$, $\ens[a]\ortho\ens[b]$ for every $\ens[b]\in\Ens$ such that $p_F(B\mid\ens[b])=1$, then $p_F(B\mid\ens[a])=0$.
+	A random variable is \textbf{sharp} if a preparation mutually exclusive with all preparations making an event occur almost surely, makes the event almost surely not occur. Formally, let $F:\Ens\to\mathcal{P}(\Omega,\Sigma)$ be a random variable. Then $F$ is sharp if, given $\ens[a]\in\Ens$ and $B\in\Sigma$, $\ens[a]\ortho\ens[b]$ for every $\ens[b]\in\Ens$ such that $p_F(B\mid\ens[b])=1$, then $p_F(B\mid\ens[a])=0$.
 \end{defn}
 
 \begin{justification}
 	By \ref{pm-es-randomVariableOrthogonality}, $p_F(A\mid\ens[a])=1$ already implies that $\ens[a]$ is orthogonal to every ensemble making the complementary event $B$ almost certain. Recall, in fact, that probability one does not correspond to complete certainty, but rather to a vanishing fraction of exceptions. Sharpness adds the reverse implication: being orthogonal to all such ensembles must make $A$ almost certain, or equivalently $B$ almost impossible. Thus the ensembles making $A$ certain form the full orthogonal complement of those making $B$ certain. This justifies the additional requirement in the definition.
 \end{justification}
+\end{mathSection}
+
+A very useful result is that the entropy bound forces the random variable to be continuous in total variation. That is, for small changes of the preparation, we have small changes of the probability distribution of outcomes. The reason is that the mixing entropy provides a uniform bound on the difference in probability that goes to zero when the preparations converge. Intuitively, this should not be surprising because the mixing entropy for classical random variables generates exactly the total variation topology.
+
+\begin{mathSection}
+\begin{prop}\label{pm-es-randomVariableEventContinuity}
+	Every random variable is continuous when the space of probability measures is equipped with the total variation topology. In particular, for every event $B\in\Sigma$, the probability $p_F(B\mid\ens)$ is a continuous function of the preparation $\ens$. With the entropy expressed in bits, we have
+	\begin{equation}
+		\|p_{F\mid\ens[a]}-p_{F\mid\ens[b]}\|_{\mathrm{TV}}=\sup_{B\in\Sigma}|p_F(B\mid\ens[a])-p_F(B\mid\ens[b])|\leq\sqrt{2\ln 2\,MS(\ens[a],\ens[b])}.
+	\end{equation}
+\end{prop}
+
+\begin{proof}
+	Choose bits as the entropy unit and write $h(t)=I(t,1-t)$ for the binary coefficient entropy. For $t\in(0,1)$,
+	\begin{equation}
+		h''(t)=-\frac{1}{\ln 2\,t(1-t)}\leq-\frac{4}{\ln 2}.
+	\end{equation}
+	Thus $h(t)+\frac{2}{\ln 2}t^2$ is concave, including at the endpoints by continuity. Applying its concavity to an equal mixture gives
+	\begin{equation}
+		\frac{(p-q)^2}{2\ln 2}
+		\leq h\left(\frac{p+q}{2}\right)-\frac12 h(p)-\frac12 h(q).
+	\end{equation}
+	For any event $B$, set $p=p_F(B\mid\ens[a])$ and $q=p_F(B\mid\ens[b])$. The entropy bound on the partition $\{B,B^{\complement}\}$ bounds the right side by $MS(\ens[a],\ens[b])$. For $B=\emptyset$ or $B=\Omega$, the same inequality holds trivially. Taking the supremum over all events proves the total variation bound.
+
+	Since $MS$ is continuous and $MS(\ens,\ens)=0$, this bound implies continuity of $F$ in total variation. Each event probability is bounded in difference by the same total variation distance, and is therefore continuous as well.
+\end{proof}
+\end{mathSection}
+
+Consistently, the entropy and the moments for the probability distributions are not, in general, continuous under $F$. A stronger topology is needed in those cases and therefore a stronger condition for continuity.
+
+\subsection{Event faces}
+
+A way to study the relationship between the ensemble space and a random variable is by looking at the sets of preparations that make a particular event occur with probability one. These sets are called event faces because they are faces in the convex geometry sense. More than that, they are topologically closed, identify a closure system and therefore provide a complete lattice.
+
+In the case that the random variable is sharp, this lattice is Boolean and it is a sublattice of the orthogonal subspaces. This shows how sharp random variables preserve the notion of mutual exclusivity between the preparations and the outcomes.
+
+\begin{mathSection}
+\begin{defn}\label{pm-es-eventFace}
+	Let $F:\Ens\to\mathcal{P}(\Omega,\Sigma)$ be a random variable and $B\in\Sigma$ an event. The \textbf{event face} associated with $B$, noted $\evface_F(B)$, is the set of preparations for which $B$ occurs almost surely. That is, $\evface_F(B)=\{\ens\in\Ens\mid p_F(B\mid\ens)=1\}$.
+\end{defn}
+
+\begin{prop}\label{pm-es-eventFaceProperties}
+	The event faces of a random variable have the following properties:
+	\begin{enumerate}
+		\item every event face is closed and facial
+		\item $\evface_F(\emptyset)=\emptyset$ and $\evface_F(\Omega)=\Ens$
+		\item $A\subseteq B$ implies $\evface_F(A)\subseteq\evface_F(B)$
+		\item for every countable family of events $\{B_i\}_{i\in J}$, $\evface_F(\bigcap_{i\in J}B_i)=\bigcap_{i\in J}\evface_F(B_i)$
+		\item $A\cap B=\emptyset$ implies $\evface_F(A)\ortho\evface_F(B)$.
+	\end{enumerate}
+\end{prop}
+
+\begin{proof}
+	For 1, let $\ens=p\ens[a]+\bar p\ens[b]$ with $p\in(0,1)$. By affinity,
+	\begin{equation}
+		p_F(B\mid\ens)=p\,p_F(B\mid\ens[a])+\bar p\,p_F(B\mid\ens[b]).
+	\end{equation}
+	Since both probabilities on the right are in $[0,1]$, the left side equals one if and only if both probabilities equal one. Thus $\evface_F(B)$ is convex and componential, and therefore facial. By \ref{pm-es-randomVariableEventContinuity}, it is the inverse image of the closed set $\{1\}$ under a continuous function, and therefore closed.
+
+	For 2 and 3, use the normalization and monotonicity of each probability measure $p_{F\mid\ens}$.
+
+	For 4, an ensemble belongs to every $\evface_F(B_i)$ if and only if every $B_i^{\complement}$ has probability zero. By countable subadditivity, this is equivalent to their union having probability zero, or their complementary intersection having probability one. The empty family gives $\evface_F(\Omega)=\Ens$.
+
+	For 5, apply \ref{pm-es-randomVariableOrthogonality} to every pair of ensembles from the two event faces.
+\end{proof}
+
+\begin{prop}\label{pm-es-eventFaceLattice}
+	The set of all event faces of a random variable, ordered by inclusion, is a topped $\bigcap$-structure and therefore a complete lattice.
+\end{prop}
+
+\begin{proof}
+	The whole ensemble space is an event face. It remains to show that arbitrary intersections of event faces are event faces. Consider a non-empty family $\{\evface_F(B_i)\}_{i\in J}$. The complements $\Ens\setminus\evface_F(B_i)$ are open and cover their union. Since $\Ens$ is second countable, this open cover of an open subspace has a countable subcover. Thus there is a countable $J_0\subseteq J$ such that
+	\begin{equation}
+		\bigcap_{i\in J}\evface_F(B_i)
+		=\bigcap_{i\in J_0}\evface_F(B_i)
+		=\evface_F\left(\bigcap_{i\in J_0}B_i\right).
+	\end{equation}
+	The empty intersection is $\Ens$. Therefore the event faces form a topped $\bigcap$-structure, and hence a complete lattice.
+\end{proof}
+
+\begin{prop}\label{pm-es-sharpEventFaces}
+	A random variable is sharp if and only if $\evface_F(B^{\complement})=\evface_F(B)^\ortho$ for every $B\in\Sigma$. In that case, every event face is an $\ortho$-subspace, the lattice of event faces is a complete Boolean lattice, and the event face map preserves complements, countable meets and countable joins.
+\end{prop}
+
+\begin{proof}
+	By \ref{pm-es-randomVariableOrthogonality}, every ensemble in $\evface_F(B^{\complement})$ is orthogonal to every ensemble in $\evface_F(B)$. Thus $\evface_F(B^{\complement})\subseteq\evface_F(B)^\ortho$. Sharpness is precisely the reverse inclusion, since $p_F(B\mid\ens)=0$ is equivalent to $p_F(B^{\complement}\mid\ens)=1$.
+
+	Applying this equality to both $B$ and $B^{\complement}$ gives
+	\begin{equation}
+		(\evface_F(B)^\ortho)^\ortho
+		=\evface_F(B^{\complement})^\ortho
+		=\evface_F(B).
+	\end{equation}
+	Therefore every event face is an $\ortho$-subspace. The event faces are closed under orthogonal complementation and arbitrary intersections, so their lattice joins are given by the orthogonal complement of the intersection of the orthogonal complements. In particular, for every countable family of events,
+	\begin{equation}
+	\begin{split}
+		\bigvee_{i\in J}\evface_F(B_i)
+		&=\left(\bigcap_{i\in J}\evface_F(B_i)^\ortho\right)^\ortho\\
+		&=\evface_F\left(\bigcup_{i\in J}B_i\right).
+	\end{split}
+	\end{equation}
+	The map therefore preserves complements, countable meets and countable joins. The finite distributive identities follow from the corresponding identities for measurable events. Together with \ref{pm-es-eventFaceLattice}, this makes the lattice of event faces a complete Boolean lattice.
+\end{proof}
+
+\begin{remark}
+	The lattice of event faces need not be a sigma-algebra of subsets of $\Ens$, even for a sharp random variable. Consider the classical binary ensemble space $\Ens=[0,1]$ with entropy $S(t)=I(t,1-t)$, outcome space $\{0,1\}$, all subsets measurable, and $p_F(\{1\}\mid t)=t$. This defines a random variable: the entropy bound is saturated for the partition into single outcomes, while for the trivial partition its left side is zero. The only distinct orthogonal ensembles are the endpoints, so $F$ is sharp and its event faces are $\emptyset$, $\{0\}$, $\{1\}$ and $[0,1]$. The union $\{0\}\cup\{1\}$ is not an event face. Their lattice join is the whole interval. Likewise, the orthogonal complement of $\{0\}$ is $\{1\}$, while its set-theoretic complement is $(0,1]$.
+\end{remark}
+
+\begin{remark}
+	An event face need not be a $\separate$-subspace. Restrict the preceding example to $\Ens=[0,1)$, keeping the same entropy and probability map. The entropy bound still holds, and $\evface_F(\{0\})=\{0\}$. However, every ensemble has $0$ as a component: for $t<1$, choose $t<u<1$ and write $t=\frac{t}{u}u+(1-\frac{t}{u})0$. Thus no two ensembles are separate. The separate complement of $\{0\}$ is empty and its double separate complement is the whole space, so $\{0\}$ is not a $\separate$-subspace.
+\end{remark}
 \end{mathSection}
 
 \section{Finite-dimensional ensemble spaces and subspaces}
