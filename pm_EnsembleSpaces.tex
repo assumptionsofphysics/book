@@ -955,7 +955,7 @@ Note that, since a continuous classical ensemble space has no extreme points, we
 	In quantum mechanics, every density operator is the mixture of its eigenstates. If the density operator does not correspond to a pure state, it will have at least two eigenstates. Every mixed state, then, is a mixture of two orthogonal ensembles. Since orthogonal ensembles cannot have a common component, every decomposable ensemble is separately decomposable.
 \end{proof}
 
-\begin{prop}
+\begin{prop}\label{pm-es-monodecomposableMixtures}
 	Given an ensemble space $\Ens$, $\Ens$ is monodecomposable if and only if mixtures preserve separateness in $\Ens$.
 \end{prop}
 
@@ -2311,6 +2311,27 @@ Having defined the affine hull, we can now define the notion of algebraic interi
 \end{mathSection}
 
 These definitions map to standard definitions established in the literature. However, in infinite dimensions the relative algebraic interior may be empty even for well-behaved convex sets. Notions incorporating topological elements may therefore be more useful for some purposes.
+
+Lastly, we can relate affine sets to the faces defined in subsection \ref{pm-es-componentialSubsetsFaces}. While a face is defined without the notion of affine combination, it turns out that all faces are affine sets. In fact, for componential sets, convexity and affinity coincide.
+
+\begin{mathSection}
+
+	\begin{prop}\label{pm-es-facesAffine}
+		Every facial set is an affine set.
+	\end{prop}
+
+	\begin{proof}
+		Let $A \subseteq \Ens$ be facial and let $\ens[a], \ens[b] \in A$. Suppose $\ens = r\ens[a] + \bar{r}\ens[b]$ exists in $\Ens$ for some $r \in \mathbb{R}$ with $r + \bar{r} = 1$. If $r \in [0,1]$, then $\ens$ is a convex combination of $\ens[a]$ and $\ens[b]$, so $\ens \in A$ by convexity. If $r > 1$, then $\ens[a] = \frac{1}{r}\ens + \frac{-\bar{r}}{r}\ens[b]$, which means $\ens[a]$ is a convex combination of $\ens$ and $\ens[b]$ with $\frac{1}{r} \in (0,1)$. Therefore $\ens$ is a component of $\ens[a] \in A$, and since $A$ is componential, $\ens \in A$. If $r < 0$, then $\bar{r} > 1$ and $\ens[b] = \frac{1}{\bar{r}}\ens + \frac{-r}{\bar{r}}\ens[a]$, which means $\ens$ is a component of $\ens[b] \in A$, and therefore $\ens \in A$.
+	\end{proof}
+
+	\begin{coro}\label{pm-es-facialAffineComponential}
+		The notions of convex componential set and affine componential set coincide. That is, a set is facial if and only if it is both affine and componential.
+	\end{coro}
+
+	\begin{proof}
+		Every convex componential set is affine by \ref{pm-es-facesAffine}, and therefore an affine componential set. Conversely, every affine componential set is convex since affine sets are convex.
+	\end{proof}
+\end{mathSection}
 
 \subsection{Affine independence and basis}
 
@@ -4092,6 +4113,89 @@ Since orthogonality and separateness are irreflexive symmetric relations, they w
 \end{defn}
 \end{mathSection}
 
+First, we can characterize these subspaces in terms of properties we have previously defined. Every $\ortho$-subspace is closed and facial, while $\separate$-subspaces are componential but need not be convex or closed. Requiring all $\separate$-subspaces to be convex is equivalent to requiring mixtures to preserve separateness.
+
+\begin{mathSection}
+	\begin{prop}\label{pm-es-orthogonalSubspacesFacial}
+		Every $\ortho$-subspace is closed and facial.
+	\end{prop}
+
+	\begin{proof}
+		Let $X \subseteq \Ens$ be an $\ortho$-subspace, that is $X = (X^\ortho)^\ortho$.
+
+		To show that $X$ is componential, let $\ens \in X$ and $\ens = p\ens[a] + \bar{p}\ens[b]$ for some $p \in (0,1)$ and $\ens[a], \ens[b] \in \Ens$. Let $\ens[f] \in X^\ortho$. Since $\ens \in X = (X^\ortho)^\ortho$, we have $\ens \ortho \ens[f]$. Since mixtures preserve orthogonality and $\ens = p\ens[a] + \bar{p}\ens[b]$, we have $\ens[a] \ortho \ens[f]$ and $\ens[b] \ortho \ens[f]$. Since this holds for all $\ens[f] \in X^\ortho$, we have $\ens[a], \ens[b] \in (X^\ortho)^\ortho = X$. Therefore $X$ is componential.
+
+		To show that $X$ is convex, let $\ens[a], \ens[b] \in X$ and $p \in (0,1)$. The endpoint cases are immediate. Let $\ens[f] \in X^\ortho$. Since mixtures preserve orthogonality, $\ens[a] \ortho \ens[f]$ and $\ens[b] \ortho \ens[f]$ imply $p\ens[a] + \bar{p}\ens[b] \ortho \ens[f]$. Since this holds for all $\ens[f] \in X^\ortho$, we have $p\ens[a] + \bar{p}\ens[b] \in (X^\ortho)^\ortho = X$. Therefore $X$ is convex.
+
+		Since $X$ is both convex and componential, it is facial.
+
+		To show that $X$ is closed, note that
+		\begin{equation}
+			X=\bigcap_{\ens[f]\in X^\ortho}\left\{\ens\in\Ens\,\middle|\,MS(\ens,\ens[f])=I\left(\frac{1}{2},\frac{1}{2}\right)\right\}.
+		\end{equation}
+		Since $MS$ is continuous, each set in the intersection is closed. Therefore $X$ is closed.
+	\end{proof}
+
+	\begin{prop}\label{pm-es-separateSubspacesComponential}
+		Every $\separate$-subspace is componential.
+	\end{prop}
+
+	\begin{proof}
+		Let $X \subseteq \Ens$ be a $\separate$-subspace, that is $X = (X^\separate)^\separate$. Let $\ens \in X$ and $\ens = p\ens[a] + \bar{p}\ens[b]$ for some $p \in (0,1)$ and $\ens[a], \ens[b] \in \Ens$. Let $\ens[f] \in X^\separate$. Since $\ens \in X = (X^\separate)^\separate$, we have $\ens \separate \ens[f]$. Since separateness extends to all mixtures (\ref{pm-es-separateExtendsMixtures}) and $\ens = p\ens[a] + \bar{p}\ens[b]$, we have $\ens[a] \separate \ens[f]$ and $\ens[b] \separate \ens[f]$. Since this holds for all $\ens[f] \in X^\separate$, we have $\ens[a], \ens[b] \in (X^\separate)^\separate = X$. Therefore $X$ is componential.
+	\end{proof}
+
+	\begin{prop}\label{pm-es-separateSubspacesNotConvex}
+		A $\separate$-subspace need not be convex, and therefore need not be facial. It need not be topologically closed either.
+	\end{prop}
+
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}
+			\coordinate (center) at (2,1.5);
+			\def\radius{1.5}
+			\coordinate (a) at ($(center)+\radius*({cos(90)},{sin(90)})$);
+			\coordinate (b) at ($(center)+\radius*({cos(180)},{sin(180)})$);
+			\coordinate (c) at ($(center)+\radius*({cos(0)},{sin(0)})$);
+			\draw [fill=ensembleFill, thick] (center) circle (\radius);
+			\draw (b) -- (c);
+			\filldraw [black] (a) circle (1pt) node[above] {$\ens[a]$};
+			\filldraw [black] (b) circle (1pt) node[left] {$\ens[b]$};
+			\filldraw [black] (c) circle (1pt) node[right] {$\ens[c]$};
+			\filldraw [black] (center) circle (1pt) node[below] {$\ens$};
+			\node at (3.4,2.75) {$X$};
+		\end{tikzpicture}
+		\caption{A section of the Bloch ball. The $\separate$-subspace $X=\{\ens[a]\}^\separate$ contains every pure state except $\ens[a]$. The mixture $\ens=\frac{1}{2}\ens[b]+\frac{1}{2}\ens[c]$ lies outside $X$, and the omitted point $\ens[a]$ is a limit of points in $X$.}\label{pm-es-fig-separateSubspaceNotConvex}
+	\end{figure}
+
+	\begin{proof}
+		Let $\Ens$ be a qubit ensemble space (i.e. a Bloch ball). Let $\ens[a]$ be a pure state and consider $X=\{\ens[a]\}^\separate$. Since $X=(X^\separate)^\separate$, $X$ is a $\separate$-subspace. Every interior point has $\ens[a]$ as a component, while every other pure state is separate from $\ens[a]$. Therefore $X$ consists of the surface of the sphere without $\ens[a]$. Since each of these states is extreme, $X$ is componential.
+
+		As shown in Fig. \ref{pm-es-fig-separateSubspaceNotConvex}, let $\ens[b],\ens[c]\in X$ be two antipodal pure states. Their equal mixture $\ens=\frac{1}{2}\ens[b]+\frac{1}{2}\ens[c]$ is the center of the ball, which is not in $X$. Therefore $X$ is not convex, and hence not facial. Moreover, $\ens[a]$ is a limit of the other pure states but does not belong to $X$. Therefore $X$ is not closed either.
+	\end{proof}
+
+	\begin{coro}\label{pm-es-separateSubspacesFacial}
+		The $\separate$-subspaces are facial if and only if mixtures preserve separateness. That is, the following are equivalent:
+		\begin{enumerate}
+			\item $\Ens$ is monodecomposable
+			\item mixtures preserve separateness in $\Ens$
+			\item every $\separate$-subspace is convex
+			\item every $\separate$-subspace is facial
+		\end{enumerate}
+	\end{coro}
+
+	\begin{proof}
+		The equivalence of 1 and 2 was shown in \ref{pm-es-monodecomposableMixtures}.
+
+		$2 \implies 3$: Let $X = (X^\separate)^\separate$ be a $\separate$-subspace and let $\ens[a], \ens[b] \in X$ and $p \in [0,1]$. Let $\ens[f] \in X^\separate$. Then $\ens[a] \separate \ens[f]$ and $\ens[b] \separate \ens[f]$. Since mixtures preserve separateness, $p\ens[a] + \bar{p}\ens[b] \separate \ens[f]$. Since this holds for all $\ens[f] \in X^\separate$, we have $p\ens[a] + \bar{p}\ens[b] \in (X^\separate)^\separate = X$. Therefore $X$ is convex.
+
+		$3 \implies 4$: By \ref{pm-es-separateSubspacesComponential}, $\separate$-subspaces are always componential, so convexity implies they are facial.
+
+		$4 \implies 3$: Facial implies convex by definition.
+
+		$3 \implies 2$: Suppose every $\separate$-subspace is convex. Let $\ens \separate \ens[a]$ and $\ens \separate \ens[b]$, and let $p \in [0,1]$. Then $\ens[a], \ens[b] \in \{\ens\}^\separate$. Since $\{\ens\}^\separate = ((\{\ens\}^\separate)^\separate)^\separate$ is a $\separate$-subspace, it is convex by assumption, and therefore $p\ens[a] + \bar{p}\ens[b] \in \{\ens\}^\separate$. This means $\ens \separate p\ens[a] + \bar{p}\ens[b]$. Therefore mixtures preserve separateness.
+	\end{proof}
+\end{mathSection}
+
 Currently, we are using all possible sets instead of restricting ourselves to Borel sets, which should be the better strategy. To do that, we still need to check whether the separate/orthogonal closure of a Borel set is a Borel set.
 
 In the classical case, since both orthogonality and separateness coincide with disjoint support, a subspace consists of all the probability distributions whose support is within a given set $U$. Two sets $U$ and $V$ will correspond to the same subspace if they differ by a measure zero subset (i.e. $\mu(U\Delta V)=0$).
@@ -4242,9 +4346,7 @@ The fact that the lattice of separate subspaces is a Boolean algebra is actually
 			A \cap B = \emptyset \quad \Longrightarrow \quad A \subseteq B^{\separate}.
 		\end{equation}
 		
-		First, every $\separate$-subspace contains all components of its elements. Let $\ens[a] \in A$ and let $\ens[c]$ be a component of $\ens[a]$. Every ensemble in $A^{\separate}$ is separate from $\ens[a]$ and therefore from $\ens[c]$, since any common component with $\ens[c]$ would also be a common component with $\ens[a]$. Thus $\ens[c] \in (A^{\separate})^{\separate}=A$.
-		
-		Now let $A,B$ be two $\separate$-subspaces with $A \cap B = \emptyset$. If $\ens[a] \in A$ and $\ens[b] \in B$ had a common component $\ens[c]$, the previous argument would give $\ens[c] \in A \cap B$, a contradiction. Therefore $A \separate B$, which means $A \subseteq B^{\separate}$. The criterion is satisfied, so the lattice is Boolean.
+		By \ref{pm-es-separateSubspacesComponential}, both $A$ and $B$ are componential. Suppose $A \cap B = \emptyset$. If $\ens[a] \in A$ and $\ens[b] \in B$ had a common component $\ens[c]$, then $\ens[c] \in A \cap B$, a contradiction. Therefore $A \separate B$, which means $A \subseteq B^{\separate}$. The criterion is satisfied, so the lattice is Boolean.
 	\end{proof}
 \end{mathSection}
 
@@ -6031,86 +6133,9 @@ The second open problem is understanding whether the notion of orthogonality is 
 
 Therefore, we do not exclude the idea that there may be a physical requirement on the notion of orthogonality which may make this extension not work. For example, an effect can turn into a probability value of an experiment if and only if the outcomes are mutually exclusive. If they are not, we cannot have a clear association between the two subspaces and the two distinguishable outcome of an experiment. The question is whether we may still be able to talk about statistical quantities in these case. 
 
-The definitions of componential sets, faces and their closure operators are given in subsection \ref{pm-es-componentialSubsetsFaces}. Here we relate them to affine sets and subspaces before discussing the attempts to recover a spectrum.
+The definitions of componential sets, faces and their closure operators are given in subsection \ref{pm-es-componentialSubsetsFaces}. Their relationships with affine sets and separate/orthogonal subspaces are established in \ref{pm-es-facesAffine}, \ref{pm-es-orthogonalSubspacesFacial} and \ref{pm-es-separateSubspacesFacial}.
 
-We first show that every face is affine, so that the notions of convex componential set and affine componential set coincide.
-
-\begin{mathSection}
-	
-	\begin{prop}
-		Every facial set is an affine set.
-	\end{prop}
-	
-	\begin{proof}
-		Let $A \subseteq \Ens$ be facial and let $\ens[a], \ens[b] \in A$. Suppose $\ens = r\ens[a] + \bar{r}\ens[b]$ exists in $\Ens$ for some $r \in \mathbb{R}$ with $r + \bar{r} = 1$. If $r \in [0,1]$, then $\ens$ is a convex combination of $\ens[a]$ and $\ens[b]$, so $\ens \in A$ by convexity. If $r > 1$, then $\ens[a] = \frac{1}{r}\ens + \frac{-\bar{r}}{r}\ens[b]$, which means $\ens[a]$ is a convex combination of $\ens$ and $\ens[b]$ with $\frac{1}{r} \in (0,1)$. Therefore $\ens$ is a component of $\ens[a] \in A$, and since $A$ is componential, $\ens \in A$. If $r < 0$, then $\bar{r} > 1$ and $\ens[b] = \frac{1}{\bar{r}}\ens + \frac{-r}{\bar{r}}\ens[a]$, which means $\ens$ is a component of $\ens[b] \in A$, and therefore $\ens \in A$.
-	\end{proof}
-	
-	\begin{coro}
-		The notions of convex componential set and affine componential set coincide. That is, a set is facial if and only if it is both affine and componential.
-	\end{coro}
-	
-	\begin{proof}
-		Every convex componential set is affine by the previous proposition, and therefore an affine componential set. Conversely, every affine componential set is convex since affine sets are convex.
-	\end{proof}
-\end{mathSection}
-
-Lastly, we show that every $\ortho$-subspace is a facial set, while $\separate$-subspaces are componential but not necessarily convex. In fact, they are convex if and only if we are in the classical case.
-
-\begin{mathSection}
-	\begin{prop}
-		Every $\ortho$-subspace is facial.
-	\end{prop}
-	
-	\begin{proof}
-		Let $X \subseteq \Ens$ be an $\ortho$-subspace, that is $X = (X^\ortho)^\ortho$.
-		
-		To show that $X$ is componential, let $\ens \in X$ and $\ens = p\ens[a] + \bar{p}\ens[b]$ for some $p \in (0,1)$ and $\ens[a], \ens[b] \in \Ens$. Let $\ens[f] \in X^\ortho$. Since $\ens \in X = (X^\ortho)^\ortho$, we have $\ens \ortho \ens[f]$. Since mixtures preserve orthogonality and $\ens = p\ens[a] + \bar{p}\ens[b]$, we have $\ens[a] \ortho \ens[f]$ and $\ens[b] \ortho \ens[f]$. Since this holds for all $\ens[f] \in X^\ortho$, we have $\ens[a], \ens[b] \in (X^\ortho)^\ortho = X$. Therefore $X$ is componential.
-		
-		To show that $X$ is convex, let $\ens[a], \ens[b] \in X$ and $p \in [0,1]$. Let $\ens[f] \in X^\ortho$. Since $\ens[a] \ortho \ens[f]$ and $\ens[b] \ortho \ens[f]$, by mixtures preserve orthogonality, $p\ens[a] + \bar{p}\ens[b] \ortho \ens[f]$. Since this holds for all $\ens[f] \in X^\ortho$, we have $p\ens[a] + \bar{p}\ens[b] \in (X^\ortho)^\ortho = X$. Therefore $X$ is convex.
-		
-		Since $X$ is both convex and componential, it is facial.
-	\end{proof}
-	
-	\begin{prop}
-		Every $\separate$-subspace is componential.
-	\end{prop}
-	
-	\begin{proof}
-		Let $X \subseteq \Ens$ be a $\separate$-subspace, that is $X = (X^\separate)^\separate$. Let $\ens \in X$ and $\ens = p\ens[a] + \bar{p}\ens[b]$ for some $p \in (0,1)$ and $\ens[a], \ens[b] \in \Ens$. Let $\ens[f] \in X^\separate$. Since $\ens \in X = (X^\separate)^\separate$, we have $\ens \separate \ens[f]$. Since separateness extends to all mixtures (\ref{pm-es-separateExtendsMixtures}) and $\ens = p\ens[a] + \bar{p}\ens[b]$, we have $\ens[a] \separate \ens[f]$ and $\ens[b] \separate \ens[f]$. Since this holds for all $\ens[f] \in X^\separate$, we have $\ens[a], \ens[b] \in (X^\separate)^\separate = X$. Therefore $X$ is componential.
-	\end{proof}
-	
-	\begin{prop}
-		A $\separate$-subspace is not necessarily convex, and therefore not necessarily facial.
-	\end{prop}
-	
-	\begin{proof}
-		Let $\Ens$ be a two-dimensional quantum ensemble space (i.e. a Bloch ball). Let $\ens[a]$ be a pure state and consider $\{ \ens[a]\}^\separate$. Since $\{\ens[a]\}^\separate = ((\{\ens[a]\}^\separate)^\separate)^\separate$, $\{ \ens[a]\}^\separate$ is a $\separate$-subspace. It will contain only extreme points different from $\ens[a]$, that is the surface of the sphere without a point. This means that $\{ \ens[a]\}^\separate$ is a $\separate$-subspace but is not convex.
-	\end{proof}
-	
-	\begin{coro}
-		The $\separate$-subspaces are facial if and only if mixtures preserve separateness. That is, the following are equivalent:
-		\begin{enumerate}
-			\item $\Ens$ is monodecomposable
-			\item mixtures preserve separateness in $\Ens$
-			\item every $\separate$-subspace is convex
-			\item every $\separate$-subspace is facial
-		\end{enumerate}
-	\end{coro}
-	
-	\begin{proof}
-		The equivalence of 1 and 2 was shown previously. 
-		
-		$2 \implies 3$: Let $X = (X^\separate)^\separate$ be a $\separate$-subspace and let $\ens[a], \ens[b] \in X$. Let $\ens[f] \in X^\separate$. Then $\ens[a] \separate \ens[f]$ and $\ens[b] \separate \ens[f]$. Since mixtures preserve separateness, $p\ens[a] + \bar{p}\ens[b] \separate \ens[f]$. Since this holds for all $\ens[f] \in X^\separate$, we have $p\ens[a] + \bar{p}\ens[b] \in (X^\separate)^\separate = X$. Therefore $X$ is convex.
-		
-		$3 \implies 4$: Since $\separate$-subspaces are always componential, convexity implies they are facial.
-		
-		$4 \implies 3$: Facial implies convex by definition.
-		
-		$3 \implies 2$: Suppose every $\separate$-subspace is convex. Let $\ens \separate \ens[a]$ and $\ens \separate \ens[b]$. Then $\ens[a], \ens[b] \in \{\ens\}^\separate$. Since $\{\ens\}^\separate = ((\{\ens\}^\separate)^\separate)^\separate$ is a $\separate$-subspace, it is convex by assumption, and therefore $p\ens[a] + \bar{p}\ens[b] \in \{\ens\}^\separate$. This means $\ens \separate p\ens[a] + \bar{p}\ens[b]$. Therefore mixtures preserve separateness.
-	\end{proof}
-\end{mathSection}
-
-We now list a couple of attempt of defining ensembles supported by a Borel set that ultimately didn't work.
+We now list a couple of attempts at defining ensembles supported by a Borel set that ultimately did not work.
 
 	\begin{remark}[Failed attempt 1: support via affine hull]
 		An earlier attempt defined an ensemble $\ens[a]$ to be \textbf{supported by $(-\infty, f]$ of $F$} if:
