@@ -1127,6 +1127,244 @@ We close this subsection by showing a useful relationship between convexity and 
 \end{proof}
 \end{mathSection}
 
+\subsection{Componential subsets and faces}\label{pm-es-componentialSubsetsFaces}
+
+Convex sets contains all the ensembles that can be prepared by mixing its elements. We can require the opposite property: a set that contains all the components of all its elements. We call these sets componential. If we require a set to contain all the mixtures and components of its element, we recover the notion of a face, a standard notion in convex geometry.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}
+		\coordinate (center) at (1.5,1.2);
+		\def\angle{90}
+		\def\radius{1.5}
+		\coordinate (t) at ($(center)+\radius*({cos(0+\angle)},{sin(0+\angle)})$);
+		\coordinate (l) at ($(center)+\radius*({cos(120+\angle)},{sin(120+\angle)})$);
+		\coordinate (r) at ($(center)+\radius*({cos(240+\angle)},{sin(240+\angle)})$);
+		\coordinate (a) at ($(t)!0.5!(l)$);
+		\coordinate (b) at ($(t)!0.5!(r)$);
+		\coordinate (e) at ($(a)!0.5!(b)$);
+
+		\draw[fill=ensembleFill, thick] (t) -- (l) -- (r) -- cycle;
+		\draw[very thick] (l) -- (t) -- (r);
+		\draw (a) -- (b);
+		\filldraw [black] (a) circle (1pt) node[left] {$\ens[a]$};
+		\filldraw [black] (b) circle (1pt) node[right] {$\ens[b]$};
+		\filldraw [black] (e) circle (1pt) node[below] {$\ens$};
+		\node at (2,2.5) {$A$};
+
+		\coordinate (center) at (5,1.5);
+		\def\radius{1.25}
+		\coordinate (a) at ($(center)+\radius*({cos(180)},{sin(180)})$);
+		\coordinate (b) at ($(center)+\radius*({cos(0)},{sin(0)})$);
+		\draw [fill=ensembleFill, very thick] (center) circle (\radius);
+		\draw (a) -- (b);
+		\filldraw [black] (a) circle (1pt) node[left] {$\ens[a]$};
+		\filldraw [black] (b) circle (1pt) node[right] {$\ens[b]$};
+		\filldraw [black] (center) circle (1pt) node[below] {$\ens$};
+		\node at (6.2,2.5) {$A$};
+	\end{tikzpicture}
+	\caption{Examples of componential sets that are not convex. On the left, $A$ consists of the two sloping sides of the triangle; on the right, it is the boundary of the disk. In both cases, $\ens[a],\ens[b]\in A$ while their equal mixture $\ens\notin A$.}\label{pm-es-fig-componentialNotConvex}
+\end{figure}
+
+\begin{mathSection}
+	\begin{defn}\label{pm-es-componentialSet}
+		Let $\Ens$ be an ensemble space. We say $A \subseteq \Ens$ is \textbf{componential} if it contains all components of its elements. That is, if $\ens \in A$ and $\ens = p\ens[a] + \bar{p}\ens[b]$ for some $p \in (0,1)$ and $\ens[a], \ens[b] \in \Ens$, then $\ens[a], \ens[b] \in A$.
+	\end{defn}
+
+	\begin{defn}
+		Let $A \subseteq \Ens$ be a subset of an ensemble space. The \textbf{componential closure} of $A$, noted $\component(A)$, is the set of all components of elements of $A$. That is, $\component(A) = \{ \ens[a] \in \Ens \mid \exists\, \ens \in A,\, \ens[b] \in \Ens,\, p \in (0,1] \text{ s.t. } \ens = p\ens[a] + \bar{p}\ens[b] \}$.
+	\end{defn}
+	\begin{prop}\label{pm-es-componentialClosureProp}
+		The componential closure $\component$ is a closure operator. That is:
+		\begin{enumerate}
+			\item \textbf{extensive}: $A \subseteq \component(A)$
+			\item \textbf{increasing}: $A \subseteq B \implies \component(A) \subseteq \component(B)$
+			\item \textbf{idempotent}: $\component(\component(A)) = \component(A)$
+		\end{enumerate}
+	\end{prop}
+
+	\begin{proof}
+		1. Every element of $A$ is a component of itself by idempotence of mixing ($\ens = p\ens + \bar{p}\ens$). Therefore $A \subseteq \component(A)$.
+
+		2. Let $\ens[a] \in \component(A)$. Then there exists $\ens \in A$ such that $\ens = p\ens[a] + \bar{p}\ens[b]$. Since $A \subseteq B$, $\ens \in B$ and therefore $\ens[a] \in \component(B)$.
+
+		3. Let $\ens[c] \in \component(\component(A))$. Then there exists $\ens[a] \in \component(A)$ such that $\ens[a] = \lambda\ens[c] + \bar{\lambda}\ens[d]$ for some $\lambda \in (0,1]$ and $\ens[d] \in \Ens$. Since $\ens[a] \in \component(A)$, there exists $\ens \in A$ such that $\ens = p\ens[a] + \bar{p}\ens[b]$ for some $p \in (0,1]$ and $\ens[b] \in \Ens$. Substituting, $\ens = p\lambda\ens[c] + p\bar{\lambda}\ens[d] + \bar{p}\ens[b]$, which means $\ens[c]$ is a component of $\ens \in A$. Therefore $\ens[c] \in \component(A)$. This gives $\component(\component(A)) \subseteq \component(A)$, while the reverse inclusion follows from 1.
+	\end{proof}
+
+	\begin{coro}
+		A subset $A \subseteq \Ens$ is componential if and only if $A = \component(A)$.
+	\end{coro}
+
+	\begin{proof}
+		Let $A \subseteq \Ens$ be componential. By extensivity, $A \subseteq \component(A)$. By definition, every component of an element of $A$ is in $A$, therefore $\component(A) \subseteq A$. Thus $A = \component(A)$. Conversely, if $A = \component(A)$, then $A$ contains all components of its elements and is therefore componential.
+	\end{proof}
+
+	\begin{prop}
+		The set of all componential sets of $\Ens$, ordered by inclusion, is a topped $\bigcap$-structure and therefore a complete lattice.
+	\end{prop}
+
+	\begin{proof}
+		Since $\component$ is a closure operator, the set of all componential sets, ordered by inclusion, is a topped $\bigcap$-structure and therefore a complete lattice.
+	\end{proof}
+\end{mathSection}
+
+We can now combine the two requirements. A set that contains all mixtures of its elements and all their components is called a face, as in convex geometry. For example, a side of a triangle is a face: mixtures of points on the side stay on the side, and any component of a point on the side must also be on the side. We can therefore define a facial hull, the smallest face containing a given set.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}
+		\coordinate (center) at (1.5,1.2);
+		\def\angle{90}
+		\def\radius{1.5}
+		\coordinate (t) at ($(center)+\radius*({cos(0+\angle)},{sin(0+\angle)})$);
+		\coordinate (a) at ($(center)+\radius*({cos(120+\angle)},{sin(120+\angle)})$);
+		\coordinate (b) at ($(center)+\radius*({cos(240+\angle)},{sin(240+\angle)})$);
+
+		\draw[fill=ensembleFill, thick] (t) -- (a) -- (b) -- cycle;
+		\draw[very thick] (a) -- (b);
+		\filldraw [black] (a) circle (1pt) node[below left] {$\ens[a]$};
+		\filldraw [black] (b) circle (1pt) node[below right] {$\ens[b]$};
+		\node at (1.5,0.7) {$A$};
+
+		\coordinate (center) at (5,1.5);
+		\def\radius{1.25}
+		\coordinate (a) at ($(center)+\radius*({cos(45)},{sin(45)})$);
+		\draw [fill=ensembleFill, thick] (center) circle (\radius);
+		\filldraw [black] (a) circle (1pt) node[above right] {$A = \{\ens[a]\}$};
+	\end{tikzpicture}
+	\caption{Examples of faces. On the left, $A$ is the side joining $\ens[a]$ and $\ens[b]$; on the right, it is the singleton $\{\ens[a]\}$. Both sets contain all mixtures of their elements and all their components.}\label{pm-es-fig-faces}
+\end{figure}
+
+\begin{mathSection}
+	\begin{defn}\label{pm-es-face}
+		Let $\Ens$ be an ensemble space. A \textbf{facial} set (or a \textbf{face}) is a convex componential set. That is, a subset $A \subseteq \Ens$ that is both convex and componential.
+	\end{defn}
+
+	\begin{defn}
+		Let $A \subseteq \Ens$ be a subset of an ensemble space. The \textbf{facial hull} of $A$, noted $\face(A)$, is the smallest facial set that contains $A$.
+	\end{defn}
+
+	\begin{prop}\label{pm-es-facialHullProp}
+		The facial hull $\face$ is a closure operator. That is:
+		\begin{enumerate}
+			\item \textbf{extensive}: $A \subseteq \face(A)$
+			\item \textbf{increasing}: $A \subseteq B \implies \face(A) \subseteq \face(B)$
+			\item \textbf{idempotent}: $\face(\face(A)) = \face(A)$
+		\end{enumerate}
+	\end{prop}
+
+	\begin{proof}
+		Since the intersection of facial sets is facial (intersections preserve both convexity and the componential property), the set of all facial sets containing $A$ is non-empty (as $\Ens$ is facial) and its intersection is the smallest facial set containing $A$. The three closure properties follow from the standard argument for intersection-defined closures.
+	\end{proof}
+
+	\begin{prop}
+		The set of all facial sets of $\Ens$, ordered by inclusion, is a topped $\bigcap$-structure and therefore a complete lattice.
+	\end{prop}
+
+	\begin{proof}
+		Since $\face$ is a closure operator, the set of all facial sets, ordered by inclusion, is a topped $\bigcap$-structure and therefore a complete lattice.
+	\end{proof}
+
+\end{mathSection}
+
+We can construct the facial hull by first taking all mixtures of a set and then all their components. The reason is that the componential closure of a convex set is convex, and therefore it is facial. However, the converse is not true: the convex closure of a componential set is not necessarily componential.
+
+\begin{mathSection}
+	\begin{prop}\label{pm-es-componentialClosureConvex}
+		The componential closure of a convex set is convex, and therefore facial.
+	\end{prop}
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}
+			%\draw [help lines] (0,0) grid (10,5);
+
+			\coordinate (a) at (-0.5,3);
+			\coordinate (b) at (4,2.5);
+			\coordinate (c) at (0.7,0);
+			\coordinate (dp) at (3,0);
+			\coordinate (d) at ($(b)!1.3!(dp)$);
+			\coordinate (e1) at ($(a)!0.4!(c)$);
+			\coordinate (e2) at ($(b)!0.4!(dp)$);
+			\coordinate (e3) at ($(e1)!0.6!(e2)$);
+			\coordinate (pab) at ($(a)!0.6!(b)$);
+			\coordinate (pcdp) at ($(c)!0.6!(dp)$);
+
+			% Oval around e1, e2, e3 to represent A
+			\draw[fill=ensembleFill, thick, rounded corners=10pt]
+			($(e1)+(-0.6,-0.5)$) -- ($(e1)+(-0.6,0.5)$) -- ($(e2)+(0.6,0.5)$) -- ($(e2)+(0.6,-0.5)$) -- cycle;
+			\node at ($(e2)+(0.8,0)$) {$A$};
+
+			\filldraw [black] (a) circle (1pt) node[above left] {$\ens[a]$};
+			\filldraw [black] (b) circle (1pt) node[above right] {$\ens[b]$};
+			\filldraw [black] (c) circle (1pt) node[below left] {$\ens[c]$};
+			\filldraw [black] (d) circle (1pt) node[below] {$\ens[d]$};
+			\filldraw [black] (dp) circle (1pt) node[below right] {$\ens[d']$};
+			\filldraw [black] (e1) circle (1pt) node[left] {$\ens_1$};
+			\filldraw [black] (e2) circle (1pt) node[right] {$\ens_2$};
+			\filldraw [black] (e3) circle (1pt) node[above right] {$\ens_3$};
+			\filldraw [black] (pab) circle (1pt) node[above] {$p\ens[a]+\bar{p}\ens[b]$};
+			\filldraw [black] (pcdp) circle (1pt) node[below] {$p\ens[c]+\bar{p}\ens[d']$};
+
+			\draw[thick] (a) -- (c);
+			\draw[thick] (b) -- (dp);
+			\draw[thick] (e1) -- (e2);
+			\draw[dashed] (pab) -- (pcdp);
+			\draw[dotted] (b) -- (d);
+		\end{tikzpicture}
+	\end{figure}
+
+	\begin{proof}
+		Let $A \subseteq \Ens$ be convex and let $\ens[a], \ens[b] \in \component(A)$. Then there exist $\ens_1, \ens_2 \in A$ such that $\ens_1 = \lambda_1 \ens[a] + \bar{\lambda}_1 \ens[c]$ and $\ens_2 = \lambda_2 \ens[b] + \bar{\lambda}_2 \ens[d]$ for some $\lambda_1, \lambda_2 \in (0,1]$ and $\ens[c], \ens[d] \in \Ens$.
+
+		Without loss of generality, suppose $\lambda_1 \leq \lambda_2$. If $\lambda_1=1$, then $\lambda_2=1$ and both $\ens[a],\ens[b]$ belong to $A$, so their mixtures belong to $A \subseteq \component(A)$. Otherwise, $\lambda_1<1$. Since $\ens[b]$ is a component of $\ens_2$ with coefficient $\lambda_2 \geq \lambda_1$, we can rewrite $\ens_2 = \lambda_1 \ens[b] + \bar{\lambda}_1 \ens[d']$ where $\ens[d'] = \frac{\lambda_2 - \lambda_1}{\bar{\lambda}_1} \ens[b] + \frac{\bar{\lambda}_2}{\bar{\lambda}_1} \ens[d]$ is a convex combination and therefore an element of $\Ens$.
+
+		Now let $p \in [0,1]$ and consider $\ens_3 = p \ens_1 + \bar{p} \ens_2 \in A$ by convexity. Expanding:
+		\begin{equation}
+			\begin{aligned}
+				\ens_3 &= p(\lambda_1 \ens[a] + \bar{\lambda}_1 \ens[c]) + \bar{p}(\lambda_1 \ens[b] + \bar{\lambda}_1 \ens[d']) \\
+				&= \lambda_1(p \ens[a] + \bar{p} \ens[b]) + \bar{\lambda}_1(p \ens[c] + \bar{p} \ens[d']).
+			\end{aligned}
+		\end{equation}
+		Therefore $p\ens[a] + \bar{p}\ens[b]$ is a component of $\ens_3 \in A$, which means $p\ens[a] + \bar{p}\ens[b] \in \component(A)$. Since $\component(A)$ is convex and componential (by idempotence), it is facial.
+	\end{proof}
+
+	\begin{coro}\label{pm-es-facialHullConstruction}
+		The facial hull of a set is the componential closure of its convex hull. That is, $\face(A) = \component(\hull(A))$.
+	\end{coro}
+
+	\begin{proof}
+		Since $\hull(A)$ is convex, $\component(\hull(A))$ is facial by \ref{pm-es-componentialClosureConvex}. Since $A \subseteq \hull(A) \subseteq \component(\hull(A))$, and $\face(A)$ is the smallest facial set containing $A$, we have $\face(A) \subseteq \component(\hull(A))$. Conversely, since $\face(A)$ is facial and contains $A$, it is convex and contains $A$, therefore $\hull(A) \subseteq \face(A)$. Since $\face(A)$ is componential and contains $\hull(A)$, we have $\component(\hull(A)) \subseteq \face(A)$. Therefore $\face(A) = \component(\hull(A))$.
+	\end{proof}
+
+	\begin{remark}
+		The convex hull of a componential set is not necessarily componential. For example, let $\Ens$ be a disk and let $A = \{\ens[a], \ens[b]\}$ be two distinct extreme points on the boundary. The set $A$ is componential (vacuously, since extreme points have no non-trivial components). However, $\hull(A)$ is the segment between them, which is not componential: any point $\ens[c]$ in the interior of the segment can be decomposed into components that lie outside the segment.
+
+		\begin{figure}[H]
+			\centering
+			\begin{tikzpicture}
+				\coordinate (center) at (2,1.5);
+				\def\radius{1.25}
+				\draw [fill=ensembleFill, thick] (center) circle (\radius);
+
+				\coordinate (a) at ($(center)+\radius*({cos(150)},{sin(150)})$);
+				\coordinate (b) at ($(center)+\radius*({cos(10)},{sin(10)})$);
+				\coordinate (c) at ($(a)!0.5!(b)$);
+				\coordinate (d) at ($(center)+\radius*({cos(69)},{sin(69)})$);
+				\coordinate (e) at ($(center)+\radius*({cos(238)},{sin(238)})$);
+
+				\filldraw [black] (a) circle (1pt) node[above left] {$\ens[a]$};
+				\filldraw [black] (b) circle (1pt) node[right] {$\ens[b]$};
+				\filldraw [black] (c) circle (1pt) node[below right] {$\ens[c]$};
+				\filldraw [black] (d) circle (1pt) node[above] {$\ens[d]$};
+				\filldraw [black] (e) circle (1pt) node[below] {$\ens[e]$};
+				\draw[thick] (a) -- (b);
+				\draw[dashed] (d) -- (e);
+			\end{tikzpicture}
+			\caption{The set $\{\ens[a], \ens[b]\}$ is componential, but its convex hull (the segment) is not: $\ens[c]$ is in the convex hull but can be decomposed into $\ens[d]$ and $\ens[e]$, which lie outside of the hull.}
+		\end{figure}
+	\end{remark}
+\end{mathSection}
+
 \subsection{Convex supremum}
 
 Later in the chapter, we will need to create the non-additive generalization for probability measures and state counting measures. It turns out that both constructions can be understood as instances of a more general construction that starts with a function $f(\ens)$ of elements of the ensemble space and generates a function $cs_f(A)$ of sets of ensembles by asking what is the highest value of $f$ that is reachable by a mixture of elements of $A$. We are going to show that this construction alone presents many nice mathematical properties.
@@ -5793,87 +6031,9 @@ The second open problem is understanding whether the notion of orthogonality is 
 
 Therefore, we do not exclude the idea that there may be a physical requirement on the notion of orthogonality which may make this extension not work. For example, an effect can turn into a probability value of an experiment if and only if the outcomes are mutually exclusive. If they are not, we cannot have a clear association between the two subspaces and the two distinguishable outcome of an experiment. The question is whether we may still be able to talk about statistical quantities in these case. 
 
-Below we leave the definition of componentiality (i.e. the property of a set of ensembles to have all its components) and of faces (i.e. affine sets that are also componential) as these clearly play a role in a potential generalization. We also show a couple of attempts at this generalization and why they didn't work.
+The definitions of componential sets, faces and their closure operators are given in subsection \ref{pm-es-componentialSubsetsFaces}. Here we relate them to affine sets and subspaces before discussing the attempts to recover a spectrum.
 
-Let as define a set to be componential if it contains all the components of its elements. As in the case of convex and affine sets, this natually leads to a closure operation.
-
-\begin{mathSection}
-	\begin{defn}
-		Let $\Ens$ be an ensemble space. We say $A \subseteq \Ens$ is \textbf{componential} if it contains all components of its elements. That is, if $\ens \in A$ and $\ens = p\ens[a] + \bar{p}\ens[b]$ for some $p \in (0,1)$ and $\ens[a], \ens[b] \in \Ens$, then $\ens[a], \ens[b] \in A$.
-	\end{defn}
-	
-	\begin{defn}
-		Let $A \subseteq \Ens$ be a subset of an ensemble space. The \textbf{componential closure} of $A$, noted $\component(A)$, is the set of all components of elements of $A$. That is, $\component(A) = \{ \ens[a] \in \Ens \mid \exists\, \ens \in A,\, \ens[b] \in \Ens,\, p \in (0,1] \text{ s.t. } \ens = p\ens[a] + \bar{p}\ens[b] \}$.
-	\end{defn}
-	\begin{prop}
-		The componential closure $\component$ is a closure operator. That is:
-		\begin{enumerate}
-			\item \textbf{extensive}: $A \subseteq \component(A)$
-			\item \textbf{increasing}: $A \subseteq B \implies \component(A) \subseteq \component(B)$
-			\item \textbf{idempotent}: $\component(\component(A)) = \component(A)$
-		\end{enumerate}
-	\end{prop}
-	
-	\begin{proof}
-		1. Every element of $A$ is a component of itself by idempotence of mixing ($\ens = p\ens + \bar{p}\ens$). Therefore $A \subseteq \component(A)$.
-		
-		2. Let $\ens[a] \in \component(A)$. Then there exists $\ens \in A$ such that $\ens = p\ens[a] + \bar{p}\ens[b]$. Since $A \subseteq B$, $\ens \in B$ and therefore $\ens[a] \in \component(B)$.
-		
-		3. Let $\ens[c] \in \component(\component(A))$. Then there exists $\ens[a] \in \component(A)$ such that $\ens[a] = \lambda\ens[c] + \bar{\lambda}\ens[d]$ for some $\lambda \in (0,1]$ and $\ens[d] \in \Ens$. Since $\ens[a] \in \component(A)$, there exists $\ens \in A$ such that $\ens = p\ens[a] + \bar{p}\ens[b]$ for some $p \in (0,1]$ and $\ens[b] \in \Ens$. Substituting, $\ens = p\lambda\ens[c] + p\bar{\lambda}\ens[d] + \bar{p}\ens[b]$, which means $\ens[c]$ is a component of $\ens \in A$. Therefore $\ens[c] \in \component(A)$.
-	\end{proof}
-	
-	\begin{coro}
-		A subset $A \subseteq \Ens$ is componential if and only if $A = \component(A)$.
-	\end{coro}
-	
-	\begin{proof}
-		Let $A \subseteq \Ens$ be componential. By extensivity, $A \subseteq \component(A)$. By definition, every component of an element of $A$ is in $A$, therefore $\component(A) \subseteq A$. Thus $A = \component(A)$. Conversely, if $A = \component(A)$, then $A$ contains all components of its elements and is therefore componential.
-	\end{proof}
-	
-	\begin{prop}
-		The set of all componential sets of $\Ens$, ordered by inclusion, is a topped $\bigcap$-structure and therefore a complete lattice.
-	\end{prop}
-	
-	\begin{proof}
-		Since $\component$ is a closure operator, the set of all componential sets, ordered by inclusion, is a topped $\bigcap$-structure and therefore a complete lattice.
-	\end{proof}
-\end{mathSection}
-
-We can now define a face, like in convex geometry, to be a set that is both convex and has all its components. We also define a notion of facial closure, that, given a set, returns all the ensembles generated by taking affine combinations and their components.
-
-\begin{mathSection}
-	\begin{defn}
-		Let $\Ens$ be an ensemble space. A \textbf{facial} set ( or a \textbf{face}) is a convex componential set. That is, a subset $A \subseteq \Ens$ that is both convex and componential.
-	\end{defn}
-	
-	\begin{defn}
-		Let $A \subseteq \Ens$ be a subset of an ensemble space. The \textbf{facial hull} of $A$, noted $\face(A)$, is the smallest facial set that contains $A$.
-	\end{defn}
-	
-	\begin{prop}
-		The facial hull $\face$ is a closure operator. That is:
-		\begin{enumerate}
-			\item \textbf{extensive}: $A \subseteq \face(A)$
-			\item \textbf{increasing}: $A \subseteq B \implies \face(A) \subseteq \face(B)$
-			\item \textbf{idempotent}: $\face(\face(A)) = \face(A)$
-		\end{enumerate}
-	\end{prop}
-	
-	\begin{proof}
-		Since the intersection of facial sets is facial (intersections preserve both convexity and the componential property), the set of all facial sets containing $A$ is non-empty (as $\Ens$ is facial) and its intersection is the smallest facial set containing $A$. The three closure properties follow from the standard argument for intersection-defined closures.
-	\end{proof}
-	
-	\begin{prop}
-		The set of all facial sets of $\Ens$, ordered by inclusion, is a topped $\bigcap$-structure and therefore a complete lattice.
-	\end{prop}
-	
-	\begin{proof}
-		Since $\face$ is a closure operator, the set of all facial sets, ordered by inclusion, is a topped $\bigcap$-structure and therefore a complete lattice.
-	\end{proof}
-	
-\end{mathSection}
-
- Interestingly, these are also affine, which means that the notions of convex component set and affine component set coincide.
+We first show that every face is affine, so that the notions of convex componential set and affine componential set coincide.
 
 \begin{mathSection}
 	
@@ -5892,104 +6052,6 @@ We can now define a face, like in convex geometry, to be a set that is both conv
 	\begin{proof}
 		Every convex componential set is affine by the previous proposition, and therefore an affine componential set. Conversely, every affine componential set is convex since affine sets are convex.
 	\end{proof}
-\end{mathSection}
-
-Note that the componential closure of a convex set it convex, and therefore the facial closure is the componential closure of the convex hull. The converse does not hold: the convex hull of a componential set is not, in general, componential.
-
-\begin{mathSection}
-	\begin{prop}
-		The componential closure of a convex set is convex, and therefore facial.
-	\end{prop}
-	\begin{figure}[H]
-		\centering
-		\begin{tikzpicture}
-			%\draw [help lines] (0,0) grid (10,5);
-			
-			\coordinate (a) at (-0.5,3);
-			\coordinate (b) at (4,2.5);
-			\coordinate (c) at (0.7,0);
-			\coordinate (dp) at (3,0);
-			\coordinate (d) at ($(b)!1.3!(dp)$);
-			\coordinate (e1) at ($(a)!0.4!(c)$);
-			\coordinate (e2) at ($(b)!0.4!(dp)$);
-			\coordinate (e3) at ($(e1)!0.6!(e2)$);
-			\coordinate (pab) at ($(a)!0.6!(b)$);
-			\coordinate (pcdp) at ($(c)!0.6!(dp)$);
-			
-			% Oval around e1, e2, e3 to represent A
-			\draw[fill=ensembleFill, thick, rounded corners=10pt] 
-			($(e1)+(-0.6,-0.5)$) -- ($(e1)+(-0.6,0.5)$) -- ($(e2)+(0.6,0.5)$) -- ($(e2)+(0.6,-0.5)$) -- cycle;
-			\node at ($(e2)+(0.8,0)$) {$A$};
-			
-			\filldraw [black] (a) circle (1pt) node[above left] {$\ens[a]$};
-			\filldraw [black] (b) circle (1pt) node[above right] {$\ens[b]$};
-			\filldraw [black] (c) circle (1pt) node[below left] {$\ens[c]$};
-			\filldraw [black] (d) circle (1pt) node[below] {$\ens[d]$};
-			\filldraw [black] (dp) circle (1pt) node[below right] {$\ens[d']$};
-			\filldraw [black] (e1) circle (1pt) node[left] {$\ens_1$};
-			\filldraw [black] (e2) circle (1pt) node[right] {$\ens_2$};
-			\filldraw [black] (e3) circle (1pt) node[above right] {$\ens_3$};
-			\filldraw [black] (pab) circle (1pt) node[above] {$p\ens[a]+\bar{p}\ens[b]$};
-			\filldraw [black] (pcdp) circle (1pt) node[below] {$p\ens[c]+\bar{p}\ens[d']$};
-			
-			\draw[thick] (a) -- (c);
-			\draw[thick] (b) -- (dp);
-			\draw[thick] (e1) -- (e2);
-			\draw[dashed] (pab) -- (pcdp);
-			\draw[dotted] (b) -- (d);
-		\end{tikzpicture}
-	\end{figure}
-	
-	\begin{proof}
-		Let $A \subseteq \Ens$ be convex and let $\ens[a], \ens[b] \in \component(A)$. Then there exist $\ens_1, \ens_2 \in A$ such that $\ens_1 = \lambda_1 \ens[a] + \bar{\lambda}_1 \ens[c]$ and $\ens_2 = \lambda_2 \ens[b] + \bar{\lambda}_2 \ens[d]$ for some $\lambda_1, \lambda_2 \in (0,1]$ and $\ens[c], \ens[d] \in \Ens$.
-		
-		Without loss of generality, suppose $\lambda_1 \leq \lambda_2$. Since $\ens[b]$ is a component of $\ens_2$ with coefficient $\lambda_2 \geq \lambda_1$, we can rewrite $\ens_2 = \lambda_1 \ens[b] + \bar{\lambda}_1 \ens[d']$ where $\ens[d'] = \frac{\lambda_2 - \lambda_1}{\bar{\lambda}_1} \ens[b] + \frac{\bar{\lambda}_2}{\bar{\lambda}_1} \ens[d]$ is a convex combination and therefore an element of $\Ens$.
-		
-		Now let $p \in [0,1]$ and consider $\ens_3 = p \ens_1 + \bar{p} \ens_2 \in A$ by convexity. Expanding:
-		\begin{equation}
-			\begin{aligned}
-				\ens_3 &= p(\lambda_1 \ens[a] + \bar{\lambda}_1 \ens[c]) + \bar{p}(\lambda_1 \ens[b] + \bar{\lambda}_1 \ens[d']) \\
-				&= \lambda_1(p \ens[a] + \bar{p} \ens[b]) + \bar{\lambda}_1(p \ens[c] + \bar{p} \ens[d']).
-			\end{aligned}
-		\end{equation}
-		Therefore $p\ens[a] + \bar{p}\ens[b]$ is a component of $\ens_3 \in A$, which means $p\ens[a] + \bar{p}\ens[b] \in \component(A)$. Since $\component(A)$ is convex and componential (by idempotence), it is facial.
-	\end{proof}
-	
-	\begin{coro}
-		The facial hull of a set is the componential closure of its convex hull. That is, $\face(A) = \component(\hull(A))$.
-	\end{coro}
-	
-	\begin{proof}
-		Since $\hull(A)$ is convex, $\component(\hull(A))$ is facial by the previous proposition. Since $A \subseteq \hull(A) \subseteq \component(\hull(A))$, and $\face(A)$ is the smallest facial set containing $A$, we have $\face(A) \subseteq \component(\hull(A))$. Conversely, since $\face(A)$ is facial and contains $A$, it is convex and contains $A$, therefore $\hull(A) \subseteq \face(A)$. Since $\face(A)$ is componential and contains $\hull(A)$, we have $\component(\hull(A)) \subseteq \face(A)$. Therefore $\face(A) = \component(\hull(A))$.
-	\end{proof}
-	
-	\begin{remark}
-		The convex hull of a componential set is not necessarily componential. For example, let $\Ens$ be a disk and let $A = \{\ens[a], \ens[b]\}$ be two extreme points on the boundary. The set $A$ is componential (vacuously, since extreme points have no non-trivial components). However, $\hull(A)$ is the segment between them, which is not componential: any point $\ens[c]$ in the interior of the segment can be decomposed into components that lie outside the segment.
-		
-		\begin{figure}[H]
-			\centering
-			\begin{tikzpicture}
-				\coordinate (center) at (2,1.5);
-				\def\radius{1.25}
-				\draw [fill=ensembleFill, thick] (center) circle (\radius);
-				
-				\coordinate (a) at ($(center)+\radius*({cos(150)},{sin(150)})$);
-				\coordinate (b) at ($(center)+\radius*({cos(10)},{sin(10)})$);
-				\coordinate (c) at ($(a)!0.5!(b)$);
-				\coordinate (d) at ($(center)+\radius*({cos(69)},{sin(69)})$);
-				\coordinate (e) at ($(center)+\radius*({cos(238)},{sin(238)})$);
-				
-				\filldraw [black] (a) circle (1pt) node[above left] {$\ens[a]$};
-				\filldraw [black] (b) circle (1pt) node[right] {$\ens[b]$};
-				\filldraw [black] (c) circle (1pt) node[below right] {$\ens[c]$};
-				\filldraw [black] (d) circle (1pt) node[above] {$\ens[d]$};
-				\filldraw [black] (e) circle (1pt) node[below] {$\ens[e]$};
-				\draw[thick] (a) -- (b);
-				\draw[dashed] (d) -- (e);
-			\end{tikzpicture}
-			\caption{The set $\{\ens[a], \ens[b]\}$ is componential, but its convex hull (the segment) is not: $\ens[c]$ is in the convex hull but can be decomposed into $\ens[d]$ and $\ens[e]$, which lie outside of the hull.}
-		\end{figure}
-	\end{remark}
 \end{mathSection}
 
 Lastly, we show that every $\ortho$-subspace is a facial set, while $\separate$-subspaces are componential but not necessarily convex. In fact, they are convex if and only if we are in the classical case.
