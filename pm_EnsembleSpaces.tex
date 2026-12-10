@@ -4234,6 +4234,44 @@ As orthogonal subspaces effectively define mutually exclusive events, we can inv
 
 There is still a lot of work that needs to be done to characterize these lattices and, in particular, understand when the $\ortho$-lattice properly characterizes a classical space.
 
+\section{Random variables}\label{pm-es-randomVariables}
+
+\begin{mathSection}
+\begin{defn}\label{pm-es-randomVariable}
+	A \textbf{random variable} assigns probability distributions of outcomes to ensembles in a way compatible with statistical mixing and entropy. Formally, let $\Ens$ be an ensemble space, $(\Omega,\Sigma)$ a measurable space, and $\mathcal{P}(\Omega,\Sigma)$ the space of probability measures on $(\Omega,\Sigma)$. A random variable with outcomes in $\Omega$ is a map $F:\Ens\to\mathcal{P}(\Omega,\Sigma)$.	We write $p_{F\mid\ens}=F(\ens)$ for the probability measure for $F$ given the preparation $\ens$ and $p_F(B\mid\ens)=F(\ens)(B)$ for the probability of an event $B\in\Sigma$ given $\ens$.
+
+	The map must satisfy the following properties, for every $\ens[a],\ens[b]\in\Ens$ and $\lambda\in[0,1]$:
+	\begin{itemize}
+		\item \textbf{Compatibility with mixing}: the mixture of the preparations gives the mixture of probability distribution. That is, $p_{F\mid\lambda\ens[a]+\bar\lambda\ens[b]}=\lambda p_{F\mid\ens[a]}+\bar\lambda p_{F\mid\ens[b]}$.
+		\item \textbf{Entropy bound}: during mixing, the entropy increase of the random variable cannot be greater than the entropy increase of the ensemble preparation. That is, for every finite measurable partition $\{B_i\}_{i=1}^{n}$ of $\Omega$, let $p_i=p_F(B_i\mid\ens[a])$, $q_i=p_F(B_i\mid\ens[b])$ and $r_i=p_F(B_i\mid\lambda\ens[a]+\bar\lambda\ens[b])=\lambda p_i+\bar\lambda q_i$. Then $$I(r_1,\ldots,r_n)-\lambda I(p_1,\ldots,p_n)-\bar\lambda I(q_1,\ldots,q_n)\leq S(\lambda\ens[a]+\bar\lambda\ens[b])-\lambda S(\ens[a])-\bar\lambda S(\ens[b]),$$ where $I$ is the coefficient entropy, expressed in the same unit as $S$.
+	\end{itemize}
+\end{defn}
+
+\begin{justification}
+	A random variable describes the output of a quantity that is measured through a probability distribution. Therefore, for each ensemble, it should return a well-defined probability measure over the same space of possible outcomes. This justifies defining a random variable as a map from the ensemble space to a fixed probability space.
+
+	Under statistical mixing, the outputs of the measurement should mix as well. This justifies the affinity of the map.
+
+	Under statistical mixing, the entropy of the preparation and the entropy of the random variable may increase. However, if the random variable describes a property of the distribution, and only the distribution, the variability increase of the random variable must be coming from the variability increase of the preparation, which means it cannot exceed it. It can, however, be less since the random variable may not be sensitive to all changes of preparation. Since the disjoint events of the random variable are assumed, under classical probability, mutually exclusive, the entropy increase over finitely many elements is described by the Shannon entropy of the coefficients. This justifies the entropy bound of the map.
+\end{justification}
+
+\begin{coro}\label{pm-es-randomVariableOrthogonality}
+	Preparations that make mutually exclusive events occur almost surely are mutually exclusive. Formally, let $\ens[a], \ens[b] \in \Ens$ two ensembles and $A, B \in \Sigma$ be two disjoint events. If $p_F(A\mid\ens[a]) = 1$ and $p_F(B\mid\ens[b])=1$ then $\ens[a] \ortho \ens[b]$. Equivalently, if $p_F(A\mid\ens[a]) = 1$ and $p_F(A\mid\ens[b])=0$ then $\ens[a] \ortho \ens[b]$.
+\end{coro}
+
+\begin{proof}
+	Since $A\cap B=\emptyset$ and $p_F(B\mid\ens[b])=1$, we have $p_F(A\mid\ens[b])=0$. Together with $p_F(A\mid\ens[a])=1$, this means that the outcome distributions on the partition $\{A,A^{\complement}\}$ are $(1,0)$ and $(0,1)$. By affinity, their equal mixture has outcome distribution $(\frac12,\frac12)$. The entropy bound therefore gives $MS(\ens[a],\ens[b])\geq I(\frac12,\frac12)$. The upper variability bound gives the reverse inequality, so equality holds and $\ens[a]\ortho\ens[b]$.
+\end{proof}
+
+\begin{defn}\label{pm-es-sharpRandomVariable}
+	A random variable is \textbf{sharp} if a preparation mutually exclusive with all preparations making an event occur almost surely, makes the event almost surely not occur. Formally, let $F:\Ens\to\mathcal{P}(\Omega,\Sigma)$ be a random variable. Then $F$ is sharp if, given  $\ens[a]\in\Ens$ and $B\in\Sigma$, $\ens[a]\ortho\ens[b]$ for every $\ens[b]\in\Ens$ such that $p_F(B\mid\ens[b])=1$, then $p_F(B\mid\ens[a])=0$.
+\end{defn}
+
+\begin{justification}
+	By \ref{pm-es-randomVariableOrthogonality}, $p_F(A\mid\ens[a])=1$ already implies that $\ens[a]$ is orthogonal to every ensemble making the complementary event $B$ almost certain. Recall, in fact, that probability one does not correspond to complete certainty, but rather to a vanishing fraction of exceptions. Sharpness adds the reverse implication: being orthogonal to all such ensembles must make $A$ almost certain, or equivalently $B$ almost impossible. Thus the ensembles making $A$ certain form the full orthogonal complement of those making $B$ certain. This justifies the additional requirement in the definition.
+\end{justification}
+\end{mathSection}
+
 \section{Finite-dimensional ensemble spaces and subspaces}
 
 The theory of finite-dimensional ensemble spaces and subspaces is considerably simpler than the general one. In this section we collect a set of results that are valid in finite dimensions, but do not generalize to infinite dimensions.
@@ -5319,6 +5357,9 @@ In terms of mixing, this is equivalently
 Does imposing this special case for every triple, together with the ensemble axioms and continuity of entropy, imply the full condition for every mixing coefficient? It is not yet clear whether this implication holds in general, and it is not part of the equivalence proved above.
 
 The main question remains the physical justification. We would like a requirement expressed in terms of preparations or variability, rather than assuming a distance function or a Hilbert space representation from the outset. Even if such a requirement is found, the topology generated by the distance must still be distinguished from the given ensemble topology.
+
+\openproblem{Three-point entropy condition from generalized Holevo bound}{pm-es-HolevoBoundProblem}{Ensemble spaces}{Convex spaces, Affine spaces, Entropy}{}
+{The current, incomplete, axiom of entropy may be strengthened by taking ideas for the generalized Holevo bound one imposes on random variables. The challenge is to transform that into a property that does not depend on measurements.}
 
 \openproblem{Convex integrals of ensembles}{pm-es-ConvexIntegralProblem}{Ensemble spaces}{Convex spaces, Affine spaces, Measure theory}{}
 {In the context of ensemble spaces, we have defined infinite mixture combinations $\sum p_i \ens_i$ in terms of finite convex combinations that converge in the topology. It may be possible to define convex integrals $\int_{\Ens} \ens \, dp$ of a probability measures in terms of sequences of finite combinations that become dense at infinity.}
