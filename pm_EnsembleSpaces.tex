@@ -4585,11 +4585,11 @@ Note that, in principle, probability spaces, with suitable adjustments, are ense
 
 A random variable will be defined as a map from an ensemble space to a probability space. The ensembles can be understood as preparations while the probability distributions as the outcome of a measurement. The map will need to preserve mixing, as the mixture of the preparations will lead to the mixture of the outcome distributions. Moreover, since the output measures the input, the variability increase introduced by a mixture of preparations cannot be smaller than the variability increase on the outcome. Therefore there will be a bound that the entropy of the probability distributions will need to satisfy.
 
-In general, mutual exclusivity does not transfer exactly through a random variable. If you have an event $A$ and two preparations, one that consistently produces the event with probability one and the other with probability zero, the two preparations are mutually exclusive. In fact you can, consistently, use the measurement to tell the two cases apart. However, if you took all such preparations, you will not, in general, find a complete set of mutually exclusive preparations. For example, you could find a preparation that, in principle, is mutually exclusive with all the preparations that give probability one or zero for that event, but gives a probability that is, say, one half. A sharp random variable is one that gives us a complete set of mutually exclusive preparations that either give probability one or probability zero.
+In general, mutual exclusivity does not transfer exactly through a random variable. If you have an event $A$ and two preparations, one that consistently produces the event with probability one and the other with probability zero, the two preparations are mutually exclusive. In fact you can, consistently, use the measurement to tell the two cases apart. However, if you took all such preparations, you would not, in general, find a complete set of mutually exclusive preparations. For example, you could find a preparation that, in principle, is mutually exclusive with all the preparations that give probability one or zero for that event, but gives a probability that is, say, one half. A sharp random variable is one that gives us a complete set of mutually exclusive preparations that either give probability one or probability zero.
 
 \begin{mathSection}
 \begin{defn}\label{pm-es-randomVariable}
-	A \textbf{random variable} assigns probability distributions of outcomes to ensembles in a way compatible with statistical mixing and entropy. Formally, let $\Ens$ be an ensemble space, $(\Omega,\Sigma)$ a measurable space, and $\mathcal{P}(\Omega,\Sigma)$ the space of probability measures on $(\Omega,\Sigma)$. A random variable with outcomes in $\Omega$ is a map $F:\Ens\to\mathcal{P}(\Omega,\Sigma)$.	We write $p_{F\mid\ens}=F(\ens)$ for the probability measure for $F$ given the preparation $\ens$ and $p_F(B\mid\ens)=F(\ens)(B)$ for the probability of an event $B\in\Sigma$ given $\ens$.
+	A \textbf{random variable} assigns probability distributions of outcomes to ensembles in a way compatible with statistical mixing and entropy. Formally, let $\Ens$ be an ensemble space, $(\Omega,\Sigma)$ a measurable space, and $\mathcal{P}(\Omega,\Sigma)$ the space of probability measures on $(\Omega,\Sigma)$. A random variable with outcomes in $\Omega$ is a map $F:\Ens\to\mathcal{P}(\Omega,\Sigma)$. We write $p_{F\mid\ens}=F(\ens)$ for the probability measure for $F$ given the preparation $\ens$ and $p_F(B\mid\ens)=F(\ens)(B)$ for the probability of an event $B\in\Sigma$ given $\ens$.
 
 	The map must satisfy the following properties, for every $\ens[a],\ens[b]\in\Ens$ and $\lambda\in[0,1]$:
 	\begin{itemize}
@@ -4695,11 +4695,13 @@ We can, then, consider the probability distribution over these equivalence class
 		\bigwedge_i[B_i]=\left[\bigcap_i B_i\right],\qquad
 		\bigvee_i[B_i]=\left[\bigcup_i B_i\right].
 	\end{equation}
+	The quotient map $B\mapsto[B]$ is a surjective sigma-homomorphism: it preserves complements, countable meets and countable joins, and therefore preserves order.
+
 	For every preparation $\ens$, the probability $p_F([B]\mid\ens)=p_F(B\mid\ens)$ is well defined and gives a countably additive probability measure on the quotient algebra.
 \end{prop}
 
 \begin{proof}
-	Taking complements leaves the symmetric difference unchanged. Also, the symmetric difference of two countable unions is contained in the union of the symmetric differences of the corresponding events. The properties of $\mathcal{N}_F$ therefore make these operations independent of the representatives. Countable intersections follow by taking complements. The Boolean identities are inherited from $\Sigma$. To check that the countable join is the least upper bound, note that $[A]\leq[B]$ precisely when $A\setminus B$ is $F$-null. Thus any common upper bound of the $[B_i]$ is also an upper bound of $[\bigcup_i B_i]$. Finally, $B\sim_F\emptyset$ precisely when $B\in\mathcal{N}_F$, which identifies the zero element.
+	Taking complements leaves the symmetric difference unchanged. Also, the symmetric difference of two countable unions is contained in the union of the symmetric differences of the corresponding events. The properties of $\mathcal{N}_F$ therefore make these operations independent of the representatives. Countable intersections follow by taking complements. The Boolean identities are inherited from $\Sigma$. To check that the countable join is the least upper bound, note that $[A]\leq[B]$ precisely when $A\setminus B$ is $F$-null. Thus any common upper bound of the $[B_i]$ is also an upper bound of $[\bigcup_i B_i]$. Finally, $B\sim_F\emptyset$ precisely when $B\in\mathcal{N}_F$, which identifies the zero element. Every event class has a representative in $\Sigma$, so the quotient map is surjective. The displayed identities give the sigma-homomorphism property, and meet preservation gives order preservation.
 
 	For practical equivalence $A\sim_F B$, we have
 	\begin{equation}
@@ -4738,13 +4740,15 @@ An interesting result is that the continuity of the event probability and second
 
 \subsection{Event faces}
 
-A way to study the relationship between the ensemble space and a random variable is by looking at the sets of preparations that make a particular event occur with probability one. These sets are called event faces because they are faces in the convex geometry sense. More than that, they are topologically closed, identify a closure system and therefore provide a complete lattice.
-
-In the case that the random variable is sharp, this lattice is Boolean and it is a sublattice of the orthogonal subspaces. This shows how sharp random variables preserve the notion of mutual exclusivity between the preparations and the outcomes.
+A way to study the relationship between the ensemble space and a random variable is by looking at the sets of preparations that make a particular event practically certain. These sets are called event faces because they are faces in the convex geometry sense. More than that, they are topologically closed, identify a closure system and therefore provide a complete lattice.
 
 \begin{mathSection}
 \begin{defn}\label{pm-es-eventFace}
-	Let $F:\Ens\to\mathcal{P}(\Omega,\Sigma)$ be a random variable and $B\in\Sigma$ an event. The \textbf{event face} associated with $B$, noted $\evface_F(B)$, is the set of preparations for which $B$ occurs almost surely. That is, $\evface_F(B)=\{\ens\in\Ens\mid p_F(B\mid\ens)=1\}$.
+	Let $F:\Ens\to\mathcal{P}(\Omega,\Sigma)$ be a random variable and $B\in\Sigma$ an event. The \textbf{event face} associated with $B$, noted $\evface_F(B)$, is the set of preparations for which $B$ is practically certain. That is, $\evface_F(B)=\{\ens\in\Ens\mid p_F(B\mid\ens)=1\}$.
+\end{defn}
+
+\begin{defn}\label{pm-es-preparableEvent}
+	An event is \textbf{preparable with respect to $F$} if some preparation makes it practically certain. That is, $B\in\Sigma$ is preparable if $p_F(B\mid\ens)=1$ for some $\ens\in\Ens$, or equivalently if $\evface_F(B)\neq\emptyset$.
 \end{defn}
 
 \begin{prop}\label{pm-es-eventFaceProperties}
@@ -4754,7 +4758,8 @@ In the case that the random variable is sharp, this lattice is Boolean and it is
 		\item $\evface_F(\emptyset)=\emptyset$ and $\evface_F(\Omega)=\Ens$
 		\item $A\subseteq B$ implies $\evface_F(A)\subseteq\evface_F(B)$
 		\item for every countable family of events $\{B_i\}_{i\in J}$, $\evface_F(\bigcap_{i\in J}B_i)=\bigcap_{i\in J}\evface_F(B_i)$
-		\item $A\cap B=\emptyset$ implies $\evface_F(A)\ortho\evface_F(B)$.
+		\item $A\cap B=\emptyset$ implies $\evface_F(A)\ortho\evface_F(B)$
+		\item practically equivalent events have the same event face. Thus $\evface_F([B])=\evface_F(B)$ is a well-defined map from the quotient algebra of $F$ to its event faces.
 	\end{enumerate}
 \end{prop}
 
@@ -4770,6 +4775,8 @@ In the case that the random variable is sharp, this lattice is Boolean and it is
 	For 4, an ensemble belongs to every $\evface_F(B_i)$ if and only if every $B_i^{\complement}$ has probability zero. By countable subadditivity, this is equivalent to their union having probability zero, or their complementary intersection having probability one. The empty family gives $\evface_F(\Omega)=\Ens$.
 
 	For 5, apply \ref{pm-es-randomVariableOrthogonality} to every pair of ensembles from the two event faces.
+
+	For 6, practical equivalence gives $p_F(A\mid\ens)=p_F(B\mid\ens)$ for every preparation by \ref{pm-es-quotientAlgebraProperties}. These probabilities therefore equal one for the same preparations, so $\evface_F(A)=\evface_F(B)$. The event face depends only on the event class.
 \end{proof}
 
 \begin{prop}\label{pm-es-eventFaceLattice}
@@ -4785,15 +4792,28 @@ In the case that the random variable is sharp, this lattice is Boolean and it is
 	\end{equation}
 	The empty intersection is $\Ens$. Therefore the event faces form a topped $\bigcap$-structure, and hence a complete lattice.
 \end{proof}
+\end{mathSection}
 
-\begin{prop}\label{pm-es-sharpEventFaces}
-	A random variable is sharp if and only if $\evface_F(B^{\complement})=\evface_F(B)^\ortho$ for every $B\in\Sigma$. In that case, every event face is an $\ortho$-subspace, the lattice of event faces is a complete Boolean lattice, and the event face map preserves complements, countable meets and countable joins.
+Sharp random variables can now be characterized in multiple ways from the event lattice. They have the property that the event face of the complement of an event is the orthogonal complement of the face of that event. This shows how sharp random variables preserve the notion of mutual exclusivity between the preparations and the outcomes. Moreover, the event face lattice is a Boolean complemented sublattice of the $\ortho$-lattice once practically indistinguishable events over the random variable are collapsed. Therefore, the lattice of the quotient algebra of $F$ embeds into the lattice of $\ortho$-subspaces as a complete Boolean algebra. That is, the lattice of statements over which the probability of a sharp random variable is defined corresponds to the standard Boolean algebra of classical logic, where the complement is the negation.
+
+Note, however, that this chain of maps is not fully invertible. Going from the $\sigma$-algebra of events to the quotient algebra, in fact, loses information. Multiple $\sigma$-algebras can map to the same quotient algebras. Therefore, the structure of the random variable has more information than the corresponding Boolean algebra of orthogonal subspaces.
+
+\begin{mathSection}
+\begin{prop}\label{pm-es-sharpEventFaces}\label{pm-es-sharpBooleanCharacterization}
+	For a random variable $F$, the following statements are equivalent:
+	\begin{enumerate}
+		\item $F$ is sharp
+		\item $\evface_F(B^{\complement})=\evface_F(B)^\ortho$ for every $B\in\Sigma$
+		\item the event faces form a Boolean sublattice of the lattice of $\ortho$-subspaces, with the same orthogonal complement, and every event that is not preparable is $F$-null
+		\item the map $[B]\mapsto\evface_F([B])$ embeds the quotient algebra of $F$ into the lattice of $\ortho$-subspaces as a complemented lattice.
+	\end{enumerate}
+	In that case, the lattice of event faces is a complete Boolean lattice and the embedding preserves countable meets and countable joins.
 \end{prop}
 
 \begin{proof}
-	By \ref{pm-es-randomVariableOrthogonality}, every ensemble in $\evface_F(B^{\complement})$ is orthogonal to every ensemble in $\evface_F(B)$. Thus $\evface_F(B^{\complement})\subseteq\evface_F(B)^\ortho$. Sharpness is precisely the reverse inclusion, since $p_F(B\mid\ens)=0$ is equivalent to $p_F(B^{\complement}\mid\ens)=1$.
+	For (1) to (2), \ref{pm-es-randomVariableOrthogonality} gives $\evface_F(B^{\complement})\subseteq\evface_F(B)^\ortho$. Sharpness gives the reverse inclusion, since $p_F(B\mid\ens)=0$ is equivalent to $p_F(B^{\complement}\mid\ens)=1$.
 
-	Applying this equality to both $B$ and $B^{\complement}$ gives
+	For (2) to (3), applying the equality to both $B$ and $B^{\complement}$ gives
 	\begin{equation}
 		(\evface_F(B)^\ortho)^\ortho
 		=\evface_F(B^{\complement})^\ortho
@@ -4801,37 +4821,27 @@ In the case that the random variable is sharp, this lattice is Boolean and it is
 	\end{equation}
 	Therefore every event face is an $\ortho$-subspace. The event faces are closed under orthogonal complementation and arbitrary intersections, so their lattice joins are given by the orthogonal complement of the intersection of the orthogonal complements. In particular, for every countable family of events,
 	\begin{equation}
-	\begin{split}
-		\bigvee_{i\in J}\evface_F(B_i)
-		&=\left(\bigcap_{i\in J}\evface_F(B_i)^\ortho\right)^\ortho\\
-		&=\evface_F\left(\bigcup_{i\in J}B_i\right).
-	\end{split}
+		\bigvee_{i\in J}\evface_F(B_i)=\left(\bigcap_{i\in J}\evface_F(B_i)^\ortho\right)^\ortho=\evface_F\left(\bigcup_{i\in J}B_i\right).
 	\end{equation}
-	The map therefore preserves complements, countable meets and countable joins. The finite distributive identities follow from the corresponding identities for measurable events. Together with \ref{pm-es-eventFaceLattice}, this makes the lattice of event faces a complete Boolean lattice.
+	The map therefore preserves complements, countable meets and countable joins. The finite distributive identities follow from the corresponding identities for measurable events. Together with \ref{pm-es-eventFaceLattice}, this makes the lattice of event faces a complete Boolean lattice. If $B$ is not preparable, then $\evface_F(B)=\emptyset$, so 2 gives $\evface_F(B^{\complement})=\Ens$. Thus $p_F(B\mid\ens)=0$ for every preparation, and $B$ is $F$-null. This proves 3.
+
+	For (3) to (4), the map on event classes is well defined and preserves meets by \ref{pm-es-eventFaceProperties}. Suppose $\evface_F(A)=\evface_F(B)$. Then
+	\begin{equation}
+		\evface_F(A\setminus B)=\evface_F(A)\cap\evface_F(B^{\complement})
+		=\evface_F(B)\cap\evface_F(B^{\complement})
+		=\emptyset.
+	\end{equation}
+	Likewise, $\evface_F(B\setminus A)=\emptyset$. By 3, both differences are $F$-null, so $A\triangle B$ is $F$-null and $[A]=[B]$. Thus the map is injective. Since it preserves meets, it also reflects order and is an order isomorphism onto its image. By 3, this image is a Boolean sublattice with the same orthogonal complement. The isomorphism therefore preserves joins and complements, proving 4.
+
+	For (4) to (1), let $\ens$ be orthogonal to every preparation in $\evface_F(B)$. Preservation of complements gives $\ens\in\evface_F(B)^\ortho=\evface_F(B^{\complement})$. Thus $p_F(B\mid\ens)=0$, which is sharpness. The completeness and countable preservation assertions were established in (2) to (3).
 \end{proof}
 
-\begin{coro}\label{pm-es-sharpBooleanCharacterization}
-	A random variable $F$ is sharp if and only if both of the following conditions hold:
-	\begin{enumerate}
-		\item its event faces form a Boolean sublattice of the lattice of $\ortho$-subspaces, with the same orthogonal complement
-		\item every event with positive probability for some preparation has probability one for some preparation. That is, for every $B\in\Sigma$, if $p_F(B\mid\ens)>0$ for some $\ens\in\Ens$, then $p_F(B\mid\ens[a])=1$ for some $\ens[a]\in\Ens$.
-	\end{enumerate}
+\begin{coro}\label{pm-es-sharpEventClassIsomorphism}
+	For a sharp random variable $F$, the map $[B]\mapsto\evface_F([B])$ is an isomorphism of complete Boolean algebras from the quotient algebra of $F$ onto its lattice of event faces. In particular, it preserves arbitrary meets and joins.
 \end{coro}
 
 \begin{proof}
-	If $F$ is sharp, the first condition follows from \ref{pm-es-sharpEventFaces}. If $\evface_F(B)=\emptyset$, every preparation is orthogonal to all its elements. Sharpness therefore gives $p_F(B\mid\ens)=0$ for every $\ens\in\Ens$. Thus an event with positive probability for some preparation must have a non-empty event face, which proves the second condition.
-
-	Conversely, suppose both conditions hold and let $B\in\Sigma$. By the first condition, there is an event $C\in\Sigma$ such that $\evface_F(C)=\evface_F(B)^\ortho$. By \ref{pm-es-eventFaceProperties},
-	\begin{equation}
-		\evface_F(B\cap C)
-		=\evface_F(B)\cap\evface_F(C)
-		=\emptyset.
-	\end{equation}
-	The second condition then gives $p_F(B\cap C\mid\ens)=0$ for every preparation $\ens$. Now let $\ens\in\evface_F(B)^\ortho=\evface_F(C)$. Since $p_F(C\mid\ens)=1$, we have
-	\begin{equation}
-		p_F(B\mid\ens)=p_F(B\cap C\mid\ens)=0.
-	\end{equation}
-	Therefore $F$ is sharp.
+	By \ref{pm-es-sharpEventFaces}, the map is a complemented lattice embedding. Every event face is the image of an event class, so the map is an order isomorphism onto the lattice of event faces. That lattice is a complete Boolean lattice. An order isomorphism transfers least upper bounds and greatest lower bounds in both directions, so the quotient algebra is complete as well, and the map preserves arbitrary meets and joins.
 \end{proof}
 
 \begin{remark}
