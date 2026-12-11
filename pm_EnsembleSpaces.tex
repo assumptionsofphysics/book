@@ -4606,8 +4606,16 @@ In general, mutual exclusivity does not transfer exactly through a random variab
 	Under statistical mixing, the entropy of the preparation and the entropy of the random variable may increase. However, if the random variable describes a property of the distribution, and only the distribution, the variability increase of the random variable must be coming from the variability increase of the preparation, which means it cannot exceed it. It can, however, be less since the random variable may not be sensitive to all changes of preparation. Since the disjoint events of the random variable are assumed, under classical probability, mutually exclusive, the entropy increase over finitely many elements is described by the Shannon entropy of the coefficients. This justifies the entropy bound of the map.
 \end{justification}
 
+\begin{defn}\label{pm-es-practicalCertainty}
+	An event is \textbf{practically certain} for a preparation if it has probability one, and \textbf{practically impossible} if it has probability zero. That is, given a random variable $F$, an event $B\in\Sigma$ is practically certain for $\ens\in\Ens$ if $p_F(B\mid\ens)=1$, and practically impossible if $p_F(B\mid\ens)=0$.
+\end{defn}
+
+\begin{justification}
+	Probability zero does not, in general, mean that an event cannot occur. For example, a point chosen uniformly in an interval has probability zero of being any particular point, even though one of the points must be chosen. Likewise, probability one does not exclude every possible exception. The qualification ``practically'' distinguishes these probability statements from literal certainty and impossibility. Here it refers to exact probability one or zero, rather than a probability merely close to either value.
+\end{justification}
+
 \begin{coro}\label{pm-es-randomVariableOrthogonality}
-	Preparations that make mutually exclusive events occur almost surely are mutually exclusive. Formally, let $\ens[a], \ens[b] \in \Ens$ be two ensembles and $A, B \in \Sigma$ be two disjoint events. If $p_F(A\mid\ens[a]) = 1$ and $p_F(B\mid\ens[b])=1$ then $\ens[a] \ortho \ens[b]$. Equivalently, if $p_F(A\mid\ens[a]) = 1$ and $p_F(A\mid\ens[b])=0$ then $\ens[a] \ortho \ens[b]$.
+	Preparations that make mutually exclusive events practically certain are mutually exclusive. Formally, let $\ens[a], \ens[b] \in \Ens$ be two ensembles and $A, B \in \Sigma$ be two disjoint events. If $p_F(A\mid\ens[a]) = 1$ and $p_F(B\mid\ens[b])=1$ then $\ens[a] \ortho \ens[b]$. Equivalently, if $p_F(A\mid\ens[a]) = 1$ and $p_F(A\mid\ens[b])=0$ then $\ens[a] \ortho \ens[b]$.
 \end{coro}
 
 \begin{proof}
@@ -4615,11 +4623,11 @@ In general, mutual exclusivity does not transfer exactly through a random variab
 \end{proof}
 
 \begin{defn}\label{pm-es-sharpRandomVariable}
-	A random variable is \textbf{sharp} if a preparation mutually exclusive with all preparations making an event occur almost surely, makes the event almost surely not occur. Formally, let $F:\Ens\to\mathcal{P}(\Omega,\Sigma)$ be a random variable. Then $F$ is sharp if, given $\ens[a]\in\Ens$ and $B\in\Sigma$, $\ens[a]\ortho\ens[b]$ for every $\ens[b]\in\Ens$ such that $p_F(B\mid\ens[b])=1$, then $p_F(B\mid\ens[a])=0$.
+	A random variable is \textbf{sharp} if a preparation mutually exclusive with all preparations making an event practically certain makes the event practically impossible. Formally, let $F:\Ens\to\mathcal{P}(\Omega,\Sigma)$ be a random variable. Then $F$ is sharp if, given $\ens[a]\in\Ens$ and $B\in\Sigma$, $\ens[a]\ortho\ens[b]$ for every $\ens[b]\in\Ens$ such that $p_F(B\mid\ens[b])=1$, then $p_F(B\mid\ens[a])=0$.
 \end{defn}
 
 \begin{justification}
-	By \ref{pm-es-randomVariableOrthogonality}, $p_F(A\mid\ens[a])=1$ already implies that $\ens[a]$ is orthogonal to every ensemble making the complementary event $B$ almost certain. Recall, in fact, that probability one does not correspond to complete certainty, but rather to a vanishing fraction of exceptions. Sharpness adds the reverse implication: being orthogonal to all such ensembles must make $A$ almost certain, or equivalently $B$ almost impossible. Thus the ensembles making $A$ certain form the full orthogonal complement of those making $B$ certain. This justifies the additional requirement in the definition.
+	By \ref{pm-es-randomVariableOrthogonality}, $p_F(A\mid\ens[a])=1$ already implies that $\ens[a]$ is orthogonal to every ensemble making the complementary event $B$ practically certain. Sharpness adds the reverse implication: being orthogonal to all such ensembles must make $A$ practically certain, or equivalently $B$ practically impossible. Thus the ensembles making $A$ practically certain form the full orthogonal complement of those making $B$ practically certain. This justifies the additional requirement in the definition.
 \end{justification}
 \end{mathSection}
 
@@ -4650,6 +4658,83 @@ A very useful result is that the entropy bound forces the random variable to be 
 \end{mathSection}
 
 Consistently, the entropy and the moments for the probability distributions are not, in general, continuous under $F$. A stronger topology is needed in those cases and therefore a stronger condition for continuity.
+
+\subsection{Quotient algebras}
+
+Not all the events may be interesting for a particular random variable. For example, a real-valued random variable may only take values at specific points or intervals, like the energy for a hydrogen atom. Some events, then, are practically impossible with respect to a random variable if the probability for those events is zero under every preparation. Similarly, two events may be practically equivalent if they agree with probability one under every preparation.
+
+We can, then, consider the probability distribution over these equivalence classes of events to study more properly the structure of the random variable once these redundancies are taken out.
+
+\begin{mathSection}
+\begin{defn}\label{pm-es-nullEvent}
+	An event is \textbf{practically impossible with respect to $F$}, or \textbf{$F$-null}, if it is practically impossible for every preparation. That is, $B\in\Sigma$ is $F$-null if $p_F(B\mid\ens)=0$ for every $\ens\in\Ens$. The set of all $F$-null events is the \textbf{null ideal} of $F$, noted $\mathcal{N}_F$.
+\end{defn}
+
+\begin{defn}\label{pm-es-practicalEquivalence}
+	Two events are \textbf{practically equivalent with respect to $F$} if their symmetric difference is $F$-null. That is, given $A,B\in\Sigma$, we write $A\sim_F B$ if $A\triangle B=(A\setminus B)\cup(B\setminus A)$ belongs to $\mathcal{N}_F$.
+\end{defn}
+
+\begin{prop}\label{pm-es-nullIdealProperties}
+	The null ideal $\mathcal{N}_F$ is a proper sigma-ideal: it contains $\emptyset$, is closed under taking measurable subsets and countable unions, and does not contain $\Omega$. Practical equivalence is an equivalence relation.
+\end{prop}
+
+\begin{proof}
+	Normalization gives $\emptyset\in\mathcal{N}_F$ and $\Omega\notin\mathcal{N}_F$. Monotonicity of every output measure gives closure under measurable subsets, and countable subadditivity gives closure under countable unions.
+
+	Practical equivalence is reflexive because $A\triangle A=\emptyset$, and symmetric because $A\triangle B=B\triangle A$. For transitivity, use $A\triangle C\subseteq(A\triangle B)\cup(B\triangle C)$ and the properties of the null ideal.
+\end{proof}
+
+\begin{defn}\label{pm-es-quotientAlgebra}
+	An \textbf{event class} of a random variable $F$ is an equivalence class of events under practical equivalence. The class containing an event $B$ is noted $[B]$. The \textbf{quotient algebra} of $F$ is the set of all its event classes, noted $\Sigma/\mathcal{N}_F$.
+\end{defn}
+
+\begin{prop}\label{pm-es-quotientAlgebraProperties}
+	The quotient algebra of $F$ is a sigma-complete Boolean algebra. Its zero element is $[\emptyset]=\mathcal{N}_F$, its unit element is $[\Omega]$, and its complements, countable meets and countable joins are given by
+	\begin{equation}
+		[B]^{\complement}=[B^{\complement}],\qquad
+		\bigwedge_i[B_i]=\left[\bigcap_i B_i\right],\qquad
+		\bigvee_i[B_i]=\left[\bigcup_i B_i\right].
+	\end{equation}
+	For every preparation $\ens$, the probability $p_F([B]\mid\ens)=p_F(B\mid\ens)$ is well defined and gives a countably additive probability measure on the quotient algebra.
+\end{prop}
+
+\begin{proof}
+	Taking complements leaves the symmetric difference unchanged. Also, the symmetric difference of two countable unions is contained in the union of the symmetric differences of the corresponding events. The properties of $\mathcal{N}_F$ therefore make these operations independent of the representatives. Countable intersections follow by taking complements. The Boolean identities are inherited from $\Sigma$. To check that the countable join is the least upper bound, note that $[A]\leq[B]$ precisely when $A\setminus B$ is $F$-null. Thus any common upper bound of the $[B_i]$ is also an upper bound of $[\bigcup_i B_i]$. Finally, $B\sim_F\emptyset$ precisely when $B\in\mathcal{N}_F$, which identifies the zero element.
+
+	For practical equivalence $A\sim_F B$, we have
+	\begin{equation}
+		|p_F(A\mid\ens)-p_F(B\mid\ens)|\leq p_F(A\triangle B\mid\ens)=0.
+	\end{equation}
+	Thus the probability is independent of the representative, and normalization is inherited from the output measure. For countable additivity, suppose $[B_i]\wedge[B_j]=[\emptyset]$ for $i\neq j$. Then every $B_i\cap B_j$, with $i\neq j$, is $F$-null. The events $C_i=B_i\setminus\bigcup_{j<i}B_j$ are pairwise disjoint and practically equivalent to the corresponding $B_i$. Countable additivity of the original measure, applied to the $C_i$, gives countable additivity on the quotient algebra.
+\end{proof}
+
+\begin{remark}
+	The zero element of the quotient algebra is an event class that can contain non-empty events. For example, take $\Omega=[0,1]$ with its Borel sigma-algebra and let $p_F(B\mid\ens)$ be the Lebesgue measure of $B$ for every preparation in an ensemble space. This constant map is a random variable: it preserves mixtures, and every output entropy gap is zero. Every singleton is $F$-null, while $\Omega$ has probability one. There is no contradiction because the null ideal is closed under countable unions, whereas the interval is an uncountable union of singletons. Thus this event class collects events practically impossible for every preparation, which need not be empty as subsets of $\Omega$.
+\end{remark}
+
+\end{mathSection}
+
+An interesting result is that the continuity of the event probability and second countability of the ensemble space allow us to find a measure that is zero only over all events that are practically impossible with respect to $F$. This gives us a common measure relative to which all output distributions are absolutely continuous, and connects the quotient algebra to the standard measure algebra construction.
+
+\begin{mathSection}
+\begin{prop}\label{pm-es-randomVariableReferenceMeasure}
+	Every random variable admits a reference probability measure $\nu$ on $(\Omega,\Sigma)$ whose null events are exactly the $F$-null events. That is, $\nu(B)=0$ if and only if $p_F(B\mid\ens)=0$ for every preparation $\ens$. In particular, every output probability measure is absolutely continuous with respect to $\nu$.
+\end{prop}
+
+\begin{proof}
+	Since $\Ens$ is non-empty and second countable, choose a countable dense sequence $\{\ens_n\}_{n\geq1}$. Define
+	\begin{equation}
+		\nu(B)=\sum_{n=1}^{\infty}2^{-n}p_F(B\mid\ens_n).
+	\end{equation}
+	This is a probability measure: its coefficients are positive and sum to one, and countable additivity follows by interchanging non-negative sums.
+
+	Every $F$-null event is $\nu$-null. Conversely, if $\nu(B)=0$, every term of the sum vanishes, so $p_F(B\mid\ens_n)=0$ for every $n$. By \ref{pm-es-randomVariableEventContinuity}, the function $\ens\mapsto p_F(B\mid\ens)$ is continuous. Its zero set is closed and contains the dense sequence, so it is the whole ensemble space. Thus $B$ is $F$-null. The absolute continuity of each output measure follows from this equivalence.
+\end{proof}
+
+\begin{remark}
+	The reference measure depends on the choice of preparations and coefficients, but its null events, and therefore the quotient algebra, do not. It need not be the output of a single preparation. Equipping the quotient algebra with the induced reference measure $[B]\mapsto\nu(B)$ gives the standard measure algebra of the probability space $(\Omega,\Sigma,\nu)$.\footnote{See \href{https://www1.essex.ac.uk/maths/people/fremlin/chap32.ro.pdf}{Fremlin, \emph{Measure Theory}, 321H--I}, for the standard quotient construction.}
+\end{remark}
+\end{mathSection}
 
 \subsection{Event faces}
 
