@@ -4725,6 +4725,30 @@ In the case that the random variable is sharp, this lattice is Boolean and it is
 	The map therefore preserves complements, countable meets and countable joins. The finite distributive identities follow from the corresponding identities for measurable events. Together with \ref{pm-es-eventFaceLattice}, this makes the lattice of event faces a complete Boolean lattice.
 \end{proof}
 
+\begin{coro}\label{pm-es-sharpBooleanCharacterization}
+	A random variable $F$ is sharp if and only if both of the following conditions hold:
+	\begin{enumerate}
+		\item its event faces form a Boolean sublattice of the lattice of $\ortho$-subspaces, with the same orthogonal complement
+		\item every event with positive probability for some preparation has probability one for some preparation. That is, for every $B\in\Sigma$, if $p_F(B\mid\ens)>0$ for some $\ens\in\Ens$, then $p_F(B\mid\ens[a])=1$ for some $\ens[a]\in\Ens$.
+	\end{enumerate}
+\end{coro}
+
+\begin{proof}
+	If $F$ is sharp, the first condition follows from \ref{pm-es-sharpEventFaces}. If $\evface_F(B)=\emptyset$, every preparation is orthogonal to all its elements. Sharpness therefore gives $p_F(B\mid\ens)=0$ for every $\ens\in\Ens$. Thus an event with positive probability for some preparation must have a non-empty event face, which proves the second condition.
+
+	Conversely, suppose both conditions hold and let $B\in\Sigma$. By the first condition, there is an event $C\in\Sigma$ such that $\evface_F(C)=\evface_F(B)^\ortho$. By \ref{pm-es-eventFaceProperties},
+	\begin{equation}
+		\evface_F(B\cap C)
+		=\evface_F(B)\cap\evface_F(C)
+		=\emptyset.
+	\end{equation}
+	The second condition then gives $p_F(B\cap C\mid\ens)=0$ for every preparation $\ens$. Now let $\ens\in\evface_F(B)^\ortho=\evface_F(C)$. Since $p_F(C\mid\ens)=1$, we have
+	\begin{equation}
+		p_F(B\mid\ens)=p_F(B\cap C\mid\ens)=0.
+	\end{equation}
+	Therefore $F$ is sharp.
+\end{proof}
+
 \begin{remark}
 	The lattice of event faces need not be a sigma-algebra of subsets of $\Ens$, even for a sharp random variable. Consider the classical binary ensemble space $\Ens=[0,1]$ with entropy $S(t)=I(t,1-t)$, outcome space $\{0,1\}$, all subsets measurable, and $p_F(\{1\}\mid t)=t$. This defines a random variable: the entropy bound is saturated for the partition into single outcomes, while for the trivial partition its left side is zero. The only distinct orthogonal ensembles are the endpoints, so $F$ is sharp and its event faces are $\emptyset$, $\{0\}$, $\{1\}$ and $[0,1]$. The union $\{0\}\cup\{1\}$ is not an event face. Their lattice join is the whole interval. Likewise, the orthogonal complement of $\{0\}$ is $\{1\}$, while its set-theoretic complement is $(0,1]$.
 \end{remark}
