@@ -1657,6 +1657,8 @@ Note that the curried function $+_{p\ens[a]}(\ens[b]) = p\ens[a] + \bar{p}\ens[b
 
 \subsection{Vector space embedding}
 
+TODO: update exposition.
+
 As we said before, the cancellative property is necessary and sufficient for the embedding of a convex space into a vector space. While this can be proved with a short mathematical proof, it would be an abstract construction which would not give us any insight into what is actually being represented physically. Therefore, after choosing an internal point $\ens[a] \in \Ens$ as an origin, we will construct a vector space from the ground up, as the space of differences between ensembles. This will also justify why, locally at every point, this space becomes the space of variations.
 
 \begin{figure}[H]
@@ -1711,175 +1713,455 @@ While the motivation is straightforward, the construction is complicated by the 
 We should note that this construction is provisional as it assumes the origin of the vector space must be an internal point. An open problem, then, is to generalize the construction while retaining its concrete physical justification.
 
 \begin{mathSection}
+\begin{defn}[Ensemble differences]
+	Given an ensemble space, a difference between two ensembles represents the change required to transform one ensemble into another. Formally, an \textbf{ensemble difference}, noted $r(\ens[b] - \ens[a])$, is a triple formed by a non-negative real number $r \ge 0$ and an ordered pair of ensembles $\ens[a], \ens[b] \in \Ens$.
+\end{defn}
+
+\begin{defn}
+	The \textbf{scalar multiplication} of a difference $r(\ens[b] - \ens[a])$ by a real number $s \in \mathbb{R}$, noted $s(r(\ens[b] - \ens[a]))$, is the difference $(sr)(\ens[b] - \ens[a])$ if $s \ge 0$, and is the difference $(-sr)(\ens[a] - \ens[b])$ if $s < 0$.
+\end{defn}
+
+\begin{defn}
+	Two ensemble differences are \textbf{equivalent}, noted $r(\ens[b]-\ens[c]) \sim s(\ens[d] - \ens[e])$, if $r + s = 0$, or if $$\frac{r}{r+s}\ens[b] + \frac{s}{r+s}\ens[e] = \frac{s}{r+s}\ens[d] + \frac{r}{r+s}\ens[c]$$ for $r+s > 0$.
+\end{defn}
+
+\begin{check}
+	In the definition, if $r+s > 0$, $\frac{r}{r+s}\ens[b] + \frac{s}{r+s}\ens[e]$ and $\frac{s}{r+s}\ens[d] + \frac{r}{r+s}\ens[c]$ are valid mixtures since $\frac{r}{r+s} + \frac{s}{r+s} = 1$.
+\end{check}
+
+\begin{coro}
+	If $s = 0$ and $r > 0$, then $r(\ens[b]-\ens[c]) \sim s(\ens[d] - \ens[e])$ if and only if $\ens[b] = \ens[c]$.
+\end{coro}
+
+\begin{proof}
+	The equivalence definition equation is $\frac{r}{r+0}\ens[b] + \frac{0}{r+0}\ens[e] = \frac{0}{r+0}\ens[d] + \frac{r}{r+0}\ens[c]$, which holds if and only if $\ens[b] = \ens[c]$.
+\end{proof}
+
+\begin{prop}
+	Difference equivalence is reflexive, symmetric, and transitive and therefore is an equivalence relation.
+\end{prop}
+
+\begin{proof}
+	For reflexivity, we have $\frac{r}{r+r}\ens[a] + \frac{r}{r+r}\ens[b] = \frac{r}{r+r}\ens[a] + \frac{r}{r+r}\ens[b]$, which is satisfied for any $\ens[a], \ens[b] \in \Ens$ and $r \ne 0$. If $r = 0$, reflexivity is immediate.
 	
-	\begin{defn}[Ensemble differences]
-		Given an ensemble space, a difference between two ensembles represents the change required to transform one ensemble into another. Formally, an \textbf{ensemble difference}, noted $r(\ens[b] - \ens[a])$, is a triple formed by a real number $r \in \mathbb{R}$ and an ordered pair of ensembles $\ens[a],\ens[b] \in \Ens$.
-	\end{defn}
+	For symmetry, note that by swapping the order of the equivalence, the left side of the equality becomes the right side and vice-versa.
 	
-	\begin{defn}
-		The \textbf{scalar multiplication} of a difference $r(\ens[b] - \ens[a])$ by a real number $s \in \mathbb{R}$, noted $s(r(\ens[b] - \ens[a]))$, is the difference $(sr)(\ens[b] - \ens[a])$
-	\end{defn}
+	For transitivity, suppose $r(\ens[b]-\ens[c]) \sim s(\ens[d] - \ens[e])$ and $s(\ens[d] - \ens[e]) \sim t(\ens[f] - \ens[g])$. If $r+s = 0$ and $s+t = 0$, equivalence is immediate. If $r+s > 0$ and $s+t = 0$, then $s = 0$ and $\ens[b] = \ens[c]$. Thus, since $t = 0$ and $\ens[b] = \ens[c]$, $r(\ens[b]-\ens[c]) \sim t(\ens[f] - \ens[g])$. The case where $r+s = 0$ and $s+t > 0$ is similar. Now, suppose $r+s > 0$ and $s+t > 0$. If $r+t = 0$, equivalence follows from the definition. If $r+t > 0$, then $\frac{r}{r+s}\ens[b] + \frac{s}{r+s}\ens[e] = \frac{s}{r+s}\ens[d] + \frac{r}{r+s}\ens[c]$ and $\frac{s}{s+t}\ens[d] + \frac{t}{s+t}\ens[g] = \frac{t}{s+t}\ens[f] + \frac{s}{s+t}\ens[e]$. We have
+	\begin{equation}
+		\begin{aligned}
+			&\frac{r+s}{(r+s)+(s+t)}\left(\frac{r}{r+s}\ens[b] + \frac{s}{r+s}\ens[e]\right) + \frac{s+t}{(r+s)+(s+t)}\left(\frac{s}{s+t}\ens[d] + \frac{t}{s+t}\ens[g]\right) \\
+			&\qquad= \frac{r+s}{(r+s)+(s+t)}\left(\frac{s}{r+s}\ens[d] + \frac{r}{r+s}\ens[c]\right) + \frac{s+t}{(r+s)+(s+t)}\left(\frac{t}{s+t}\ens[f] + \frac{s}{s+t}\ens[e]\right).
+		\end{aligned}
+	\end{equation}
+	Therefore,
+	\begin{equation}
+		\begin{aligned}
+			&\frac{r}{(r+s)+(s+t)}\ens[b] + \frac{s}{(r+s)+(s+t)}\ens[e] + \frac{s}{(r+s)+(s+t)}\ens[d] + \frac{t}{(r+s)+(s+t)}\ens[g] \\
+			&\qquad= \frac{s}{(r+s)+(s+t)}\ens[d] + \frac{r}{(r+s)+(s+t)}\ens[c] + \frac{t}{(r+s)+(s+t)}\ens[f] + \frac{s}{(r+s)+(s+t)}\ens[e] \\
+			&\frac{r}{(r+s)+(s+t)}\ens[b] + \frac{t}{(r+s)+(s+t)}\ens[g] + \frac{2s}{(r+s)+(s+t)}\left(\frac{1}{2}\ens[d] + \frac{1}{2}\ens[e]\right)\\
+			&\qquad=  \frac{r}{(r+s)+(s+t)}\ens[c] + \frac{t}{(r+s)+(s+t)}\ens[f] + \frac{2s}{(r+s)+(s+t)}\left(\frac{1}{2}\ens[d] + \frac{1}{2}\ens[e]\right).
+		\end{aligned}
+	\end{equation}
+	By cancellativity, $\frac{r}{r+t}\ens[b] + \frac{t}{r+t}\ens[g] = \frac{t}{r+t}\ens[f] + \frac{r}{r+t}\ens[c]$. Therefore $r(\ens[b]-\ens[c]) \sim t(\ens[f] - \ens[g])$.
+\end{proof}
+
+\begin{prop}
+	The ensemble difference equivalence relation satisfies the following:
+	\begin{enumerate}
+		\item if $r(\ens[b] - \ens[a]) \sim s(\ens[c] - \ens[a])$ or if $r(\ens[b] - \ens[a]) \sim s(\ens[a] - \ens[c])$ with $r \ne 0$ and $s \ne 0$, then $\ens[a]$, $\ens[b]$ and $\ens[c]$ are on the same line
+		\item $\left[0(\ens[b] - \ens[c])\right] = \left\{0\left(\ens[d] - \ens[e]\right) \mid \ens[d], \ens[e] \in \Ens \right\} \cup \left\{r\left(\ens[a] - \ens[a]\right) \mid r \ge 0, \ens[a] \in \Ens \right\}$
+		\item given $p \in (0,1]$, $r(\ens[b] - \ens[c]) \sim \frac{r}{p}((p\ens[b] + \bar{p}\ens[c]) - \ens[c])$
+		\item $r(\ens[b] - \ens[c]) \sim s(\ens[d] - \ens[e])$ implies $(rt)(\ens[b] - \ens[c]) \sim (st)(\ens[d] - \ens[e])$ for all $t \ge 0$ and $(-rt)(\ens[c] - \ens[b]) \sim (-st)(\ens[e] - \ens[d])$ for all $t < 0$ and therefore scalar multiplication maps equivalence classes to equivalence classes
+	\end{enumerate}
+\end{prop}
+
+\begin{proof}
+	For 1, in either case, the definition of equivalence gives some affine equation involving $\ens[a]$, $\ens[b]$, and $\ens[c]$. Equivalently, this says that they are expressible as affine combinations of each other, so they are all on the same line.
 	
-	\begin{defn}
-		Two ensemble differences are \textbf{equivalent}, noted $r(\ens[b] - \ens[a]) \sim s(\ens[c] - \ens[a])$, if there exists $k \in \mathbb{R}$ such that
-		$$ \frac{1}{r+s+k} (r \ens[b] + s \ens[a] + k \ens[a]) = \frac{1}{r+s+k} (s \ens[c] + r \ens[a] + k \ens[a]).$$
-	\end{defn}
+	For 2, suppose $r(\ens[b] - \ens[c]) \sim 0(\ens[d] - \ens[e])$. If $r > 0$, then the definition of equivalence gives $\ens[c] = \ens[b]$. If $r = 0$, equivalence is satisfied for any $\ens[b], \ens[c] \in \Ens$.
 	
-	\begin{remark}
-		Note that this is an equation between affine combinations since the coefficients can be negative. The equality can be satisfied only if both affine combinations exist.
-	\end{remark}
+	For 3, equivalence is immediate if $r = 0$. If $r > 0$, equivalence follows from the equality $\frac{r}{r+\frac{r}{p}}\ens[b] + \frac{\frac{r}{p}}{r+\frac{r}{p}}\ens[c] = \frac{\frac{r}{p}}{r+\frac{r}{p}}\left(p\ens[b]+\bar{p}\ens[c]\right) + \frac{r}{r+\frac{r}{p}}\ens[c]$.
 	
-	\begin{coro}
-		If the above condition is satisfied for some $k$, then it is satisfied for all $k \neq -(r+s)$ for which the affine combination exists.
-	\end{coro}
+	For 4, equivalence is immediate if $t = 0$ or $r = s = 0$. Otherwise, if $t > 0$, we have
+	\begin{equation}
+		\begin{aligned}
+			\frac{r}{r+s}\ens[b] + \frac{s}{r+s}\ens[e] &= \frac{s}{r+s}\ens[d] + \frac{r}{r+s}\ens[c] \\
+			\frac{tr}{tr+ts}\ens[b] + \frac{ts}{tr+ts}\ens[e] &= \frac{ts}{tr+ts}\ens[d] + \frac{tr}{tr+ts}\ens[c]
+		\end{aligned}
+	\end{equation}
+	which means that $(rt)(\ens[b] - \ens[c]) \sim (st)(\ens[d] - \ens[e])$. When $t < 0$, the conclusion follows by applying the same argument to $-t$ and reversing endpoints.
+\end{proof}
+
+\begin{defn}
+	The \textbf{addition} between two equivalence classes of ensemble differences is defined by $$[r(\ens[b] - \ens[c])] + [s(\ens[d] - \ens[e])] = \left[(r+s)\left(\left(\frac{r}{r+s}\ens[b] + \frac{s}{r+s}\ens[d]\right) - \left(\frac{r}{r+s}\ens[c] + \frac{s}{r+s}\ens[e]\right)\right)\right]$$ for $r+s > 0$, and the zero difference if $r = s = 0$.
+\end{defn}
+
+\begin{check}
+	We must show that addition is well-defined. Addition between arbitrary equivalence classes always exists since $\frac{r}{r+s}\ens[b] + \frac{s}{r+s}\ens[d]$ and $\frac{r}{r+s}\ens[c] + \frac{s}{r+s}\ens[e]$ are mixtures in $\Ens$ when $r+s > 0$.
 	
-	\begin{proof}
-		Suppose $\frac{1}{r+s+k} (r \ens[b] + s \ens[a] + k \ens[a]) = \frac{1}{r+s+k} (s \ens[c] + r \ens[a] + k \ens[a])$ for some $k$. Let $k' \in \mathbb{R}$ be such that $\frac{1}{r+s+k'} (r \ens[b] + s \ens[a] + k' \ens[a])$ is a valid affine combination, which requires $r+s+k'\neq0$. Then we have $\frac{1}{r+s+k'} (r \ens[b] + s \ens[a] + k' \ens[a]) = \frac{1}{r+s+k'} (r \ens[b] + s \ens[a] + k \ens[a]) + \frac{k'-k}{r+s+k'} \ens[a] = \frac{r+s+k}{r+s+k'} \frac{1}{r+s+k}(r \ens[b] + s \ens[a] + k \ens[a]) + \frac{k'-k}{r+s+k'} \ens[a] = \frac{r+s+k}{r+s+k'} \frac{1}{r+s+k}(s \ens[c] + r \ens[a] + k \ens[a]) + \frac{k'-k}{r+s+k'} \ens[a] = \frac{1}{r+s+k'} (s \ens[c] + r \ens[a] + k' \ens[a])$.
-	\end{proof}
+	We next need to show that the definition does not depend on the chosen representatives of the classes on the left hand side. Suppose $r(\ens[b] - \ens[c]) \sim s(\ens[d] - \ens[e])$ and $t(\ens[f] - \ens[g]) \sim u(\ens[h] - \ens[i])$. The result is immediate for any zero coefficients. When all coefficients are positive, we have $\frac{r}{r+s}\ens[b] + \frac{s}{r+s}\ens[e] = \frac{s}{r+s}\ens[d] + \frac{r}{r+s}\ens[c]$ and $\frac{t}{t+u}\ens[f] + \frac{u}{t+u}\ens[i] = \frac{u}{t+u}\ens[h] + \frac{t}{t+u}\ens[g]$. Therefore, we get
+	\begin{equation}
+		\begin{aligned}
+			&\frac{r}{r+s+t+u}\ens[b] + \frac{s}{r+s+t+u}\ens[e] + \frac{t}{r+s+t+u}\ens[f] + \frac{u}{r+s+t+u}\ens[i] \\
+			&\qquad= \frac{r}{r+s+t+u}\ens[c] + \frac{s}{r+s+t+u}\ens[d] + \frac{t}{r+s+t+u}\ens[g] + \frac{u}{r+s+t+u}\ens[h] \\
+			&\frac{r+t}{r+s+t+u}\left(\frac{r}{r+t}\ens[b] + \frac{t}{r+t}\ens[f]\right) + \frac{s+u}{r+s+t+u}\left(\frac{s}{s+u}\ens[e] + \frac{u}{s+u}\ens[i]\right) \\
+			&\qquad= \frac{s+u}{r+s+t+u}\left(\frac{s}{s+u}\ens[d] + \frac{u}{s+u}\ens[h]\right) + \frac{r+t}{r+s+t+u}\left(\frac{r}{r+t}\ens[c] + \frac{t}{r+t}\ens[g]\right)
+		\end{aligned}
+	\end{equation}
+	which satisfies the definition of the difference equivalence $(r+t)\left(\left(\frac{r}{r+t}\ens[b] + \frac{t}{r+t}\ens[f]\right) - \left(\frac{r}{r+t}\ens[c] + \frac{t}{r+t}\ens[g]\right)\right) \sim (s+u)\left(\left(\frac{s}{s+u}\ens[d] + \frac{u}{s+u}\ens[h]\right) - \left(\frac{s}{s+u}\ens[e] + \frac{u}{s+u}\ens[i]\right)\right)$.
+\end{check}
+
+\begin{coro}
+	Let $V_{\Ens} = \{ [r(\ens[b]-\ens[c])] \}$ be the set of equivalence classes of ensemble differences. Then the addition of ensemble difference over $V_{\Ens}$ is an abelian group.
+\end{coro}
+
+\begin{proof}
+	The operation is commutative as the definition of addition is symmetric over its arguments. The zero equivalence class is the identity element because $[r(\ens[b] - \ens[c])] + [0(\ens[b] - \ens[c])] = [r(\ens[b] - \ens[c])]$. For associativity, if at least one equivalence class is the zero class, then associativity simplifies into a single addition. Otherwise, if $r+s > 0$ and $s+t > 0$, then
+	\begin{equation}
+		\begin{aligned}
+			&\left([r(\ens[b] - \ens[c])] + [s(\ens[d] - \ens[e])]\right) + [t(\ens[f] - \ens[g])] \\
+			&\qquad= \left[(r+s)\left(\left(\frac{r}{r+s}\ens[b] + \frac{s}{r+s}\ens[d]\right) - \left(\frac{r}{r+s}\ens[c] + \frac{s}{r+s}\ens[e]\right)\right)\right] + [t(\ens[f] - \ens[g])] \\
+			&\qquad= \left[(r+s+t)\left(\left(\frac{r+s}{r+s+t}\left(\frac{r}{r+s}\ens[b] + \frac{s}{r+s}\ens[d]\right) + \frac{t}{r+s+t}\ens[f]\right) \right. \right. \\
+			&\qquad- \left. \left. \left(\frac{r+s}{r+s+t}\left(\frac{r}{r+s}\ens[c] + \frac{s}{r+s}\ens[e]\right) + \frac{t}{r+s+t}\ens[g]\right)\right)\right] \\
+			&\qquad= \left[(r+s+t)\left(\left(\frac{r}{r+s+t}\ens[b] + \frac{s+t}{r+s+t}\left(\frac{s}{s+t}\ens[d] + \frac{t}{s+t}\ens[f]\right)\right) \right. \right. \\ 
+			&\qquad- \left. \left. \left(\frac{r}{r+s+t}\ens[c] + \frac{s+t}{r+s+t}\left(\frac{s}{s+t}\ens[e] + \frac{t}{s+t}\ens[g]\right)\right)\right)\right] \\
+			&\qquad= [r(\ens[b] - \ens[c])] + \left[(s+t)\left(\left(\frac{s}{s+t}\ens[d] + \frac{t}{s+t}\ens[f]\right) - \left(\frac{s}{s+t}\ens[e] + \frac{t}{s+t}\ens[g]\right)\right)\right] \\
+			&\qquad= [r(\ens[b] - \ens[c])] + \left([s(\ens[d] - \ens[e])] + [t(\ens[f] - \ens[g])]\right).
+		\end{aligned}
+	\end{equation}
+	Finally, consider $r(\ens[b] - \ens[c])$ where $r > 0$. We have
+	\begin{equation}
+		\begin{aligned}
+			[r(\ens[b] - \ens[c])] + [r(\ens[c] - \ens[b])] 
+			&= \left[(2r)\left(\left(\frac{1}{2}\ens[b] + \frac{1}{2}\ens[c]\right) - \left(\frac{1}{2}\ens[c] + \frac{1}{2}\ens[b]\right)\right)\right] \\
+			&= [0(\ens[d] - \ens[e])].
+		\end{aligned}
+	\end{equation}
+	This means that $[r(\ens[c] - \ens[b])]$ is the inverse of $[r(\ens[b] - \ens[c])]$ and that addition is an abelian group.
+\end{proof}
+
+\begin{thrm}[Differences form a vector space]
+	Let $V_{\Ens} = \{ [r(\ens[b]-\ens[c])] \}$ be the set of equivalence classes of ensemble differences. Then $V_{\Ens}$ is a vector space under scalar multiplication and addition.
+\end{thrm}
+
+\begin{proof}
+	Scalar multiplication is compatible with the multiplication between scalars since $r(s(t(\ens[b] - \ens[c]))) = r((st)(\ens[b] - \ens[c])) = (rst)(\ens[b] - \ens[c]) = (rs)(t(\ens[b] - \ens[c]))$ for non-negative coefficients, and we capture negative coefficients by reversing endpoints. The identity of the scalars is the identity of scalar multiplication since $1(r(\ens[b] - \ens[c])) = r(\ens[b] - \ens[c])$.
 	
-	\begin{prop}
-		Difference equivalence is reflexive, symmetric and transitive and therefore is an equivalence relation.
-	\end{prop}
-	
-	\begin{proof}
-		For reflexivity, we have $\frac{1}{r+r+k} (r \ens[b] + r \ens[a] + k \ens[a]) = \frac{1}{r+r+k} (r \ens[b] + r \ens[a] + k \ens[a])$, which is satisfied for any $\ens[a], \ens[b] \in \Ens$ and $r \in \mathbb{R}$.
-		
-		For symmetry, note that if $r$ is switched with $s$ and $\ens[b]$ with $\ens[c]$, the left side becomes the right side and vice-versa.
-		
-		For transitivity, suppose $r(\ens[b] - \ens[a]) \sim s(\ens[c] - \ens[a])$ and $s(\ens[c] - \ens[a]) \sim t(\ens[d] - \ens[a])$. Then for some $k$ and $l$ we have $\frac{1}{r+s+k} (r \ens[b] + s \ens[a] + k \ens[a]) = \frac{1}{r+s+k} (s \ens[c] + r \ens[a] + k \ens[a])$ and $\frac{1}{s+t+l} (s \ens[c] + t \ens[a] + l \ens[a]) = \frac{1}{s+t+l} (t \ens[d] + s \ens[a] + l \ens[a])$. Let $l' = r - t + k$ and therefore $k = t - r + l'$. We have $\frac{1}{r+s+k} (s \ens[c] + r \ens[a] + k \ens[a]) = \frac{1}{r+s+t-r+l'} (s \ens[c] + r \ens[a] + (t-r +l') \ens[a]) = \frac{1}{s+t+l'} (s \ens[c] + t \ens[a] + l' \ens[a])$. Therefore $l'$ is such that $\frac{1}{s+t+l'} (s \ens[c] + t \ens[a] + l' \ens[a])$ is a valid affine combination, which means$\frac{1}{s+t+l'} (s \ens[c] + t \ens[a] + l' \ens[a]) =\frac{1}{s+t+l'} (t \ens[d] + s \ens[a] + l' \ens[a])$. Now let $k' = l' + s -r$ which gives $l' = k' + r -s$ and $k' = k + s - t$. We have $\frac{1}{r+t+k'} (r \ens[b] + t \ens[a] + k' \ens[a]) = \frac{1}{r+s+k} (r \ens[b] + s \ens[a] + k \ens[a]) = \frac{1}{r+s+k} (s \ens[c] + r \ens[a] + k \ens[a]) = \frac{1}{s+t+l'} (t \ens[d] + s \ens[a] + l' \ens[a]) = \frac{1}{r+t+k'} (t \ens[d] + r \ens[a] + k' \ens[a])$. Therefore $r(\ens[b] - \ens[a]) \sim t(\ens[d] - \ens[a])$.
-	\end{proof}
-	
-	\begin{prop}\label{pm-es-ensDiffProps}
-		The ensemble difference equivalence relation satisfies the following:
-		\begin{enumerate}
-			\item if $r(\ens[b] - \ens[a]) \sim s(\ens[c] - \ens[a])$ with $r\neq0$ and $s\neq0$, then $\ens[a]$, $\ens[b]$ and $\ens[c]$ are on the same line
-			\item if $r\neq0$ and $\ens[a] \neq \ens[b]$, $[r(\ens[b] - \ens[a])] = \left\{(r+j)\left(\left(\frac{r}{r+j}\ens[b] +\frac{j}{r+j} \ens[a]\right) -\ens[a]\right) \right\}$
-			\item $\left[0(\ens[b] - \ens[a])\right] = \left\{0\left(\ens - \ens[a]\right) \, | \, \ens \in \Ens \right\} \cup \left\{r\left(\ens[a] - \ens[a]\right) \, | \, r \in \mathbb{R} \right\}$
-			\item given $p \in (0,1]$, $r(\ens[b] - \ens[a]) \sim \frac{r}{p}((p\ens[b] + \bar{p}\ens[a]) - \ens[a])$
-			\item $r(\ens[b] - \ens[a]) \sim s(\ens[c] - \ens[a])$ implies $(rt)(\ens[b] - \ens[a]) \sim (st)(\ens[c] - \ens[a])$ and therefore scalar multiplication maps equivalence classes to equivalence classes
-		\end{enumerate}
-	\end{prop}
-	
-	\begin{proof}
-		For 1, the condition for equivalence imposes that an affine combination of $\ens[b]$ and $\ens[a]$ equals an affine combination of $\ens[c]$ and $\ens[a]$. Equivalently, this says that they are expressible as affine combinations of each other, that they are on the same line.
-		
-		For 2, let us first verify that $r(\ens[b] - \ens[a]) \sim (r+j)\left(\left(\frac{r}{r+j}\ens[b] +\frac{j}{r+j} \ens[a]\right) -\ens[a]\right)$. We have $\frac{1}{r+r+j+k} (r \ens[b] + (r+j) \ens[a] + k \ens[a]) = \frac{1}{r+r+j+k} \left((r+j)\left(\frac{r}{r+j}\ens[b] +\frac{j}{r+j} \ens[a]\right) + r \ens[a] + k \ens[a]\right)=\frac{1}{r+r+j+k} \left(r\ens[b] +j\ens[a] + r \ens[a] + k \ens[a]\right)$, which means the two differences are equivalent. Note that all ensembles that are on the same line of $\ens[a]$ and $\ens[b]$ can, except for $\ens[a]$, be expressed as $\frac{r}{r+j}\ens[b] +\frac{j}{r+j} \ens[a]$. Since, by 1, being on the same line is a necessary condition for equivalence, the expression spans the entire equivalence class.
-		
-		For 3, suppose $r (\ens[c] - \ens[a]) \sim 0 (\ens[b] - \ens[a])$. Then $\frac{1}{r+0+k} (r \ens[c] + 0 \ens[a] + k \ens[a]) = \frac{1}{r+0+k} (0 \ens[b] + r \ens[a] + k \ens[a])$. If $r=0$ we have $\ens[a] = \ens[a]$ which is satisfied for all $\ens[c] \in \Ens$. If $r\neq0$ we have $\frac{1}{r+k} (r \ens[c] + k \ens[a]) = \ens[a]$ which is satisfied only if $\ens[c] = \ens[a]$.
-		
-		For 4, let $\frac{r}{p}=r+j$. We have $j = \frac{r}{p}-r = \frac{r(1-p)}{p} = (r+j)\bar{p}$. Therefore $\frac{r}{r+j} = r\frac{p}{r} = p$ and $\frac{j}{r+j} = \bar{p}$. This matches the coefficients in the equivalence class.
-		
-		For 5, we have
-		\begin{equation}
-			\begin{aligned}
-				\frac{1}{r+s+k} (r \ens[b] + s \ens[a] + k \ens[a]) &= \frac{1}{r+s+k} (s \ens[c] + r \ens[a] + k \ens[a]) \\
-				\frac{1}{rt+st+kt} (rt \ens[b] + st \ens[a] + kt \ens[a]) &= \frac{1}{rt+st+kt} (st \ens[c] + rt \ens[a] + kt \ens[a]) \\
-				\frac{1}{rt+st+k'} (rt \ens[b] + st \ens[a] + k' \ens[a]) &= \frac{1}{rt+st+k'} (st \ens[c] + rt \ens[a] + k' \ens[a])
-			\end{aligned}
-		\end{equation}
-		which means $(rt)(\ens[b] - \ens[a]) \sim (st)(\ens[c] - \ens[a])$.
-	\end{proof}
-	
-	\begin{defn}
-		Let $\ens[a] \in \Ens$ be an internal point. The \textbf{addition} between two equivalence classes of differences is defined by 
-		$$\left[r(\ens[b] - \ens[a])\right] + \left[s(\ens[c] - \ens[a])\right] = \left[(r+s+k) \left(\left(\frac{r}{r+s+k}\ens[b] + \frac{s}{r+s+k} \ens[c] +\frac{k}{r+s+k} \ens[a] \right) - \ens[a]\right)\right]$$
-		where $r+s+k \neq 0$ and the affine combination exists.
-	\end{defn}
-	\begin{check}
-		We need to show that the definition does not depend on the chosen representatives of the classes on the left hand side. We first check the case when both classes are of the form $[0(\ens[b] - \ens[a])]$. Suppose we have two elements of said equivalence class. Either the coefficient is zero or the two ensembles are the same. In either case, the elements on the right side of the definition of the addition will be affine combinations of $\ens[a]$ only. Therefore the result of the addition of $[0(\ens[b] - \ens[a])]$ with itself gives us $[0(\ens[b] - \ens[a])]$. Now suppose we sum an equivalence class $[r(\ens[b] - \ens[a])]$ with $[0(\ens[c] - \ens[a])]$. Note that either $s=0$ or $\ens[c]=\ens[a]$. In either case, the ensemble in the result is an affine combination of only $\ens[b]$ and $\ens[a]$ for every $k$. The result, then, spans exactly the equivalence class $[r(\ens[b] - \ens[a])]$. Lastly, suppose we are summing two equivalence classes different from $[0(\ens[b] - \ens[a])]$. The ratio between $\ens[b]$ and $\ens[c]$ remains the same for all $k$, therefore the ensembles in the result span the line between $\ens[a]$ and an affine combination of $\ens[b]$ and $\ens[c]$, which means all elements fall in the same equivalence class.
-	\end{check}
-	
-	\begin{coro}
-		Let $\ens[a] \in \Ens$ be an internal point and let $V = \{ [r(\ens[b]-\ens[a])] \}$ be the set of equivalence classes of ensemble differences from $\ens[a]$. Then the addition of ensemble difference over $V$ is an abelian group.
-	\end{coro}
-	
-	\begin{proof}
-		The operation is commutative as the definition of addition is symmetric over its arguments. The operation is associative as further sums of equivalence classes turn into additions of the real coefficients and extensions of affine combinations both of which are associative. The zero equivalence class $[0(\ens[b] - \ens[a])]$ is the identity element, as shown in the previous proof. The addition is a commutative monoid.
-		
-		Since $\ens[a]$ is an internal point, we can find $\ens[c] \in \Ens$ such that $\ens[a] = p \ens[b] + \bar{p} \ens[c]$. Consider $\left[r\frac{\bar{p}}{p}(\ens[c] - \ens[a])\right]$. Note that $r + r\frac{\bar{p}}{p} = \frac{r}{p}(p+\bar{p}) = \frac{r}{p}$. The addition is given by
-		\begin{equation}
-			\begin{aligned}
-				&\left[\left(r+r\frac{\bar{p}}{p}+k\right) \left(\left(\frac{r}{r+r\frac{\bar{p}}{p}+k}\ens[b] + \frac{r\frac{\bar{p}}{p}}{r+r\frac{\bar{p}}{p}+k} \ens[c] +\frac{k}{r+r\frac{\bar{p}}{p}+k} \ens[a] \right) - \ens[a]\right)\right] \\
-				&=\left[\left(\frac{r}{p}+k\right) \left(\left(\frac{\frac{r}{p}}{\frac{r}{p}+k}(p\ens[b] + \bar{p} \ens[c]) +\frac{k}{\frac{r}{p}+k} \ens[a] \right) - \ens[a]\right)\right] \\
-				&=\left[\left(\frac{r}{p}+k\right) \left(\left(\frac{\frac{r}{p}}{\frac{r}{p}+k}\ens[a] +\frac{k}{\frac{r}{p}+k} \ens[a] \right) - \ens[a]\right)\right] \\
-				&= [0(\ens[b] - \ens[a])].
-			\end{aligned}
-		\end{equation}
-		This means that $\left[r\frac{\bar{p}}{p}(\ens[c] - \ens[a])\right]$ is the inverse of $[r(\ens[b] - \ens[a])]$ and that the addition is an abelian group.
-	\end{proof}
-	
-	\begin{remark}
-		Note that, right now, the construction of the embedding vector space requires an internal point, though there is nothing in the axioms that requires internal points to exist.
-	\end{remark}
-	
-	\begin{thrm}[Differences form a vector space]
-		Let $\ens[a] \in \Ens$ be an internal point and let $V = \{ [r(\ens[b]-\ens[a])] \}$ be the set of equivalence classes of ensemble differences from $\ens[a]$. Then $V$ is a vector space under scalar multiplication and addition.
-	\end{thrm}
-	
-	\begin{proof}
-		Scalar multiplication is compatible with the multiplication between scalars since $r(s(t(\ens[b] - \ens[a])))= r((st)(\ens[b]-\ens[a])) = (rst)(\ens[b]-\ens[a]) = (rs)(t(\ens[b]-\ens[a]))$. The identity of the scalars is the identity of scalar multiplication since $1(r(\ens[b]-\ens[a])) = r(\ens[b] - \ens[a])$. Scalar multiplication is distributive with respect to vector addition
-		\begin{equation}
-			\begin{aligned}
-				&t\left(\left[r(\ens[b] - \ens[a])\right] + \left[s(\ens[c] - \ens[a])\right]\right) \\
-				&= t\left[(r+s+k) \left(\left(\frac{r}{r+s+k}\ens[b] + \frac{s}{r+s+k} \ens[c] +\frac{k}{r+s+k} \ens[a] \right) - \ens[a]\right)\right] \\
-				&= \left[t(r+s+k) \left(\left(\frac{r}{r+s+k}\ens[b] + \frac{s}{r+s+k} \ens[c] +\frac{k}{r+s+k} \ens[a] \right) - \ens[a]\right)\right] \\
-				&= \left[(tr+ts+tk) \left(\left(\frac{tr}{tr+ts+tk}\ens[b] + \frac{ts}{tr+ts+tk} \ens[c] +\frac{tk}{tr+ts+tk} \ens[a] \right) - \ens[a]\right)\right] \\
-				&= \left[(tr+ts+k') \left(\left(\frac{tr}{tr+ts+k'}\ens[b] + \frac{ts}{tr+ts+k'} \ens[c] +\frac{k'}{tr+ts+k'} \ens[a] \right) - \ens[a]\right)\right] \\
-				&=\left[tr(\ens[b] - \ens[a])\right] + \left[ts(\ens[c] - \ens[a])\right].
-			\end{aligned}
-		\end{equation}
-		Scalar multiplication is distributive with respect to scalar addition
-		\begin{equation}
-			\begin{aligned}
-				&s\left[r(\ens[b] - \ens[a])\right] + t\left[r(\ens[b] - \ens[a])\right] \\
-				&=\left[sr(\ens[b] - \ens[a])\right] + \left[tr(\ens[b] - \ens[a])\right] \\
-				&= \left[(sr+tr+k) \left(\left(\frac{sr}{sr+tr+k}\ens[b] + \frac{tr}{sr+tr+k} \ens[b] +\frac{k}{sr+tr+k} \ens[a] \right) - \ens[a]\right)\right] \\
-				&= \left[(sr+tr+k) \left(\left(\frac{sr+tr}{sr+tr+k}\ens[b] + \frac{k}{sr+tr+k} \ens[a] \right) - \ens[a]\right)\right] \\
-				&= [((s+t)r)(\ens[b]-\ens[a])] \\
-				&= (s+t)[r(\ens[b]-\ens[a])].
-			\end{aligned}
-		\end{equation}
-		Therefore $V$ with addition and scalar multiplication satisfies the definition of a vector space.
-	\end{proof}
-	
-	\begin{defn}
-		Given an internal point $\ens[a]$, the \textbf{affine embedding} of $\Ens$ into $V_{\ens[a]}$ is the map $\iota_{\ens[a]} : \Ens \hookrightarrow V_{\ens[a]}$, defined as $\iota_{\ens[a]}(\ens) \to [1(\ens - \ens[a])]$, that maps each ensemble to its difference from $\ens[a]$.
-	\end{defn}
-	
-	\begin{coro}
-		The affine embedding of $\Ens$ into $V_{\ens[a]}$  is injective.
-	\end{coro}
-	
-	\begin{proof}
-		In each equivalence class, there is at most one element with coefficient one. Therefore the mapping is injective.
-	\end{proof}
-	
-	\begin{coro}
-		The affine embedding of $\Ens$ into $V_{\ens[a]}$ preserves affine combinations. That is, $\iota\left(\sum_{i=1}^n r_i \ens_i \right) = \sum_{i=1}^n r_i \iota(\ens_i)$.
-	\end{coro}
-	
-	\begin{proof}
-		Let $r+s=1$ and $\ens[b], \ens[c] \in \Ens$ such that $r\ens[b] + s \ens[c] \in \Ens$. We have
-		\begin{equation}
-			\begin{aligned}
-				r[1(\ens[b] - \ens[a])] +s[1(\ens[c] - \ens[a])] &= [r(\ens[b] - \ens[a])] +[s(\ens[c] - \ens[a])] \\
-				&= \left[(r+s+k) \left(\left(\frac{r}{r+s+k}\ens[b] + \frac{s}{r+s+k} \ens[c] +\frac{k}{r+s+k} \ens[a] \right) - \ens[a]\right)\right] \\
-				&= \left[(1+k) \left(\left(\frac{r}{1+k}\ens[b] + \frac{s}{1+k} \ens[c] +\frac{k}{1+k} \ens[a] \right) - \ens[a]\right)\right] \\
-				&= \left[1 \left(\left(\frac{r}{1}\ens[b] + \frac{s}{1} \ens[c] \right) - \ens[a]\right)\right] \\
-				&= \left[1\left(\left(r\ens[b] + s \ens[c] \right) - \ens[a]\right)\right].
-			\end{aligned}
-		\end{equation}
-		If we apply the above recursively, we have $\sum_{i=1}^{n} r_i [1(\ens_i - \ens[a])] = \left[1\left(\left(\sum_{i=1}^{n}r_i \ens_i\right) - \ens[a]\right)\right]$. Therefore $\sum_{i=1}^n r_i \iota(\ens_i) = \iota\left(\sum_{i=1}^n r_i \ens_i \right)$.
-	\end{proof}
-	
-	\begin{prop}
-		Let $\ens[a],\ens[b] \in \Ens$ be two internal points. Then $r(\ens[c] - \ens[b]) \mapsto r(\ens[c]-\ens[a]) - r(\ens[b]-\ens[a])$ is an isomorphism between the corresponding vector spaces.
-	\end{prop}
-	
-	\begin{proof}
-		Note that the affine embeddings of $\Ens$ in $V_{\ens[a]}$ and $V_{\ens[b]}$ are invertible onto their images, and therefore they give an affine map between $V_{\ens[a]}$ and $V_{\ens[b]}$. That is, $r(\ens[c] - \ens[b]) \mapsto r(\ens[c]-\ens[a])$ is an affine map. Moreover, $r(\ens[c] - \ens[b]) \mapsto r(\ens[c]-\ens[a]) + v$ will be an affine map for any $v \in V_{\ens[a]}$. An affine map is linear if and only if it maps the zero vector to the zero vector. Note that $r(\ens[b] - \ens[b])$ is the zero vector for $V_{\ens[b]}$, which means the above map is linear if and only if $r(\ens[b] - \ens[b]) \mapsto r(\ens[a] - \ens[a]) \sim r(\ens[b]-\ens[a]) - r (\ens[b]-\ens[a])$ and therefore $v = -r(\ens[b]-\ens[a])$.
-	\end{proof}
+	Scalar multiplication is distributive with respect to vector addition. That is, if $r+s > 0$ and $t > 0$, we have
+	\begin{equation}
+		\begin{aligned}
+			&t\left([r(\ens[b] - \ens[c])] + [s(\ens[d] - \ens[e])]\right) \\
+			&\qquad= t\left[(r+s)\left(\left(\frac{r}{r+s}\ens[b] + \frac{s}{r+s}\ens[d]\right) - \left(\frac{r}{r+s}\ens[c] + \frac{s}{r+s}\ens[e]\right)\right)\right] \\
+			&\qquad= \left[(tr+ts)\left(\left(\frac{r}{r+s}\ens[b] + \frac{s}{r+s}\ens[d]\right) - \left(\frac{r}{r+s}\ens[c] + \frac{s}{r+s}\ens[e]\right)\right)\right] \\
+			&\qquad= \left[(tr)\left(\ens[b] - \ens[c]\right)\right] + \left[(ts)\left(\ens[d] - \ens[e]\right)\right] \\
+			&\qquad= t\left[r\left(\ens[b] - \ens[c]\right)\right] + t\left[s\left(\ens[d] - \ens[e]\right)\right].
+		\end{aligned}
+	\end{equation}
+	If $r+s > 0$ and $t < 0$, we have
+	\begin{equation}
+		\begin{aligned}
+			&t\left([r(\ens[b] - \ens[c])] + [s(\ens[d] - \ens[e])]\right) \\
+			&\qquad= t\left[(r+s)\left(\left(\frac{r}{r+s}\ens[b] + \frac{s}{r+s}\ens[d]\right) - \left(\frac{r}{r+s}\ens[c] + \frac{s}{r+s}\ens[e]\right)\right)\right] \\
+			&\qquad= \left[(-tr-ts)\left(\left(\frac{r}{r+s}\ens[c] + \frac{s}{r+s}\ens[e]\right) - \left(\frac{r}{r+s}\ens[b] + \frac{s}{r+s}\ens[d]\right)\right)\right] \\
+			&\qquad= \left[(-tr)\left(\ens[c] - \ens[b]\right)\right] + \left[(-ts)\left(\ens[e] - \ens[d]\right)\right] \\
+			&\qquad= t\left[r\left(\ens[b] - \ens[c]\right)\right] + t\left[s\left(\ens[d] - \ens[e]\right)\right].
+		\end{aligned}
+	\end{equation}
+	Scalar multiplication is distributive with respect to scalar addition. That is, if $s,t \ge 0$, then
+	\begin{equation}
+		\begin{aligned}
+			(s+t)[r(\ens[b] - \ens[c])] 
+			&= [((s+t)r)(\ens[b] - \ens[c])]
+			= [(sr+tr)(\ens[b] - \ens[c])] \\
+			&= [(sr)(\ens[b] - \ens[c])] + [(tr)(\ens[b] - \ens[c])] \\
+			&= s[r(\ens[b] - \ens[c])] + t[r(\ens[b] - \ens[c])].
+		\end{aligned}
+	\end{equation}
+	If $s < 0$ and $s+t \ge 0$, then
+	\begin{equation}
+		\begin{aligned}
+			s[r(\ens[b] - \ens[c])] + t[r(\ens[b] - \ens[c])]
+			&= s[r(\ens[b] - \ens[c])] + ((-s) + (s+t))[r(\ens[b] - \ens[c])] \\
+			&= s[r(\ens[b] - \ens[c])] + (-s)[r(\ens[b] - \ens[c])] + (s+t)[r(\ens[b] - \ens[c])] \\
+			&= [(-sr)(\ens[c] - \ens[b])] + [(-sr)(\ens[b] - \ens[c])] + (s+t)[r(\ens[b] - \ens[c])] \\
+			&= (s+t)[r(\ens[b] - \ens[c])].
+		\end{aligned}
+	\end{equation}
+	If $t > 0$ and $s+t < 0$, then
+	\begin{equation}
+		\begin{aligned}
+			s[r(\ens[b] - \ens[c])] + t[r(\ens[b] - \ens[c])]
+			&= (-s)[r(\ens[c] - \ens[b])] + t[r(\ens[b] - \ens[c])] \\
+			&= ((-s-t) + t)[r(\ens[c] - \ens[b])] + t[r(\ens[b] - \ens[c])] \\
+			&= (-s-t)[r(\ens[c] -\ens[b])] + t[r(\ens[c] - \ens[b])] + t[r(\ens[b] - \ens[c])] \\
+			&= (s+t)[r(\ens[b] - \ens[c])] + [(tr)(\ens[c] - \ens[b])] + [(tr)(\ens[b] - \ens[c])] \\
+			&= (s+t)[r(\ens[b] - \ens[c])].
+		\end{aligned}
+	\end{equation}
+	Finally, if $s,t < 0$, then
+	\begin{equation}
+		\begin{aligned}
+			(s+t)[r(\ens[b] - \ens[c])] 
+			&= [(-(s+t)r)(\ens[c] - \ens[b])]
+			= [(-sr-tr)(\ens[c] - \ens[b])] \\
+			&= [(-sr)(\ens[c] - \ens[b])] + [(-tr)(\ens[c] - \ens[b])] \\
+			&= s[r(\ens[b] - \ens[c])] + t[r(\ens[b] - \ens[c])].
+		\end{aligned}
+	\end{equation}
+	Therefore, $V_{\Ens}$ with addition and scalar multiplication satisfies the definition of a vector space.
+\end{proof}
+
+\begin{defn}TODO: check "vector embedding" name.
+	Given a point $\ens[a] \in \Ens$, the \textbf{vector embedding} of $\Ens$ into $V_{\Ens}$ is the map $\iota_{\ens[a]} : \Ens \hookrightarrow V_{\Ens}$, defined as $\iota_{\ens[a]}(\ens[e]) = [1(\ens[e] - \ens[a])]$, that maps each ensemble to its difference from $\ens[a]$.
+\end{defn}
+
+\begin{coro}
+	The vector embedding $\iota_{\ens[a]} : \Ens \hookrightarrow V_{\Ens}$ is injective.
+\end{coro}
+
+\begin{proof}
+	If $\iota_{\ens[a]}(\ens[b]) = \iota_{\ens[a]}(\ens[c])$, then the equivalence relation gives $\frac{1}{2}\ens[b] + \frac{1}{2}\ens[a] = \frac{1}{2}\ens[c] + \frac{1}{2}\ens[a]$. Thus, $\ens[b] = \ens[c]$ by cancellativity.
+\end{proof}
+
+\begin{coro}
+	The vector embedding $\iota_{\ens[a]} : \Ens \hookrightarrow V_{\Ens}$ preserves affine combinations. That is, $\iota_{\ens[a]}\left(\sum_{i=1}^n r_i\ens[e]_i\right) = \sum_{i=1}^n r_i\iota_{\ens[a]}(\ens[e]_i)$.
+\end{coro}
+
+\begin{proof}
+	Let $r+s = 1$ and $\ens[b], \ens[c] \in \Ens$ such that $r\ens[b] + s\ens[c] \in \Ens$. If $r,s > 0$, we have
+	\begin{equation}
+		\begin{aligned}
+			\iota_{\ens[a]}(r\ens[b] + s\ens[c]) &= [1((r\ens[b] + s\ens[c]) - \ens[a])]
+			= \left[(r+s)\left(\left(\frac{r}{r+s}\ens[b] + \frac{s}{r+s}\ens[c]\right) - \left(\frac{r}{r+s}\ens[a] + \frac{s}{r+s}\ens[a]\right)\right)\right] \\
+			&= [r(\ens[b] - \ens[a])] + [s(\ens[c] - \ens[a])]
+			= r[1(\ens[b] - \ens[a])] + s[1(\ens[c] - \ens[a])] \\
+			&= r\iota_{\ens[a]}(\ens[b]) + s\iota_{\ens[a]}(\ens[c]).
+		\end{aligned}
+	\end{equation}
+	If one coefficient is negative, say $s < 0$, we have
+	\begin{equation}
+		\begin{aligned}
+			r\iota_{\ens[a]}(\ens[b]) + s\iota_{\ens[a]}(\ens[c])
+			&= r[1(\ens[b] - \ens[a])] + s[1(\ens[c] - \ens[a])]
+			= [r(\ens[b] - \ens[a])] + [(-s)(\ens[a] - \ens[c])] \\
+			&= \left[(r-s)\left(\left(\frac{r}{r-s}\ens[b] + \frac{-s}{r-s}\ens[a]\right) - \left(\frac{r}{r-s}\ens[a] + \frac{-s}{r-s}\ens[c]\right)\right)\right] \\
+			&= [1((r\ens[b] + s\ens[c]) - \ens[a])]
+			= \iota_{\ens[a]}(r\ens[b] + s\ens[c])
+		\end{aligned}
+	\end{equation}
+	because $\frac{r-s}{1+r-s}\left(\frac{r}{r-s}\ens[b] + \frac{-s}{r-s}\ens[a]\right) + \frac{1}{1+r-s}\ens[a] = \frac{1}{1+r-s}\left(r\ens[b] + s\ens[c]\right) + \frac{r-s}{1+r-s}\left(\frac{r}{r-s}\ens[a] + \frac{-s}{r-s}\ens[c]\right)$. Applying this result recursively, we see that $\iota_{\ens[a]}$ preserves affine combinations.
+\end{proof}
 \end{mathSection}
+
+\subsection{Algebraic extensions}
+
+TODO: add exposition.
+
+\begin{mathSection}
+\begin{defn}
+	A formal affine combination is an expression of the form $\sum_{i=1}^n r_i\ens[a]_i$ where $\sum_{i=1}^n r_i = 1$ and $\ens[a]_i \in \Ens$.
+\end{defn}
+
+\begin{remark}
+	Formal affine combinations are distinct from affine combinations because they do not necessarily exist in the ensemble space.
+\end{remark}
+
+\begin{defn}
+	Two formal affine combinations are equivalent, noted $\sum_{i=1}^n r_i\ens[a]_i \sim \sum_{i=1}^m s_i\ens[b]_i$, if $\sum_{i=1}^n r_i\iota_{\ens[e]}(\ens[a]_i) = \sum_{i=1}^m s_i\iota_{\ens[e]}(\ens[b]_i)$ for some $\ens[e] \in \Ens$.
+\end{defn}
+
+\begin{prop}
+	If $\sum_{i=1}^n r_i\iota_{\ens[e]}(\ens[a]_i) = \sum_{i=1}^m s_i\iota_{\ens[e]}(\ens[b]_i)$ for $\ens[e] \in \Ens$, then for any $\ens[d] \in \Ens$, $\sum_{i=1}^n r_i\iota_{\ens[d]}(\ens[a]_i) = \sum_{i=1}^m s_i\iota_{\ens[d]}(\ens[b]_i)$. That is, formal affine combination equivalence is independent of the choice of origin.
+\end{prop}
+
+\begin{proof}
+	The convex equality $\frac{1}{3}\ens[a] + \frac{2}{3}(\frac{1}{2}\ens[d] + \frac{1}{2}\ens[e]) = \frac{2}{3}(\frac{1}{2}\ens[a] + \frac{1}{2}\ens[d]) + \frac{1}{3}\ens[e]$ implies that
+	\begin{equation}
+		\begin{aligned}
+			\iota_{\ens[e]}(\ens[a])
+			&= [1(\ens[a] - \ens[e])]
+			= \left[2\left(\left(\frac{1}{2}\ens[a] + \frac{1}{2}\ens[d]\right) - \left(\frac{1}{2}\ens[d] + \frac{1}{2}\ens[e]\right)\right)\right] \\
+			&= [1(\ens[a] - \ens[d])] + [1(\ens[d] - \ens[e])]
+			= [1(\ens[a] - \ens[d])] + (-1)[1(\ens[e] - \ens[d])] \\
+			&= \iota_{\ens[d]}(\ens[a]) - \iota_{\ens[d]}(\ens[e]).
+		\end{aligned}
+	\end{equation}
+	Therefore $\sum_{i=1}^n r_i\iota_{\ens[e]}(\ens[a]_i) = \sum_{i=1}^n r_i(\iota_{\ens[d]}(\ens[a]_i) - \iota_{\ens[d]}(\ens[e])) = \left(\sum_{i=1}^n r_i\iota_{\ens[d]}(\ens[a]_i)\right) - \iota_{\ens[d]}(\ens[e])$. Similarly $\sum_{i=1}^m s_i\iota_{\ens[e]}(\ens[b]_i) = \left(\sum_{i=1}^m s_i\iota_{\ens[d]}(\ens[b]_i)\right) - \iota_{\ens[d]}(\ens[e])$. Converting between origins results in a constant difference in the vector space, so formal affine combination equivalence is preserved.
+\end{proof}
+
+\begin{prop}
+	Formal affine combination equivalence is reflexive, symmetric, and transitive and therefore is an equivalence relation.
+\end{prop}
+
+\begin{proof}
+	These properties result from the defining equality within the vector space.
+\end{proof}
+
+\begin{defn}
+	Given an ensemble space $\Ens$, the \textbf{affine extension} $A_{\Ens}$ is the set of equivalence classes of formal affine combinations of ensembles in $\Ens$.
+\end{defn}
+
+\begin{defn}
+	The \textbf{affine embedding} of $\Ens$ into $A_{\Ens}$ is the map $\iota : \Ens \hookrightarrow A_{\Ens}$, defined as $\iota(\ens[e]) = [\ens[e]]$, that maps each ensemble to the class of formal affine combinations containing itself.
+\end{defn}
+
+\begin{coro}
+	The affine embedding $\iota : \Ens \hookrightarrow A_{\Ens}$ is an injective map that preserves affine combinations.
+\end{coro}
+
+\begin{proof}
+	Suppose $\sum_{i=1}^n r_i\ens[a]_i$ is an affine combination with $\sum_{i=1}^n r_i\ens[a]_i = \ens[e]$. Then for any $\ens[d] \in \Ens$, we have $\sum_{i=1}^n r_i\iota_{\ens[d]}(\ens[a]_i) = \iota_{\ens[d]}(\ens[e])$ since the vector embedding $\iota_{\ens[d]}$ preserves affine combinations. Thus, the affine embedding $\iota$ preserves affine combinations as well. Moreover, injectivity of $\iota_{\ens[d]}$ directly demonstrates that $\iota$ is injective.
+\end{proof}
+
+\begin{prop}
+	The affine extension $A_{\Ens}$ associated with the vector space of differences $V_{\Ens}$ is an \href{https://en.wikipedia.org/wiki/Affine_space}{affine space} when equipped with the addition operation $+ : A_{\Ens} \times V_{\Ens} \to A_{\Ens}$ defined by $$\left[\sum_{i=1}^n r_i\ens[a]_i\right] + \left[s(\ens[b] - \ens[c])\right] = \left[\sum_{i=1}^n r_i\ens[a]_i + s\ens[b] - s\ens[c]\right].$$
+\end{prop}
+
+\begin{check}
+	We must show that addition is well-defined. Addition between an equivalence class of formal affine combinations and an equivalence class of ensemble differences results in a valid equivalence class of formal affine combinations since $\sum_{i=1}^n r_i + s - s = 1$.
+	
+	We now show that addition does not depend on the chosen representatives of the equivalence classes. Suppose $\sum_{i=1}^n r_i\ens[a]_i \sim \sum_{i=1}^m t_i\ens[e]_i$ and $s(\ens[b] - \ens[c]) \sim u(\ens[f] - \ens[g])$. Then $\sum_{i=1}^n r_i\iota_{\ens[d]}(\ens[a]_i) = \sum_{i=1}^m t_i\iota_{\ens[d]}(\ens[e]_i)$. Putting it together
+	\begin{equation}
+		\begin{aligned}
+			\sum_{i=1}^n r_i\iota_{\ens[d]}(\ens[a]_i) + s\iota_{\ens[d]}(\ens[b]) - s\iota_{\ens[d]}(\ens[c])
+			&= \sum_{i=1}^n r_i\iota_{\ens[d]}(\ens[a]_i) + s\iota_{\ens[c]}(\ens[b])
+			= \sum_{i=1}^n r_i\iota_{\ens[d]}(\ens[a]_i) + [s(\ens[b] - \ens[c])] \\
+			&= \sum_{i=1}^m t_i\iota_{\ens[d]}(\ens[e]_i) + [u(\ens[f] - \ens[g])]
+			= \sum_{i=1}^m t_i\iota_{\ens[d]}(\ens[e]_i) + u\iota_{\ens[d]}(\ens[f]) - u\iota_{\ens[d]}(\ens[g]).
+		\end{aligned}
+	\end{equation}
+\end{check}
+
+\begin{proof}
+	For right identity, we have $\left[\sum_{i=1}^n r_i\ens[a]_i\right] + \left[0(\ens[b] - \ens[c])\right] = \left[\sum_{i=1}^n r_i\ens[a]_i + 0\ens[b] - 0\ens[c]\right] = \left[\sum_{i=1}^n r_i\ens[a]_i\right]$.
+	
+	For associativity, given non-zero vector elements, we have
+	\begin{equation}
+		\begin{aligned}
+			&\left(\left[\sum_{i=1}^n r_i\ens[a]_i\right] + \left[s(\ens[b] - \ens[c])\right]\right) + \left[t(\ens[d] - \ens[e])\right] \\
+			&\qquad= \left[\sum_{i=1}^n r_i\ens[a]_i + s\ens[b] - s\ens[c]\right] + \left[t(\ens[d] - \ens[e])\right] \\
+			&\qquad= \left[\sum_{i=1}^n r_i\ens[a]_i + s\ens[b] - s\ens[c] + t\ens[d] - t\ens[e]\right] \\
+			&\qquad= \left[\sum_{i=1}^n r_i\ens[a]_i + (s+t)\left(\frac{s}{s+t}\ens[b] + \frac{t}{s+t}\ens[d]\right) - (s+t)\left(\frac{s}{s+t}\ens[c] + \frac{t}{s+t}\ens[e]\right)\right] \\
+			&\qquad= \left[\sum_{i=1}^n r_i\ens[a]_i\right] + \left[(s+t)\left(\left(\frac{s}{s+t}\ens[b] + \frac{t}{s+t}\ens[d]\right) - \left(\frac{s}{s+t}\ens[c] + \frac{t}{s+t}\ens[e]\right)\right)\right] \\
+			&\qquad= \left[\sum_{i=1}^n r_i\ens[a]_i\right] + \left(\left[s(\ens[b] - \ens[c])\right] + \left[t(\ens[d] - \ens[e])\right]\right).
+		\end{aligned}
+	\end{equation}
+	
+	For subtraction, suppose $\left[\sum_{i=1}^n r_i\ens[a]_i\right]$ and $\left[\sum_{i=1}^m s_i\ens[b]_i\right]$ are in the affine extension. We must show that there is a unique $[t(\ens[f] - \ens[g])] \in V_{\Ens}$ satisfying $\left[\sum_{i=1}^n r_i\ens[a]_i\right] + [t(\ens[f] - \ens[g])] = \left[\sum_{i=1}^m s_i\ens[b]_i\right]$. Let $[t(\ens[f] - \ens[g])] = \sum_{i=1}^m s_i\iota_{\ens[d]}(\ens[b]_i) - \sum_{i=1}^n r_i\iota_{\ens[d]}(\ens[a]_i) \in V_{\Ens}$ for any $\ens[d] \in \Ens$. Firstly, note that $\sum_{i=1}^n r_i\iota_{\ens[d]}(\ens[a]_i) + t\iota_{\ens[d]}(\ens[f]) - t\iota_{\ens[d]}(\ens[g]) = \sum_{i=1}^n r_i\iota_{\ens[d]}(\ens[a]_i) + [t(\ens[f] - \ens[g])] = \sum_{i=1}^m s_i\iota_{\ens[d]}(\ens[b]_i)$ in the vector space. Therefore $\left[\sum_{i=1}^n r_i\ens[a]_i\right] + [t(\ens[f] - \ens[g])] = \left[\sum_{i=1}^m s_i\ens[b]_i\right]$ holds. To prove uniqueness, suppose $\left[\sum_{i=1}^n r_i\ens[a]_i\right] + [u(\ens[h] - \ens[i])] = \left[\sum_{i=1}^m s_i\ens[b]_i\right]$ for some $[u(\ens[h] - \ens[i])] \in V_{\Ens}$. Then $[u(\ens[h] - \ens[i])] = \sum_{i=1}^m s_i\iota_{\ens[d]}(\ens[b]_i) - \sum_{i=1}^n r_i\iota_{\ens[d]}(\ens[a]_i) = [t(\ens[f] - \ens[g])]$.
+\end{proof}
+
+\begin{defn}
+	A formal linear combination of ensembles is an expression of the form $\sum_{i=1}^n k_i\ens[a]_i$ where $k_i \in \mathbb{R}$ and $\ens[a]_i \in \Ens$.
+\end{defn}
+
+\begin{remark}
+	Formal linear combinations of ensembles generalize formal affine combinations since the coefficients do not necessarily sum to one.
+\end{remark}
+
+\begin{defn}
+	Two formal linear combinations of ensembles are equivalent, noted $\sum_{i=1}^n k_i\ens[a]_i \sim \sum_{i=1}^m l_i\ens[b]_i$, if $\sum_{i=1}^n k_i = \sum_{i=1}^m l_i$ and also $$\sum_{i=1}^n k_i\ens[a]_i + \left(1 - \sum_{i=1}^n k_i\right)\ens[e] \sim \sum_{i=1}^m l_i\ens[b]_i + \left(1 - \sum_{i=1}^m l_i\right)\ens[e]$$ as formal affine combinations for some $\ens[e] \in \Ens$.
+\end{defn}
+
+\begin{check}
+	Both sides of the formal affine combination equivalence are valid formal affine combinations since $\sum_{i=1}^n k_i + \left(1 - \sum_{i=1}^n k_i\right) = \sum_{i=1}^m l_i + \left(1 - \sum_{i=1}^m l_i\right) = 1$.
+\end{check}
+
+\begin{prop}
+	Suppose $\sum_{i=1}^n k_i\ens[a]_i$ and $\sum_{i=1}^m l_i\ens[b]_i$ are formal linear combinations of ensembles with equal coefficient sums. As formal affine combinations, if $\sum_{i=1}^n k_i\ens[a]_i + \left(1 - \sum_{i=1}^n k_i\right)\ens[e] \sim \sum_{i=1}^m l_i\ens[b]_i + \left(1 - \sum_{i=1}^m l_i\right)\ens[e]$ for some $\ens[e] \in \Ens$, then for any $\ens[d] \in \Ens$ we have $\sum_{i=1}^n k_i\ens[a]_i + \left(1 - \sum_{i=1}^n k_i\right)\ens[d] \sim \sum_{i=1}^m l_i\ens[b]_i + \left(1 - \sum_{i=1}^m l_i\right)\ens[d]$.
+\end{prop}
+
+\begin{proof}
+	By the definition of formal affine combination equivalence, for $\ens[c] \in \Ens$, the equality $\sum_{i=1}^n k_i\iota_{\ens[c]}(\ens[a]_i) + \left(1 - \sum_{i=1}^n k_i\right)\iota_{\ens[c]}(\ens[e]) = \sum_{i=1}^m l_i\iota_{\ens[c]}(\ens[b]_i) + \left(1 - \sum_{i=1}^m l_i\right)\iota_{\ens[c]}(\ens[e])$ holds inside the vector space of differences. Then since $\sum_{i=1}^n k_i = \sum_{i=1}^m l_i$, cancellation inside the vector space gives the equalities
+	\begin{equation}
+		\begin{aligned}
+			\sum_{i=1}^n k_i\iota_{\ens[c]}(\ens[a]_i) + \left(1 - \sum_{i=1}^n k_i\right)\iota_{\ens[c]}(\ens[e])
+			&= \sum_{i=1}^m l_i\iota_{\ens[c]}(\ens[b]_i) + \left(1 - \sum_{i=1}^m l_i\right)\iota_{\ens[c]}(\ens[e]) \\
+			\sum_{i=1}^n k_i\iota_{\ens[c]}(\ens[a]_i)
+			&= \sum_{i=1}^m l_i\iota_{\ens[c]}(\ens[b]_i) \\
+			\sum_{i=1}^n k_i\iota_{\ens[c]}(\ens[a]_i) + \left(1 - \sum_{i=1}^n k_i\right)\iota_{\ens[c]}(\ens[d])
+			&= \sum_{i=1}^m l_i\iota_{\ens[c]}(\ens[b]_i) + \left(1 - \sum_{i=1}^m l_i\right)\iota_{\ens[c]}(\ens[d]).
+		\end{aligned}
+	\end{equation}
+	Therefore $\sum_{i=1}^n k_i\ens[a]_i + \left(1 - \sum_{i=1}^n k_i\right)\ens[d] \sim \sum_{i=1}^m l_i\ens[b]_i + \left(1 - \sum_{i=1}^m l_i\right)\ens[d]$ as formal affine combinations.
+\end{proof}
+
+\begin{prop}
+	Formal linear combination equivalence is reflexive, symmetric, and transitive and therefore is an equivalence relation.
+\end{prop}
+
+\begin{proof}
+	These properties result from corresponding properties of formal affine combinations.
+\end{proof}
+
+\begin{defn}
+	Given an ensemble space $\Ens$, the \textbf{linear extension} $L_{\Ens}$ is the set of equivalence classes of formal linear combinations of ensembles in $\Ens$.
+\end{defn}
+
+\begin{prop}
+	The linear extension $L_{\Ens}$ is a vector space when equipped with scalar multiplication defined by $r\left[\sum_{i=1}^n k_i\ens[a]_i\right] = \left[\sum_{i=1}^n (rk_i)\ens[a]_i\right]$, and the addition operation $+ : L_{\Ens} \times L_{\Ens} \to L_{\Ens}$ defined by $\left[\sum_{i=1}^n k_i\ens[a]_i\right] + \left[\sum_{i=1}^m l_i\ens[b]_i\right] =  \left[\sum_{i=1}^n k_i\ens[a]_i + \sum_{i=1}^m l_i\ens[b]_i\right]$.
+\end{prop}
+
+\begin{check}
+	Addition on $L_{\Ens}$ is well-defined because all representatives of the same class have equal coefficient sums. Moreover, substituting the representatives for the classes of formal linear combinations reduces to equivalent formal affine combinations. Similarly, scalar multiplication is well-defined since coefficient sums remain equal and it results in equivalent formal affine combinations.
+\end{check}
+
+\begin{proof}
+	First, we show that addition on $L_{\Ens}$ is an abelian group. Suppose $\left[\sum_{i=1}^n k_i\ens[a]_i\right]$ and $\left[\sum_{i=1}^m l_i\ens[b]_i\right]$ are in $L_{\Ens}$. Then $\left[\sum_{i=1}^n k_i\ens[a]_i + \sum_{i=1}^m l_i\ens[b]_i\right] = \left[\sum_{i=1}^m l_i\ens[b]_i + \sum_{i=1}^n k_i\ens[a]_i\right]$ because $\sum_{i=1}^n k_i\ens[a]_i + \sum_{i=1}^m l_i\ens[b]_i + \left(1 - \sum_{i=1}^n k_i - \sum_{i=1}^m l_i\right)\ens[e] \sim \sum_{i=1}^m l_i\ens[b]_i + \sum_{i=1}^n k_i\ens[a]_i + \left(1 - \sum_{i=1}^n k_i - \sum_{i=1}^m l_i\right)\ens[e]$ as formal affine combinations for any $\ens[e] \in \Ens$, so addition is commutative. The identity class is the class of formal linear combinations with identically zero coefficients since $\sum_{i=1}^n k_i\ens[a]_i + \sum_{i=1}^m 0\ens[b]_i + \left(1 - \sum_{i=1}^n k_i\right)\ens[e] \sim \sum_{i=1}^n k_i\ens[a]_i + \left(1 - \sum_{i=1}^n k_i\right)\ens[e]$ as formal affine combinations for any $\ens[e] \in \Ens$. For associativity, if $\ens[e] \in \Ens$, then
+	\begin{equation}
+		\begin{aligned}
+			&\left(\sum_{i=1}^n k_i\ens[a]_i + \sum_{i=1}^m l_i\ens[b]_i\right) + \sum_{i=1}^j h_i\ens[c]_i + \left(1 - \sum_{i=1}^n k_i - \sum_{i=1}^m l_i - \sum_{i=1}^j h_i\right)\ens[e] \\
+			&\qquad \sim \sum_{i=1}^n k_i\ens[a]_i + \left(\sum_{i=1}^m l_i\ens[b]_i + \sum_{i=1}^j h_i\ens[c]_i\right) + \left(1 - \sum_{i=1}^n k_i - \sum_{i=1}^m l_i - \sum_{i=1}^j h_i\right)\ens[e]
+		\end{aligned}
+	\end{equation}
+	as formal affine combinations. Finally, if $\left[\sum_{i=1}^n k_i\ens[a]_i\right] \in L_{\Ens}$, then $\left[\sum_{i=1}^n k_i\ens[a]_i\right] + \left[\sum_{i=1}^n (-k_i)\ens[a]_i\right]$ equals the identity since $\sum_{i=1}^n k_i\ens[a]_i + \sum_{i=1}^n (-k_i)\ens[a]_i + \ens[e] \sim \sum_{i=1}^m 0\ens[b]_i + \ens[e]$ as formal affine combinations for any $\ens[e] \in \Ens$.
+	
+	Scalar multiplication is compatible with the multiplication between scalars since $r\left(s\left[\sum_{i=1}^n k_i\ens[a]_i\right]\right) = r\left(\left[\sum_{i=1}^n (sk_i)\ens[a]_i\right]\right) = \left[\sum_{i=1}^n (rsk_i)\ens[a]_i\right] = \left(rs\right)\left[\sum_{i=1}^n k_i\ens[a]_i\right]$. The identity of the scalars is the identity of scalar multiplication since $1\left[\sum_{i=1}^n k_i\ens[a]_i\right] = \left[\sum_{i=1}^n k_i\ens[a]_i\right]$. Scalar multiplication is distributive with respect to vector addition since
+	\begin{equation}
+		\begin{aligned}
+			r\left(\left[\sum_{i=1}^n k_i\ens[a]_i\right] + \left[\sum_{i=1}^m l_i\ens[b]_i\right]\right)
+			&= r\left[\sum_{i=1}^n k_i\ens[a]_i + \sum_{i=1}^m l_i\ens[b]_i\right] 
+			= \left[\sum_{i=1}^n (rk_i)\ens[a]_i + \sum_{i=1}^m (rl_i)\ens[b]_i\right] \\
+			&= \left[\sum_{i=1}^n (rk_i)\ens[a]_i\right] + \left[\sum_{i=1}^m (rl_i)\ens[b]_i\right]
+			= r\left[\sum_{i=1}^n k_i\ens[a]_i\right] + r\left[\sum_{i=1}^m l_i\ens[b]_i\right].
+		\end{aligned}
+	\end{equation}
+	Finally, scalar multiplication is distributive with respect to scalar addition because
+	\begin{equation}
+		\begin{aligned}
+			(r+s)\left[\sum_{i=1}^n k_i\ens[a]_i\right] 
+			&= \left[\sum_{i=1}^n ((r+s)k_i)\ens[a]_i\right]
+			= \left[\sum_{i=1}^n (rk_i)\ens[a]_i + \sum_{i=1}^n (sk_i)\ens[a]_i\right] \\
+			&= \left[\sum_{i=1}^n (rk_i)\ens[a]_i\right] + \left[\sum_{i=1}^n (sk_i)\ens[a]_i\right]
+			= r\left[\sum_{i=1}^n k_i\ens[a]_i\right] + s\left[\sum_{i=1}^n k_i\ens[a]_i\right].
+		\end{aligned}
+	\end{equation}
+	Therefore, $L_{\Ens}$ satisfies the definition of a vector space.
+\end{proof}
+
+\begin{defn}
+	The \textbf{linear embedding} of $\Ens$ into $L_{\Ens}$ is the map $\iota : \Ens \hookrightarrow L_{\Ens}$, defined as $\iota(\ens[e]) = [\ens[e]]$, that maps each ensemble to the class of formal linear combinations containing itself.
+\end{defn}
+\end{mathSection}
+
+\begin{figure}[h]
+	\centering
+	\begin{tikzpicture}
+		\draw [lightgray] (0,-2) -- (0,2);
+		\draw [lightgray] (-2,0) -- (2,0);
+		
+		\draw [<->, darkgray] (-1,2) -- (2,-1);
+		\draw [black, thick] (1,0) -- (0,1);
+		\draw [<->, darkgray] (-2,2) -- (2,-2);
+		
+		\node at (3/4,3/4) [] {$\Ens$};
+		\node at (2,-.5) [] {$A_{\Ens}$};
+		\node at (2,-1.6) [] {$V_{\Ens}$};
+		\node at (-1,-1) [] {$L_{\Ens}$};
+	\end{tikzpicture}
+	\caption{A graphical interpretation of algebraic extensions in the two-state classical case.}
+\end{figure}
+
+TODO: review.
 
 The above construction has to be considered provisional as it is only guaranteed to work in finite dimension. In infinite dimension, in fact, internal points may not exist.
 
@@ -1888,12 +2170,6 @@ The above construction has to be considered provisional as it is only guaranteed
 We should note that, in the infinite-dimensional case, the ensemble space may not contain any open set in the ambient space and is therefore not a neighborhood of any point. Consider $\Ens = \{ p_i \in \ell^1 \, | \,  \sum p_ i =1, \; p_i \in [0,1]\}$, the space of all probability distributions over countably infinitely many elements, as embedded in the space of all affine combinations with the $\ell^1$ topology. If we pick $\epsilon \in \mathbb{R}^+$ and an ensemble $\ens = \sum p_i x_i$, the corresponding open ball will allow us to decrease a $p_i$ and increase a $p_j$ by any amount less than $\frac{\epsilon}{2}$. But since $\sum p_i = 1$, we can find a $p_i < \frac{\epsilon}{2}$ and therefore the open ball cannot be a subset of $\Ens$.
 	\end{remark}
 \end{mathSection}
-
-
-%\begin{mathSection}
-%\begin{conj}\label{pm-es-ensemblesAreTVS}
-%	An ensemble space embeds continuously in a topological vector space.
-%\end{conj}
 
 %\begin{remark}
 %	Axioms of ensemble and mixture are not enough to guarantee the topological nature of the vector space. See \href{https://math.stackexchange.com/questions/4921905/cancellative-convex-spaces-and-topological-vector-spaces}{this post}. The issue is that we have no guarantee of continuity on the inverse (i.e. subtraction, multiplication by a negative number). As it is shown later, the entropy provides a pseudo-distance, which allows one to create open balls. Moreover, the entropy induces a metric tensor, which may induce a suitable topology.
@@ -2076,6 +2352,8 @@ These definitions map to standard definitions established in the literature. How
 
 \subsection{Affine independence and basis}
 
+TODO: check exposition.
+
 Having defined affine sets, we can define a notion of affine independence. Intuitively, for a set of linearly independent vectors, no vector can be expressed as a linear combination of the others. We, therefore, define an affinely independent set of ensembles as one in which no ensemble can be expressed as an affine combination of the others. We can then define a notion of affine basis as a set of ensembles whose affine hull is the whole space.
 
 Most notably, many key results about vector space bases are true for affine bases as well: every ensemble space admits an affine basis, and all affine bases have the same cardinality. This allows us to define a notion of affine dimension without reference to the embedding vector space.
@@ -2152,59 +2430,57 @@ Most notably, many key results about vector space bases are true for affine base
 \end{proof}
 \end{mathSection}
 
-We can also see that affine independence and affine hull in ensemble spaces are related to the notions of linear independence and linear span, respectively, in the embedding vector spaces.
+We can also see that the notions of affine independence and affine hull in an ensemble space correspond to the notions of affine independence and affine span, respectively, in the embedding affine space.
 
 \begin{mathSection}
 \begin{prop}
-	Let $A \subseteq \Ens$ be a set of ensembles containing an internal ensemble $\ens[a] \in \Ens$. Then the image of the affine hull of $A$ through the embedding $\iota_{\ens[a]}$ is exactly the intersection between the span of $\iota_{\ens[a]}(A \setminus \{\ens[a]\} )$ and the image of the ensemble space. That is, $\iota_{\ens[a]}(\ahull(A)) = \vspan(\iota_{\ens[a]}(A \setminus \{\ens[a]\})) \cap \iota_{\ens[a]}(\Ens)$.
+	Let $A \subseteq \Ens$ be a set of ensembles. Then the image of the affine hull of $A$ through the affine embedding $\iota$ is exactly the intersection of the affine hull of $\iota(A)$ and the image of the ensemble space in the affine extension $A_{\Ens}$. That is, $\iota(\ahull(A)) = \ahull(\iota(A)) \cap \iota(\Ens)$.
 \end{prop}
 
 \begin{proof}
-	Since $\iota_{\ens[a]}$ is an embedding that preserves affine combination, $\iota_{\ens[a]}$ is a bijection between the affine hull of $A$ and the affine hull of $\iota_{\ens[a]}(A)$ that lies in $\iota_{\ens[a]}(\Ens)$. Note that, since $\iota_{\ens[a]}(\ens[a])=0$, $\ahull(\iota_{\ens[a]}(A)) = \vspan(\iota_{\ens[a]}(A \setminus \{\ens[a]\}))$. The reason is that every linear combination of vectors can be expressed as an affine combination of the same vector plus the origin. That is, $\sum_{i=1}^n r_i v_i = \sum_{i=1}^n r_i v_i + (1-\sum_{i=1}^n r_i) 0$. Putting it all together, we have $\iota_{\ens[a]}(\ahull(A)) = \ahull(\iota_{\ens[a]}(A)) \cap \iota_{\ens[a]}(\Ens) =  \vspan(\iota_{\ens[a]}(A\setminus \{\ens[a]\})) \cap \iota_{\ens[a]}(\Ens)$.
+	Given $\ens[a] \in \ahull(A)$, $\iota(\ens[a]) \in \ahull(\iota(A)) \cap \iota(\Ens)$ since $\iota$ preserves affine combinations in $\Ens$. Conversely, if $\iota(\ens[a]) \in \ahull(\iota(A)) \cap \iota(\Ens)$ for some $\ens[a] \in \Ens$, then $\iota(\ens[a])$ can be written as a finite affine combination of points in $\iota(A)$. Therefore, since $\iota$ preserves affine combinations, the corresponding affine combination of ensembles in $A$ equals $\ens[a]$, and thus $\ens[a] \in \ahull(A)$.
 \end{proof}
 
 \begin{coro}
-	Let $A \subseteq \Ens$ be a set of ensembles containing an internal ensemble $\ens[a] \in \Ens$. Then $A$ is affinely independent if and only if $\iota_{\ens[a]}(A \setminus \{\ens[a]\})$ is linearly independent.
+	A set of ensembles $A \subseteq \Ens$ is affinely independent if and only if $\iota(A)$ is affinely independent in the affine space $A_{\Ens}$.
 \end{coro}
 
 \begin{proof}
-	Since $\iota_{\ens[a]}$ is an affine bijection, $\ens \in \ahull(A)$ if and only if $\iota_{\ens[a]}(\ens) \in \ahull(\iota_{\ens[a]}(A)) = \vspan(\iota_{\ens[a]}(A \setminus \{\ens[a]\}))$.
+	If $\ens[a] \notin \ahull(A \setminus \{\ens[a]\})$ for every $\ens[a] \in A$, then $\iota(\ens[a]) \notin \ahull(\iota(A \setminus \{\ens[a]\})) = \ahull(\iota(A) \setminus \iota(\{\ens[a]\}))$ by the previous result and injectivity of $\iota$. For the negation, if $\ens[a] \in \ahull(A \setminus \{\ens[a]\})$ for any $\ens[a] \in A$, then $\iota(\ens[a]) \in \ahull(\iota(A \setminus \{\ens[a]\})) = \ahull(\iota(A) \setminus \iota(\{\ens[a]\}))$.
 \end{proof}
 
 \begin{coro}
-	Let $A \subseteq \Ens$ be a set of ensembles containing an internal ensemble $\ens[a] \in \Ens$. Then $\ahull(A) = \Ens$ if and only if $\vspan(\iota_{\ens[a]}(A\setminus\{\ens[a]\})) = V_{\ens[a]}$.
+	A set of ensembles $A \subseteq \Ens$ affinely spans $\Ens$ if and only if $\iota(A)$ affinely spans the affine space $A_{\Ens}$. That is, $\ahull(A) = \Ens$ if and only if $\ahull(\iota(A)) = A_{\Ens}$.
 \end{coro}
 
 \begin{proof}
-	Since the map $\iota_{\ens[a]}$ is injective, if $\ahull(A) \subset \Ens$ then $\iota_{\ens[a]}(\ahull(A)) = \vspan(\iota_{\ens[a]}(A \setminus \{\ens[a]\})) \cap \iota_{\ens[a]}(\Ens) \subset \iota_{\ens[a]}(\Ens)$. This means $\vspan(\iota_{\ens[a]}(A \setminus \{\ens[a]\}))$ does not include all elements of $\iota_{\ens[a]}(\Ens)$ and therefore $\vspan(\iota_{\ens[a]}(A \setminus \{\ens[a]\})) \subset V_{\ens[a]}$.
-	
-	If $\ahull(A) = \Ens$, then $\iota_{\ens[a]}(\ahull(A)) = \iota_{\ens[a]}(\Ens)$. Now consider $v = [r(\ens[b] - \ens[a])] \in V_{\ens[a]} \setminus \iota_{\ens[a]}(\Ens)$. Note that $r \neq 0$, since the origin corresponds to $0 = \iota_{\ens[a]}(\ens[a]) \in \iota_{\ens[a]}(\Ens)$. Then $ v = r [1(\ens[b] - \ens[a])] = r \iota_{\ens[a]}(\ens[b])$ with $\iota_{\ens[a]}(\ens[b]) \in \iota_{\ens[a]}(\Ens)$. Therefore every element that is not in $\iota_{\ens[a]}(\Ens)$ is in its span. This means $\vspan(\iota_{\ens[a]}(A\setminus\{\ens[a]\})) = V_{\ens[a]}$.
+	If $\ahull(A) = \Ens$, then $\iota(\Ens) \subseteq \ahull(\iota(A))$ since $\iota$ preserves affine combinations. Then because $\ahull(\iota(\Ens)) = A_{\Ens}$, we get that $\ahull(\iota(A)) = A_{\Ens}$. Conversely, if $\ahull(\iota(A)) = A_{\Ens}$, then $\ahull(\iota(A)) \cap \iota(\Ens) = \iota(\Ens)$. Injectivity of $\iota$ then implies that $\ahull(A) = \Ens$.
 \end{proof}
 \end{mathSection}
 
-Lastly, we can show that the notion of affine basis corresponds to the notion of vector space basis.
+Lastly, we can show that the notion of affine basis in the ensemble space and the affine extension correspond.
 
 \begin{mathSection}
 \begin{prop}
-	Let $\mathcal{B}_{\ens[a]} \subseteq \Ens$ be a set of ensembles containing an internal ensemble $\ens[a] \in \Ens$. Then $\mathcal{B}_{\ens[a]}$ is a basis of the ensemble space if and only if $\iota_{\ens[a]}(\mathcal{B}_{\ens[a]}\setminus\{\ens[a]\})$ is a basis of $V_{\ens[a]}$.
+	Let $A \subseteq \Ens$ be a set of ensembles. Then $A$ is an affine basis of $\Ens$ if and only if $\iota(A)$ is affinely independent and affinely spans the affine space $A_{\Ens}$.
 \end{prop}
 
 \begin{proof}
-	The set $\mathcal{B}_{\ens[a]}$ is affinely independent if and only if $\iota_{\ens[a]}(\mathcal{B}_{\ens[a]}\setminus\{\ens[a]\})$ is linearly independent. The affine hull of $\mathcal{B}_{\ens[a]}$ is $\Ens$ if and only if the linear span of $\iota_{\ens[a]}(\mathcal{B}_{\ens[a]}\setminus\{\ens[a]\})$ is $V_{\ens[a]}$. Therefore $\mathcal{B}_{\ens[a]}$ is an affine basis of $\Ens$ if and only if $\iota_{\ens[a]}(\mathcal{B}_{\ens[a]}\setminus\{\ens[a]\})$ is a vector space basis of $V_{\ens[a]}$.
+	The set $A$ is affinely independent if and only if $\iota(A)$ is affinely independent in $A_{\Ens}$. Similarly, $A$ affinely spans $\Ens$ if and only if $\iota(A)$ affinely spans $A_{\Ens}$.
 \end{proof}
 
 \begin{coro}
-	Suppose $\Ens$ is an ensemble space that embeds into $V_{\ens[a]}$ through $\iota_{\ens[a]}$ where $\ens[a]$ is an internal point. Then the affine dimension of $\Ens$ equals the dimension of $V_{\ens[a]}$. That is, $\dim(\Ens) = \dim(V_{\ens[a]})$.
+	If $\Ens$ is an ensemble space that affinely embeds into the affine extension $A_{\Ens}$ through $\iota$, then the dimension of $\Ens$ equals the affine dimension of $A_{\Ens}$. That is, $\dim(\Ens) = \dim(A_{\Ens})$.
 \end{coro}
 
 \begin{proof}
-	Let $\mathcal{B}_{\ens[a]}$ be an affine basis of $\Ens$ containing $\ens[a]$, which always exists by \ref{pm-es-affineBasisSingleExchange}. Then since $\iota_{\ens[a]}(\mathcal{B}_{\ens[a]}\setminus\{\ens[a]\})$ is a vector space basis, $\dim(\Ens) = |\mathcal{B}_{\ens[a]}| - 1 = |\mathcal{B}_{\ens[a]}\setminus\{\ens[a]\}| = \dim(V_{\ens[a]})$.
+	Since $\iota$ is an injection that maps bases to bases, the dimensions are equal.
 \end{proof}
-
 \end{mathSection}
 
 With a notion of dimension, we should be able to show that, in finite dimension, the embedding within the vector space is a continuous map.
 
+\begin{mathSection}
 \begin{prop}
 	Every finite-dimensional ensemble space contains an internal point. 
 \end{prop}
@@ -2212,7 +2488,7 @@ With a notion of dimension, we should be able to show that, in finite dimension,
 \begin{proof}
 	Let $\mathcal{B} = \{\ens[b]_i\}_{i=1}^n$ be a basis for the ensemble space $\Ens$. If $n = 1$, then $\Ens$ is a singleton which is an internal point, so assume that $n > 1$. Let $\ens[b] = \sum_{i = 1}^n\frac{1}{n}\ens[b]_i$ be the equal mixture of the basis. Given $\ens[a] \in \Ens$, since $\mathcal{B}$ is a basis, there exist affine coefficients $r_i \in \mathbb{R}$ so that $\ens[a] = \sum_{i=1}^nr_i\ens[b]_i$.
 	
-	\begin{figure}[h]
+	\begin{figure}[H]
 		\centering
 		\begin{tikzpicture}
 			\def\radius{2.7}
@@ -2251,14 +2527,7 @@ With a notion of dimension, we should be able to show that, in finite dimension,
 	\end{equation}
 	So $\ens[b]$ is an internal point.
 \end{proof}
-
-\begin{coro}
-	For every finite-dimensional ensemble space $\Ens$, there exists an affine embedding $\iota_{\ens[a]} : \Ens \to V_{\ens[a]}$ where $\ens[a]$ is an internal point.
-\end{coro}
-
-\begin{conj}
-	Every finite-dimensional ensemble space $\Ens$ is affinely homeomorphic to a bounded convex subset of a finite-dimensional topological vector space. That is, the set of internal points of $\Ens$ is not empty, and for every internal point $\ens[a] \in \Ens$ there exists an affine topological embedding $\iota_{\ens[a]} : \Ens \to V_{\ens[a]}$ into a topological vector space $V_{\ens[a]}$ where $\iota_{\ens[a]}(\Ens) \subseteq V_{\ens[a]}$ is a bounded convex subset.
-\end{conj}
+\end{mathSection}
 
 Lastly, with the notion of affine independence we can define the notion of simplex, which is going to be useful to characterize classical ensemble spaces.
 
@@ -2280,7 +2549,7 @@ Lastly, with the notion of affine independence we can define the notion of simpl
 \end{prop}
 
 \begin{proof}
-	Write $\Delta = \hull(A) = \hull(\{\ens[a]_1, \ldots, \ens[a]_n\}\})$, where $A$ is affinely independent. Firstly, we show $\bigcup_{i=1}^{n} \hull(A\setminus\{\ens[a]_i\}) \subseteq B_\Delta$. Suppose $\ens[e] \in \bigcup_{i=1}^{n} \hull(A\setminus\{\ens[a]_i\})$. That is, $\ens[e] = \sum_{i=1}^n p_i\ens[a]_i$ where $p_j = 0$ for some $j \in [1,n]$. Denote $\ens[c] = \sum_{i=1}^n \frac{1}{n}\ens[a]_i$. For any $r \in (0,1)$, $r\ens[c] + \bar{r}\ens[e] \in \Delta$ by convexity of $\Delta$. For all $r < 0$, the affine combination $r\ens[c] + \bar{r}\ens[e]$ either does not exist, or falls outside $\Delta$. That is, if $r\ens[c] + \bar{r}\ens[e]$ exists, then the affine coefficient of $\ens[a]_j$ is $\frac{r}{n} + \bar{r}p_j < 0$. Therefore, $\ens[e]$ must be a boundary point relative to $\Delta$.
+	Write $\Delta = \hull(A) = \hull(\{\ens[a]_1, \ldots, \ens[a]_n\})$, where $A$ is affinely independent. Firstly, we show $\bigcup_{i=1}^{n} \hull(A\setminus\{\ens[a]_i\}) \subseteq B_\Delta$. Suppose $\ens[e] \in \bigcup_{i=1}^{n} \hull(A\setminus\{\ens[a]_i\})$. That is, $\ens[e] = \sum_{i=1}^n p_i\ens[a]_i$ where $p_j = 0$ for some $j \in [1,n]$. Denote $\ens[c] = \sum_{i=1}^n \frac{1}{n}\ens[a]_i$. For any $r \in (0,1)$, $r\ens[c] + \bar{r}\ens[e] \in \Delta$ by convexity of $\Delta$. For all $r < 0$, the affine combination $r\ens[c] + \bar{r}\ens[e]$ either does not exist, or falls outside $\Delta$. That is, if $r\ens[c] + \bar{r}\ens[e]$ exists, then the affine coefficient of $\ens[a]_j$ is $\frac{r}{n} + \bar{r}p_j < 0$. Therefore, $\ens[e]$ must be a boundary point relative to $\Delta$.
 	
 	Now we show $\Delta \setminus B_{\Delta} \subseteq I_{\Delta}$. If $\ens[e] \in \Delta \setminus \left(\bigcup_{i=1}^{n} \hull(A\setminus\{\ens[a]_i\})\right)$, then $\ens[e] = \sum_{i=1}^n p_i\ens[a]_i$ where each $p_i \in (0,1)$. Suppose $\ens[a] = \sum_{i=1}^n r_i\ens[a]_i \in \ahull(\Delta)$. Then there exists $\epsilon > 0$ such that if $r \in (-\epsilon, \epsilon)$, all affine coefficients of $r\ens[a] + \bar{r}\ens[e] = \sum_{i=1}^n (rr_i + \bar{r}p_i)\ens[a]_i$ are positive. As a result, $r\ens[a] + \bar{r}\ens[e] \in \Delta$, so $\ens[e]$ is a internal point relative to $\Delta$.
 	
@@ -3438,6 +3707,8 @@ Similarly, in a quantum ensemble space, bounded statistical quantities are exact
 %\end{defn}
 %\end{mathSection}
 
+TODO: update with new definitions.
+
 In this section we show how the statistical quantities can be used to construct seminorms on the embedding vector space. This creates a bridge between the topology of the ensemble space and its embedding vector space. Note that the topology generated by the statistical quantities is not necessarily the topology of the ensemble space, as convergence of all statistical quantities (i.e. weak convergence) does not guarantee total variation convergence of probability distributions or convergence of the entropy. Therefore, the embedding is not necessarily a homeomorphism onto the image with the full topology, but only with the topology generated by the statistical quantities.
 
 \begin{mathSection}
@@ -4527,23 +4798,23 @@ First, we show that every finite-dimensional affine subset is closed. This allow
 Since, in finite-dimensional Hausdorff topological vector spaces, the affine functionals generate the topology and composition with the embedding preserves affinity, one can carry over the topology from the topological convex space to the topological vector space and vice-versa. However, the topological embedding is only guaranteed for the algebraic interior, as example \ref{pm-es-diskRefinedByParabolas} shows.
 
 \begin{mathSection}
-	\begin{prop}\label{pm-es-affineEmbeddingContFinDim}
-		Suppose $\Ens$ is a finite-dimensional ensemble space and $\iota_{\ens[a]} : \Ens \to V_{\ens[a]}$ is an affine embedding where $\ens[a] \in \Ens$ is an internal point and $V_{\ens[a]}$ is a Hausdorff topological vector space. Then $\iota_{\ens[a]}$ is continuous. Moreover, if the topology of $\Ens$ is generated by the affine functionals, then $\iota_{\ens[a]}$ is a topological embedding.
-	\end{prop}
-	
-	\begin{proof}
-		Because $V_{\ens[a]}$ is a finite-dimensional Hausdorff topological vector space, its topology is generated by a set of coordinate functionals corresponding to a basis. Let $L : V_{\ens[a]} \to \mathbb{R}$ be any such linear functional. Since $\iota_{\ens[a]}$ preserves affine combinations, $L \circ \iota_{\ens[a]} : \Ens \to \mathbb{R}$ is an affine functional. So by \ref{pm-es-affineFunctionalContinuous}, $L \circ \iota_{\ens[a]}$ is continuous. For every open subset $U \subseteq \mathbb{R}$, $\iota_{\ens[a]}^{-1}(L^{-1}(U)) = (L \circ \iota_{\ens[a]})^{-1}(U)$ is open in $\Ens$. Then since the topology on $V_{\ens[a]}$ is generated by the linear coordinate functionals, $\iota_{\ens[a]}$ is continuous.
-		
-		Now suppose that the topology of $\Ens$ is generated by the affine functionals, and let $F : \Ens \to \mathbb{R}$ be an affine functional. Since $\iota_{\ens[a]} : \Ens \to \iota_{\ens[a]}(\Ens)$ is bijective and preserves affine combinations, $\iota_{\ens[a]}^{-1} : \iota_{\ens[a]}(\Ens) \to \Ens$ also preserves affine combinations. Therefore, $F \circ \iota_{\ens[a]}^{-1} : \iota_{\ens[a]}(\Ens) \to \mathbb{R}$ is an affine functional on a subset of a vector space. Since $\iota_{\ens[a]}(\Ens) \subseteq V_{\ens[a]}$ is a full-dimensional subset, $F \circ \iota_{\ens[a]}^{-1}$ extends to an affine functional on all of $V_{\ens[a]}$, hence $F \circ \iota_{\ens[a]}^{-1}$ is continuous as an affine map. Therefore, for every open subset $U \subseteq \mathbb{R}$, $\iota_{\ens[a]}(F^{-1}(U)) = (F \circ \iota_{\ens[a]}^{-1})^{-1}(U)$ is open. Since the topology on $\Ens$ is generated by the affine functionals, $\iota_{\ens[a]}^{-1} : \iota_{\ens[a]}(\Ens) \to \Ens$ is continuous, so $\iota_{\ens[a]}$ is a topological embedding.
-	\end{proof}
-	
-	\begin{coro}
-		If $\Ens$ is a finite-dimensional ensemble space with affine embedding $\iota_{\ens[a]} : \Ens \to V_{\ens[a]}$ where $\ens[a]$ is an internal point, then the restriction of $\iota_{\ens[a]}$ onto $I_{\Ens}$ is a topological embedding.
-	\end{coro}
-	
-	\begin{proof}
-		Given an open set $U \subseteq I_{\Ens}$, suppose $\ens[e] \in U$. Since $\ens[e] \in I_{\Ens}$, let $\Delta_{\ens[e]}$ be a full-dimensional simplex such that $\Delta_{\ens[e]} \subseteq U$ and $\ens[e] \in \Delta_{\ens[e]} \setminus B_{\Delta_{\ens[e]}}$. Because $\iota_{\ens[a]}$ preserves affine combinations and affine independence, $\iota_{\ens[a]}(\Delta_{\ens[e]})$ is a simplex in $V_{\ens[a]}$, and so $\iota_{\ens[a]}(\Delta_{\ens[e]} \setminus B_{\Delta_{\ens[e]}}) = \interior(\iota_{\ens[a]}(\Delta_{\ens[e]}))$ is open in $V_{\ens[a]}$. Consequently, $\iota_{\ens[a]}(U) = \bigcup_{\ens[e] \in U} \interior(\iota_{\ens[a]}(\Delta_{\ens[e]}))$ is open in $V_{\ens[a]}$, and $\iota_{\ens[a]}$ is an open map onto its image. Since the restriction $\iota_{\ens[a]} : I_{\Ens} \to V_{\ens[a]}$ is a continuous injection by \ref{pm-es-affineEmbeddingContFinDim}, it is a topological embedding.
-	\end{proof}
+\begin{prop}\label{pm-es-affineEmbeddingContFinDim}
+	Suppose $\Ens$ is a finite-dimensional ensemble space and $\iota_{\ens[a]} : \Ens \to V_{\Ens}$ is a vector embedding where $\ens[a] \in \Ens$ and $V_{\Ens}$ is a Hausdorff topological vector space. Then $\iota_{\ens[a]}$ is continuous. Moreover, if the topology of $\Ens$ is generated by the affine functionals, then $\iota_{\ens[a]}$ is a topological embedding.
+\end{prop}
+
+\begin{proof}
+	Because $V_{\Ens}$ is a finite-dimensional Hausdorff topological vector space, its topology is generated by a set of coordinate functionals corresponding to a basis. Let $L : V_{\Ens} \to \mathbb{R}$ be any such linear functional. Since $\iota_{\ens[a]}$ preserves affine combinations, $L \circ \iota_{\ens[a]} : \Ens \to \mathbb{R}$ is an affine functional. So by \ref{pm-es-affineFunctionalContinuous}, $L \circ \iota_{\ens[a]}$ is continuous. For every open subset $U \subseteq \mathbb{R}$, $\iota_{\ens[a]}^{-1}(L^{-1}(U)) = (L \circ \iota_{\ens[a]})^{-1}(U)$ is open in $\Ens$. Then since the topology on $V_{\Ens}$ is generated by the linear coordinate functionals, $\iota_{\ens[a]}$ is continuous.
+
+	Now suppose that the topology of $\Ens$ is generated by the affine functionals, and let $F : \Ens \to \mathbb{R}$ be an affine functional. Since $\iota_{\ens[a]} : \Ens \to \iota_{\ens[a]}(\Ens)$ is bijective and preserves affine combinations, $\iota_{\ens[a]}^{-1} : \iota_{\ens[a]}(\Ens) \to \Ens$ also preserves affine combinations. Therefore, $F \circ \iota_{\ens[a]}^{-1} : \iota_{\ens[a]}(\Ens) \to \mathbb{R}$ is an affine functional on a subset of a vector space. Since $\iota_{\ens[a]}(\Ens) \subseteq V_{\Ens}$ is a full-dimensional subset, $F \circ \iota_{\ens[a]}^{-1}$ extends to an affine functional on all of $V_{\Ens}$, hence $F \circ \iota_{\ens[a]}^{-1}$ is continuous as an affine map. Therefore, for every open subset $U \subseteq \mathbb{R}$, $\iota_{\ens[a]}(F^{-1}(U)) = (F \circ \iota_{\ens[a]}^{-1})^{-1}(U)$ is open. Since the topology on $\Ens$ is generated by the affine functionals, $\iota_{\ens[a]}^{-1} : \iota_{\ens[a]}(\Ens) \to \Ens$ is continuous, so $\iota_{\ens[a]}$ is a topological embedding.
+\end{proof}
+
+\begin{coro}
+	If $\Ens$ is a finite-dimensional ensemble space with vector embedding $\iota_{\ens[a]} : \Ens \to V_{\Ens}$ where $\ens[a] \in \Ens$ and $V_{\Ens}$ is a Hausdorff topological vector space, then the restriction of $\iota_{\ens[a]}$ onto $I_{\Ens}$ is a topological embedding.
+\end{coro}
+
+\begin{proof}
+	Given an open set $U \subseteq I_{\Ens}$, suppose $\ens[e] \in U$. Since $\ens[e] \in I_{\Ens}$, let $\Delta_{\ens[e]}$ be a full-dimensional simplex such that $\Delta_{\ens[e]} \subseteq U$ and $\ens[e] \in \Delta_{\ens[e]} \setminus B_{\Delta_{\ens[e]}}$. Because $\iota_{\ens[a]}$ preserves affine combinations and affine independence, $\iota_{\ens[a]}(\Delta_{\ens[e]})$ is a simplex in $V_{\Ens}$, and so $\iota_{\ens[a]}(\Delta_{\ens[e]} \setminus B_{\Delta_{\ens[e]}}) = \interior(\iota_{\ens[a]}(\Delta_{\ens[e]}))$ is open in $V_{\Ens}$. Consequently, $\iota_{\ens[a]}(U) = \bigcup_{\ens[e] \in U} \interior(\iota_{\ens[a]}(\Delta_{\ens[e]}))$ is open in $V_{\Ens}$, and $\iota_{\ens[a]}$ is an open map onto its image. Since the restriction $\iota_{\ens[a]} : I_{\Ens} \to V_{\Ens}$ is a continuous injection by \ref{pm-es-affineEmbeddingContFinDim}, it is a topological embedding.
+\end{proof}
 \end{mathSection}
 
 
@@ -5126,45 +5397,6 @@ Since probability distributions affinely span $A$, any affine map fixing every p
 \ifdraft
 
 \openproblembreak
-
-\openproblem{Affine and linear extensions of ensemble spaces}{pm-es-affineLinearExtensions}{Ensemble spaces}{Convex spaces, Affine spaces, Topological vector spaces}{}
-{We should revise the construction of the vector space associated with an ensemble space so that it does not require an internal point. Cancellativity already guarantees that an ensemble space embeds algebraically into a vector space, but the abstract quotient construction does not directly explain what its elements represent physically. We would like an explicit construction that distinguishes the affine extension of the ensemble space, the vector space of differences, and the linear extension. In the classical case, these would correspond respectively to mass-one signed measures, mass-zero signed measures, and signed measures of arbitrary mass, restricted to the spaces generated by the admissible ensembles.}
-
-The current construction represents vectors as scaled differences from a common internal ensemble. This requirement can fail in infinite-dimensional spaces, where there may be no internal points. One possible modification is to allow differences between arbitrary pairs of ensembles. Represent a difference by $r(\ens[b]-\ens[c])$ with $r\geq0$, absorbing negative coefficients by reversing the endpoints. For $r+s>0$, define
-\[
-r(\ens[b]-\ens[c])\sim s(\ens[d]-\ens[e])
-\quad\Longleftrightarrow\quad
-\frac{r}{r+s}\ens[b]+\frac{s}{r+s}\ens[e]
-=
-\frac{s}{r+s}\ens[d]+\frac{r}{r+s}\ens[c].
-\]
-All zero-coefficient differences should belong to the same class. Addition would be given by
-\[
-\begin{aligned}
-	&[r(\ens[b]-\ens[c])]+[s(\ens[d]-\ens[e])]\\
-	&\qquad=
-	\left[(r+s)\left(
-	\left(\frac{r}{r+s}\ens[b]+\frac{s}{r+s}\ens[d]\right)
-	-
-	\left(\frac{r}{r+s}\ens[c]+\frac{s}{r+s}\ens[e]\right)
-	\right)\right].
-\end{aligned}
-\]
-When $r=s=0$, the sum is defined to be zero. Multiplication by a positive scalar rescales the coefficient, multiplication by a negative scalar also reverses the endpoints, and multiplication by zero gives the zero class. All mixtures appearing in these definitions are convex combinations and therefore always exist. We should verify directly from the convex axioms and cancellativity that the relation is an equivalence relation and that the operations are well-defined and form a vector space $V$.
-
-Once $V$ is constructed, any ensemble $\ens[a]$ can be chosen as an origin for the embedding
-\[
-\iota_{\ens[a]}(\ens[b])=[1(\ens[b]-\ens[a])].
-\]
-Unlike the current construction, arbitrary vectors need not be representable by differences rooted at $\ens[a]$. The choice of origin identifies points with displacements, but should not affect the space of differences itself.
-
-The larger linear extension can then be constructed as $W=V\oplus\mathbb{R}$, with ensembles embedded by
-\[
-j_{\ens[a]}(\ens[b])=(\iota_{\ens[a]}(\ens[b]),1).
-\]
-The functional $m(v,t)=t$ records the total mass. The mass-zero subspace is identified with $V$, while the mass-one hyperplane is the affine extension. The latter contains all finite formal affine combinations of ensembles, including points outside $\Ens$, whereas $W$ contains arbitrary finite formal linear combinations. Here ``formal'' means that the combinations respect the existing mixture relations, without requiring their results to be ensembles. Choosing an origin gives coordinates; it should not change either extension up to the corresponding structure-preserving identification.
-
-This construction would add no algebraic directions beyond those generated by differences between ensembles. It would not, however, imply that every vector can be shrunk into $\Ens$ from a fixed boundary origin. Nor would it establish a compatible topology. The remaining questions are how to incorporate these constructions and terminology into the chapter, whether the affine and linear extensions admit compatible Hausdorff topologies preserving the ensemble topology, and under what conditions the linear extension can be made locally convex. These algebraic extensions should be distinguished from any subsequent topological completion.
 
 \openproblem{Mixing entropy as the square of a distance}{pm-es-mixingEntropyDistance}{Ensemble spaces}{Convex spaces, Entropy, Metric spaces}{}
 {We should understand whether there are additional physical requirements that make the mixing entropy the square of a distance function. This is the case for the classical and quantum Jensen--Shannon divergences, but does not follow from the current ensemble axioms.}
