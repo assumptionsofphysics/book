@@ -4970,6 +4970,115 @@ In the classical cases, random variables essentially recover the standard notion
 \end{remark}
 \end{mathSection}
 
+\subsection{Quantum probability maps and random variables}
+
+In the quantum case, probability maps recover positive operator-valued measures (POVMs), while random variables recover projection-valued measures (PVMs). Both assign an operator to each event, with the probability given by the expectation of that operator. For a random variable, each event is represented by a projector, and disjoint events have orthogonal ranges.
+
+Here we take $\Ens$ to consist of all density operators with finite von Neumann entropy on a separable Hilbert space $\mathcal H$, and write $\mathcal B(\mathcal H)$ for the bounded operators on that space. As in the classical case, compatibility with mixing is sufficient to recover the entropy bound.
+
+\begin{mathSection}
+\begin{prop}\label{pm-es-quantumProbabilityMaps}
+	On a quantum ensemble space, a map $F:\Ens\to\mathcal P(\Omega,\Sigma)$ is a probability map if and only if it is affine.
+\end{prop}
+
+\begin{proof}
+	A probability map is affine by definition. Conversely, suppose $F$ is affine. For every event $B\in\Sigma$, the function $\rho\mapsto p_F(B\mid\rho)$ is affine and takes values in $[0,1]$. On finite-rank density operators, scaling by the trace gives a positive linear functional on positive finite-rank operators. It extends linearly to self-adjoint finite-rank operators, with absolute value bounded by their trace norm. Trace-norm continuity and the standard duality between trace-class operators and bounded operators therefore give a unique bounded operator $E_F(B)$ on $\mathcal H$ such that
+	\begin{equation}
+		p_F(B\mid\rho)=\tr\bigl(\rho E_F(B)\bigr)
+	\end{equation}
+	for every finite-rank density operator $\rho$. Testing pure states gives $0\leq E_F(B)\leq I$, where $I$ is the identity on $\mathcal H$.
+
+	The same formula holds for every $\rho\in\Ens$. To see this when $\rho$ has infinite rank, let $P_n$ be the orthogonal projector onto the span of its first $n$ eigenvectors with positive eigenvalues. The weight of this part is $t_n=\tr(P_n\rho)$, with $0<t_n<1$ and $t_n\to1$. Let $\rho_n=P_n\rho P_n/t_n$ be the normalized truncation and $\sigma_n=(\rho-P_n\rho P_n)/(1-t_n)$ the normalized remaining part. Both are density operators: $\rho_n$ has finite rank, and $\sigma_n$ has finite entropy because its eigenvalues are a normalized tail of the finite-entropy spectrum of $\rho$. Thus $\rho=t_n\rho_n+(1-t_n)\sigma_n$ is a mixture in $\Ens$. Since probabilities lie in $[0,1]$, affinity gives $p_F(B\mid\rho)=\lim_n p_F(B\mid\rho_n)$. Also $\rho_n\to\rho$ in trace norm, so the trace formula passes to the limit.
+
+	For any finite measurable partition $\{B_i\}_{i=1}^n$ of $\Omega$, normalization of the output probabilities gives $\sum_i E_F(B_i)=I$, again by testing pure states. These operators define a finite-outcome POVM. Apply the Holevo bound to this POVM and to the two input preparations $\rho,\sigma\in\Ens$, chosen with probabilities $\lambda$ and $\bar\lambda$. The bound says exactly that the increase in coefficient entropy of the outcome distributions is at most $S(\lambda\rho+\bar\lambda\sigma)-\lambda S(\rho)-\bar\lambda S(\sigma)$.\footnote{This is monotonicity of the Holevo quantity under a quantum-to-classical channel. See \href{https://arxiv.org/pdf/1106.3297}{Shirokov, \emph{Monotonicity of the Holevo quantity: a necessary condition for equality in terms of a channel and its applications}}, section 2, equation (9).} Therefore $F$ satisfies the entropy bound in \ref{pm-es-probabilityMap}.
+\end{proof}
+
+\begin{coro}\label{pm-es-quantumPOVMRepresentation}
+	Quantum probability maps correspond uniquely to normalized POVMs on the same Hilbert space. That is, for every probability map $F$ there is a unique positive operator-valued measure $E_F:\Sigma\to\mathcal B(\mathcal H)$, with $E_F(\Omega)=I$, such that
+	\begin{equation}
+		p_F(B\mid\rho)=\tr\bigl(\rho E_F(B)\bigr).
+	\end{equation}
+	Conversely, every normalized POVM defines a probability map by this formula. Countable additivity of $E_F$ is understood in the weak operator topology, and no standard Borel assumption on $(\Omega,\Sigma)$ is required.
+\end{coro}
+
+\begin{proof}
+	This is the standard POVM representation of affine probability assignments to quantum states.\footnote{For the affine-map formulation and its connection to POVMs, see \href{https://www.mdpi.com/1099-4300/22/11/1222}{Lee and Tsutsui, \emph{Uncertainty Relation for Errors Focusing on General POVM Measurements with an Example of Two-State Quantum Systems}}, section 2.} The preceding proof supplies the unique effects $E_F(B)$, where an effect is a bounded operator between zero and the identity. Normalization and countable additivity of the probability measures, tested on pure states, give normalization and weak operator countable additivity of $E_F$; the latter follows for all matrix elements by polarization. Conversely, the trace formula for a normalized POVM gives an affine map to probability measures, so \ref{pm-es-quantumProbabilityMaps} applies.
+\end{proof}
+
+\begin{coro}\label{pm-es-quantumEventFaces}
+	For a quantum probability map $F$, let $U_B=\ker(I-E_F(B))$. Then
+	\begin{equation}
+		\evface_F(B)=\{\rho\in\Ens:\support(\rho)\subseteq U_B\}.
+	\end{equation}
+	Every event face is an $\ortho$-subspace. Moreover, $B$ is $F$-null if and only if $E_F(B)=0$, and $B$ is preparable if and only if $1$ is an eigenvalue of $E_F(B)$.
+\end{coro}
+
+\begin{proof}
+	Write a preparation as $\rho=\sum_j r_j|\psi_j\rangle\langle\psi_j|$, where the $r_j$ are its positive eigenvalues and the $\psi_j$ are corresponding orthonormal eigenvectors. The event has probability one exactly when
+	\begin{equation}
+		\tr\bigl(\rho(I-E_F(B))\bigr)
+		=\sum_j r_j\langle\psi_j,(I-E_F(B))\psi_j\rangle=0.
+	\end{equation}
+	Every term is non-negative. Since $I-E_F(B)$ is positive, the sum vanishes exactly when every $\psi_j$ belongs to $U_B$. Their closed linear span is $\support(\rho)$, proving the formula. The preparations supported in a closed Hilbert subspace form an $\ortho$-subspace, as established above.
+
+	An event is $F$-null exactly when its effect has zero expectation in every preparation. Pure states test all unit vectors of $\mathcal H$, so this is equivalent to $E_F(B)=0$. Finally, a nonzero $U_B$ contains a unit vector whose pure state makes $B$ practically certain, while $U_B=\{0\}$ supports no density operator. This proves the preparability characterization.
+\end{proof}
+
+\begin{remark}
+	In infinite dimensions, $\|E_F(B)\|=1$ does not suffice for preparability: the value one must be an eigenvalue. For example, on $\ell^2(\mathbb N)$ with orthonormal basis $\{e_n\}_{n\geq1}$, the effect $Ee_n=\frac{n}{n+1}e_n$ has norm one but no eigenvector with eigenvalue one. The binary POVM $\{E,I-E\}$ therefore has a non-null first event with an empty event face.
+\end{remark}
+\end{mathSection}
+
+For a general POVM, the preparations making an event practically certain and those making it practically impossible need not account for the whole Hilbert space. There may be an additional subspace on which the event has intermediate probabilities. Sharpness requires the two definite subspaces to be full orthogonal complements, which turns the effects into projectors.
+
+\begin{mathSection}
+\begin{prop}\label{pm-es-quantumRandomVariables}
+	For a probability map $F$ on a quantum ensemble space, the following statements are equivalent:
+	\begin{enumerate}
+		\item $F$ is a random variable
+		\item every effect $E_F(B)$ is an orthogonal projector
+		\item the representing POVM $E_F$ is a PVM.
+	\end{enumerate}
+	In that case, $[B]\mapsto E_F(B)$ identifies the quotient algebra of $F$ with the range of the PVM as sigma-complete Boolean algebras. The corresponding event face consists of the preparations supported in the range of $E_F(B)$.
+\end{prop}
+
+\begin{proof}
+	For (1) to (2), suppose $F$ is sharp and fix $B\in\Sigma$. Write $E=E_F(B)$ and $U=\ker(I-E)$. Every unit vector $\psi\in U^\ortho$ defines a pure preparation orthogonal to the whole event face, by \ref{pm-es-quantumEventFaces}. Sharpness therefore gives $\langle\psi,E\psi\rangle=0$. Since $E$ is positive, $E\psi=0$. Thus $E$ vanishes on $U^\ortho$ and is the identity on $U$, so it is the orthogonal projector onto $U$.
+
+	For (2) to (1), suppose every effect is a projector. For each event $B$, let $U$ be the range of $E_F(B)$. The complementary effect is $E_F(B^{\complement})=I-E_F(B)$, the projector onto $U^\ortho$. By \ref{pm-es-quantumEventFaces}, the two event faces consist of the preparations supported in $U$ and $U^\ortho$, respectively. They are full orthogonal complements, so \ref{pm-es-randomVariableEventFaces} gives sharpness. Statements (2) and (3) are equivalent by the definition of a PVM.
+
+	For a PVM, the event-face formula identifies each spectral projection with its corresponding $\ortho$-subspace of preparations. This correspondence preserves orthogonal complements, countable meets and countable joins, and distinct projectors give distinct faces because pure states test their ranges. Under this identification, the quotient-algebra embedding in \ref{pm-es-randomVariableEventFaces} is precisely $[B]\mapsto E_F(B)$. This proves the final statement.
+\end{proof}
+
+\begin{coro}\label{pm-es-quantumRandomVariableExtremality}
+	Every quantum random variable is an extreme point of the convex set of probability maps with the same outcome space. The converse does not hold in general.
+\end{coro}
+
+\begin{proof}
+	Suppose $F=\lambda G+\bar\lambda H$, where $G,H:\Ens\to\mathcal P(\Omega,\Sigma)$ are probability maps and $0<\lambda<1$. Uniqueness of the POVM representation gives $E_F(B)=\lambda E_G(B)+\bar\lambda E_H(B)$ for every event $B$. If $F$ is a random variable, $P=E_F(B)$ is a projector. On the range of $P$, the expectation of this convex combination is one, forcing both effects to have expectation one. On the kernel of $P$, both expectations must be zero. Positivity of the effects and their complements then makes both effects the identity on the range and zero on the kernel. Thus $E_G(B)=E_H(B)=P$ for every event, and $G=H=F$.
+
+	For the failure of the converse, take $\mathcal H=\mathbb C^2$ and $\Omega=\{0,1,2\}$ with all subsets measurable. Define the POVM by its singleton effects
+	\begin{equation}
+		E_0=\frac13\begin{pmatrix}2&0\\0&0\end{pmatrix},\qquad
+		E_1=\frac16\begin{pmatrix}1&-\sqrt3\\-\sqrt3&3\end{pmatrix},\qquad
+		E_2=\frac16\begin{pmatrix}1&\sqrt3\\\sqrt3&3\end{pmatrix},
+	\end{equation}
+	and $E(B)=\sum_{j\in B}E_j$. Each effect is positive with eigenvalues $0$ and $2/3$, and their sum is $I$. They are linearly independent: in a linear relation, the lower diagonal and off-diagonal entries first force the coefficients of $E_1,E_2$ to vanish, and then the coefficient of $E_0$ vanishes. A rank-one POVM with linearly independent effects is extreme,\footnote{See \href{https://wordpress.qubit.it/wp-content/uploads/publications-dariano/extrpovm_JPA.pdf}{D'Ariano, Lo Presti and Perinotti, \emph{Classical randomness in quantum measurements}}, Corollary 5.} and the POVM correspondence preserves convex combinations. Its probability map is therefore extreme, but it is not sharp because its singleton effects are not projectors. This is the trine POVM.
+\end{proof}
+
+\begin{coro}\label{pm-es-quantumRandomVariableRepresentation}
+	Quantum random variables with real outcomes and the Borel sigma-algebra $\mathcal B(\mathbb R)$ correspond uniquely to self-adjoint operators on $\mathcal H$, possibly unbounded. If $A$ is the operator and $E_A$ its spectral measure, the correspondence is
+	\begin{equation}
+		p_F(B\mid\rho)=\tr\bigl(\rho E_A(B)\bigr),\qquad
+		A=\int_{\mathbb R}\omega\,dE_F(\omega).
+	\end{equation}
+\end{coro}
+
+\begin{proof}
+	This is the standard spectral theorem applied to \ref{pm-es-quantumRandomVariables}. Every self-adjoint operator has a unique spectral PVM on the real Borel sets. Conversely, spectral integration of the identity function against a normalized PVM defines a self-adjoint operator with that spectral measure.\footnote{See \href{https://www.math.uni-leipzig.de/~wirth/notes_mp_2425.pdf}{Wirth, \emph{Mathematical Physics I and II}}, section 4.5, in particular Theorem 4.5.13.} The unique correspondence between probability maps and POVMs then gives the stated correspondence.
+\end{proof}
+\end{mathSection}
+
 \section{Finite-dimensional ensemble spaces and subspaces}
 
 The theory of finite-dimensional ensemble spaces and subspaces is considerably simpler than the general one. In this section we collect a set of results that are valid in finite dimensions, but do not generalize to infinite dimensions.
