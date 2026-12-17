@@ -8,6 +8,7 @@
 \newcommand\mix{\mathrm{mix}}
 \newcommand\component{\mathrm{comp}}
 \newcommand\face{\mathrm{face}}
+\newcommand\evface{\mathrm{evface}}
 \newcommand\cospan{\mathrm{cospan}}
 \newcommand\dist{\mathrm{dist}}
 \newcommand\hull{\mathrm{hull}}
@@ -955,7 +956,7 @@ Note that, since a continuous classical ensemble space has no extreme points, we
 	In quantum mechanics, every density operator is the mixture of its eigenstates. If the density operator does not correspond to a pure state, it will have at least two eigenstates. Every mixed state, then, is a mixture of two orthogonal ensembles. Since orthogonal ensembles cannot have a common component, every decomposable ensemble is separately decomposable.
 \end{proof}
 
-\begin{prop}
+\begin{prop}\label{pm-es-monodecomposableMixtures}
 	Given an ensemble space $\Ens$, $\Ens$ is monodecomposable if and only if mixtures preserve separateness in $\Ens$.
 \end{prop}
 
@@ -1125,6 +1126,244 @@ We close this subsection by showing a useful relationship between convexity and 
 \begin{proof}
 	Let $A=\{\ens_1,\dots,\ens_n\}\subseteq\Ens$ such that $P = \hull(A)$. Let $\Delta_{n-1}=\left\{(p_1,\dots,p_n)\in[0,1]^n \,\middle|\, \sum_{i=1}^n p_i=1\right\}$ be the standard probability simplex. Define $\phi:\Delta_{n-1}\to\Ens$ by $\phi(p_1,\dots,p_n)=\sum_{i=1}^n p_i\ens_i$. By the continuity of mixing and the recursive definition of finite mixtures, $\phi$ is continuous. Since $\Delta_{n-1}$ is compact and the continuous image of a compact set is compact, $\phi(\Delta_{n-1})$ is compact. But $\phi(\Delta_{n-1})=\hull(A)=P$, therefore $P$ is compact.
 \end{proof}
+\end{mathSection}
+
+\subsection{Componential subsets and faces}\label{pm-es-componentialSubsetsFaces}
+
+Convex sets contains all the ensembles that can be prepared by mixing its elements. We can require the opposite property: a set that contains all the components of all its elements. We call these sets componential. If we require a set to contain all the mixtures and components of its element, we recover the notion of a face, a standard notion in convex geometry.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}
+		\coordinate (center) at (1.5,1.2);
+		\def\angle{90}
+		\def\radius{1.5}
+		\coordinate (t) at ($(center)+\radius*({cos(0+\angle)},{sin(0+\angle)})$);
+		\coordinate (l) at ($(center)+\radius*({cos(120+\angle)},{sin(120+\angle)})$);
+		\coordinate (r) at ($(center)+\radius*({cos(240+\angle)},{sin(240+\angle)})$);
+		\coordinate (a) at ($(t)!0.5!(l)$);
+		\coordinate (b) at ($(t)!0.5!(r)$);
+		\coordinate (e) at ($(a)!0.5!(b)$);
+
+		\draw[fill=ensembleFill, thick] (t) -- (l) -- (r) -- cycle;
+		\draw[very thick] (l) -- (t) -- (r);
+		\draw (a) -- (b);
+		\filldraw [black] (a) circle (1pt) node[left] {$\ens[a]$};
+		\filldraw [black] (b) circle (1pt) node[right] {$\ens[b]$};
+		\filldraw [black] (e) circle (1pt) node[below] {$\ens$};
+		\node at (2,2.5) {$A$};
+
+		\coordinate (center) at (5,1.5);
+		\def\radius{1.25}
+		\coordinate (a) at ($(center)+\radius*({cos(180)},{sin(180)})$);
+		\coordinate (b) at ($(center)+\radius*({cos(0)},{sin(0)})$);
+		\draw [fill=ensembleFill, very thick] (center) circle (\radius);
+		\draw (a) -- (b);
+		\filldraw [black] (a) circle (1pt) node[left] {$\ens[a]$};
+		\filldraw [black] (b) circle (1pt) node[right] {$\ens[b]$};
+		\filldraw [black] (center) circle (1pt) node[below] {$\ens$};
+		\node at (6.2,2.5) {$A$};
+	\end{tikzpicture}
+	\caption{Examples of componential sets that are not convex. On the left, $A$ consists of the two sloping sides of the triangle; on the right, it is the boundary of the disk. In both cases, $\ens[a],\ens[b]\in A$ while their equal mixture $\ens\notin A$.}\label{pm-es-fig-componentialNotConvex}
+\end{figure}
+
+\begin{mathSection}
+	\begin{defn}\label{pm-es-componentialSet}
+		Let $\Ens$ be an ensemble space. We say $A \subseteq \Ens$ is \textbf{componential} if it contains all components of its elements. That is, if $\ens \in A$ and $\ens = p\ens[a] + \bar{p}\ens[b]$ for some $p \in (0,1)$ and $\ens[a], \ens[b] \in \Ens$, then $\ens[a], \ens[b] \in A$.
+	\end{defn}
+
+	\begin{defn}
+		Let $A \subseteq \Ens$ be a subset of an ensemble space. The \textbf{componential closure} of $A$, noted $\component(A)$, is the set of all components of elements of $A$. That is, $\component(A) = \{ \ens[a] \in \Ens \mid \exists\, \ens \in A,\, \ens[b] \in \Ens,\, p \in (0,1] \text{ s.t. } \ens = p\ens[a] + \bar{p}\ens[b] \}$.
+	\end{defn}
+	\begin{prop}\label{pm-es-componentialClosureProp}
+		The componential closure $\component$ is a closure operator. That is:
+		\begin{enumerate}
+			\item \textbf{extensive}: $A \subseteq \component(A)$
+			\item \textbf{increasing}: $A \subseteq B \implies \component(A) \subseteq \component(B)$
+			\item \textbf{idempotent}: $\component(\component(A)) = \component(A)$
+		\end{enumerate}
+	\end{prop}
+
+	\begin{proof}
+		1. Every element of $A$ is a component of itself by idempotence of mixing ($\ens = p\ens + \bar{p}\ens$). Therefore $A \subseteq \component(A)$.
+
+		2. Let $\ens[a] \in \component(A)$. Then there exists $\ens \in A$ such that $\ens = p\ens[a] + \bar{p}\ens[b]$. Since $A \subseteq B$, $\ens \in B$ and therefore $\ens[a] \in \component(B)$.
+
+		3. Let $\ens[c] \in \component(\component(A))$. Then there exists $\ens[a] \in \component(A)$ such that $\ens[a] = \lambda\ens[c] + \bar{\lambda}\ens[d]$ for some $\lambda \in (0,1]$ and $\ens[d] \in \Ens$. Since $\ens[a] \in \component(A)$, there exists $\ens \in A$ such that $\ens = p\ens[a] + \bar{p}\ens[b]$ for some $p \in (0,1]$ and $\ens[b] \in \Ens$. Substituting, $\ens = p\lambda\ens[c] + p\bar{\lambda}\ens[d] + \bar{p}\ens[b]$, which means $\ens[c]$ is a component of $\ens \in A$. Therefore $\ens[c] \in \component(A)$. This gives $\component(\component(A)) \subseteq \component(A)$, while the reverse inclusion follows from 1.
+	\end{proof}
+
+	\begin{coro}
+		A subset $A \subseteq \Ens$ is componential if and only if $A = \component(A)$.
+	\end{coro}
+
+	\begin{proof}
+		Let $A \subseteq \Ens$ be componential. By extensivity, $A \subseteq \component(A)$. By definition, every component of an element of $A$ is in $A$, therefore $\component(A) \subseteq A$. Thus $A = \component(A)$. Conversely, if $A = \component(A)$, then $A$ contains all components of its elements and is therefore componential.
+	\end{proof}
+
+	\begin{prop}
+		The set of all componential sets of $\Ens$, ordered by inclusion, is a topped $\bigcap$-structure and therefore a complete lattice.
+	\end{prop}
+
+	\begin{proof}
+		Since $\component$ is a closure operator, the set of all componential sets, ordered by inclusion, is a topped $\bigcap$-structure and therefore a complete lattice.
+	\end{proof}
+\end{mathSection}
+
+We can now combine the two requirements. A set that contains all mixtures of its elements and all their components is called a face, as in convex geometry. For example, a side of a triangle is a face: mixtures of points on the side stay on the side, and any component of a point on the side must also be on the side. We can therefore define a facial hull, the smallest face containing a given set.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}
+		\coordinate (center) at (1.5,1.2);
+		\def\angle{90}
+		\def\radius{1.5}
+		\coordinate (t) at ($(center)+\radius*({cos(0+\angle)},{sin(0+\angle)})$);
+		\coordinate (a) at ($(center)+\radius*({cos(120+\angle)},{sin(120+\angle)})$);
+		\coordinate (b) at ($(center)+\radius*({cos(240+\angle)},{sin(240+\angle)})$);
+
+		\draw[fill=ensembleFill, thick] (t) -- (a) -- (b) -- cycle;
+		\draw[very thick] (a) -- (b);
+		\filldraw [black] (a) circle (1pt) node[below left] {$\ens[a]$};
+		\filldraw [black] (b) circle (1pt) node[below right] {$\ens[b]$};
+		\node at (1.5,0.7) {$A$};
+
+		\coordinate (center) at (5,1.5);
+		\def\radius{1.25}
+		\coordinate (a) at ($(center)+\radius*({cos(45)},{sin(45)})$);
+		\draw [fill=ensembleFill, thick] (center) circle (\radius);
+		\filldraw [black] (a) circle (1pt) node[above right] {$A = \{\ens[a]\}$};
+	\end{tikzpicture}
+	\caption{Examples of faces. On the left, $A$ is the side joining $\ens[a]$ and $\ens[b]$; on the right, it is the singleton $\{\ens[a]\}$. Both sets contain all mixtures of their elements and all their components.}\label{pm-es-fig-faces}
+\end{figure}
+
+\begin{mathSection}
+	\begin{defn}\label{pm-es-face}
+		Let $\Ens$ be an ensemble space. A \textbf{facial} set (or a \textbf{face}) is a convex componential set. That is, a subset $A \subseteq \Ens$ that is both convex and componential.
+	\end{defn}
+
+	\begin{defn}
+		Let $A \subseteq \Ens$ be a subset of an ensemble space. The \textbf{facial hull} of $A$, noted $\face(A)$, is the smallest facial set that contains $A$.
+	\end{defn}
+
+	\begin{prop}\label{pm-es-facialHullProp}
+		The facial hull $\face$ is a closure operator. That is:
+		\begin{enumerate}
+			\item \textbf{extensive}: $A \subseteq \face(A)$
+			\item \textbf{increasing}: $A \subseteq B \implies \face(A) \subseteq \face(B)$
+			\item \textbf{idempotent}: $\face(\face(A)) = \face(A)$
+		\end{enumerate}
+	\end{prop}
+
+	\begin{proof}
+		Since the intersection of facial sets is facial (intersections preserve both convexity and the componential property), the set of all facial sets containing $A$ is non-empty (as $\Ens$ is facial) and its intersection is the smallest facial set containing $A$. The three closure properties follow from the standard argument for intersection-defined closures.
+	\end{proof}
+
+	\begin{prop}
+		The set of all facial sets of $\Ens$, ordered by inclusion, is a topped $\bigcap$-structure and therefore a complete lattice.
+	\end{prop}
+
+	\begin{proof}
+		Since $\face$ is a closure operator, the set of all facial sets, ordered by inclusion, is a topped $\bigcap$-structure and therefore a complete lattice.
+	\end{proof}
+
+\end{mathSection}
+
+We can construct the facial hull by first taking all mixtures of a set and then all their components. The reason is that the componential closure of a convex set is convex, and therefore it is facial. However, the converse is not true: the convex closure of a componential set is not necessarily componential.
+
+\begin{mathSection}
+	\begin{prop}\label{pm-es-componentialClosureConvex}
+		The componential closure of a convex set is convex, and therefore facial.
+	\end{prop}
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}
+			%\draw [help lines] (0,0) grid (10,5);
+
+			\coordinate (a) at (-0.5,3);
+			\coordinate (b) at (4,2.5);
+			\coordinate (c) at (0.7,0);
+			\coordinate (dp) at (3,0);
+			\coordinate (d) at ($(b)!1.3!(dp)$);
+			\coordinate (e1) at ($(a)!0.4!(c)$);
+			\coordinate (e2) at ($(b)!0.4!(dp)$);
+			\coordinate (e3) at ($(e1)!0.6!(e2)$);
+			\coordinate (pab) at ($(a)!0.6!(b)$);
+			\coordinate (pcdp) at ($(c)!0.6!(dp)$);
+
+			% Oval around e1, e2, e3 to represent A
+			\draw[fill=ensembleFill, thick, rounded corners=10pt]
+			($(e1)+(-0.6,-0.5)$) -- ($(e1)+(-0.6,0.5)$) -- ($(e2)+(0.6,0.5)$) -- ($(e2)+(0.6,-0.5)$) -- cycle;
+			\node at ($(e2)+(0.8,0)$) {$A$};
+
+			\filldraw [black] (a) circle (1pt) node[above left] {$\ens[a]$};
+			\filldraw [black] (b) circle (1pt) node[above right] {$\ens[b]$};
+			\filldraw [black] (c) circle (1pt) node[below left] {$\ens[c]$};
+			\filldraw [black] (d) circle (1pt) node[below] {$\ens[d]$};
+			\filldraw [black] (dp) circle (1pt) node[below right] {$\ens[d']$};
+			\filldraw [black] (e1) circle (1pt) node[left] {$\ens_1$};
+			\filldraw [black] (e2) circle (1pt) node[right] {$\ens_2$};
+			\filldraw [black] (e3) circle (1pt) node[above right] {$\ens_3$};
+			\filldraw [black] (pab) circle (1pt) node[above] {$p\ens[a]+\bar{p}\ens[b]$};
+			\filldraw [black] (pcdp) circle (1pt) node[below] {$p\ens[c]+\bar{p}\ens[d']$};
+
+			\draw[thick] (a) -- (c);
+			\draw[thick] (b) -- (dp);
+			\draw[thick] (e1) -- (e2);
+			\draw[dashed] (pab) -- (pcdp);
+			\draw[dotted] (b) -- (d);
+		\end{tikzpicture}
+	\end{figure}
+
+	\begin{proof}
+		Let $A \subseteq \Ens$ be convex and let $\ens[a], \ens[b] \in \component(A)$. Then there exist $\ens_1, \ens_2 \in A$ such that $\ens_1 = \lambda_1 \ens[a] + \bar{\lambda}_1 \ens[c]$ and $\ens_2 = \lambda_2 \ens[b] + \bar{\lambda}_2 \ens[d]$ for some $\lambda_1, \lambda_2 \in (0,1]$ and $\ens[c], \ens[d] \in \Ens$.
+
+		Without loss of generality, suppose $\lambda_1 \leq \lambda_2$. If $\lambda_1=1$, then $\lambda_2=1$ and both $\ens[a],\ens[b]$ belong to $A$, so their mixtures belong to $A \subseteq \component(A)$. Otherwise, $\lambda_1<1$. Since $\ens[b]$ is a component of $\ens_2$ with coefficient $\lambda_2 \geq \lambda_1$, we can rewrite $\ens_2 = \lambda_1 \ens[b] + \bar{\lambda}_1 \ens[d']$ where $\ens[d'] = \frac{\lambda_2 - \lambda_1}{\bar{\lambda}_1} \ens[b] + \frac{\bar{\lambda}_2}{\bar{\lambda}_1} \ens[d]$ is a convex combination and therefore an element of $\Ens$.
+
+		Now let $p \in [0,1]$ and consider $\ens_3 = p \ens_1 + \bar{p} \ens_2 \in A$ by convexity. Expanding:
+		\begin{equation}
+			\begin{aligned}
+				\ens_3 &= p(\lambda_1 \ens[a] + \bar{\lambda}_1 \ens[c]) + \bar{p}(\lambda_1 \ens[b] + \bar{\lambda}_1 \ens[d']) \\
+				&= \lambda_1(p \ens[a] + \bar{p} \ens[b]) + \bar{\lambda}_1(p \ens[c] + \bar{p} \ens[d']).
+			\end{aligned}
+		\end{equation}
+		Therefore $p\ens[a] + \bar{p}\ens[b]$ is a component of $\ens_3 \in A$, which means $p\ens[a] + \bar{p}\ens[b] \in \component(A)$. Since $\component(A)$ is convex and componential (by idempotence), it is facial.
+	\end{proof}
+
+	\begin{coro}\label{pm-es-facialHullConstruction}
+		The facial hull of a set is the componential closure of its convex hull. That is, $\face(A) = \component(\hull(A))$.
+	\end{coro}
+
+	\begin{proof}
+		Since $\hull(A)$ is convex, $\component(\hull(A))$ is facial by \ref{pm-es-componentialClosureConvex}. Since $A \subseteq \hull(A) \subseteq \component(\hull(A))$, and $\face(A)$ is the smallest facial set containing $A$, we have $\face(A) \subseteq \component(\hull(A))$. Conversely, since $\face(A)$ is facial and contains $A$, it is convex and contains $A$, therefore $\hull(A) \subseteq \face(A)$. Since $\face(A)$ is componential and contains $\hull(A)$, we have $\component(\hull(A)) \subseteq \face(A)$. Therefore $\face(A) = \component(\hull(A))$.
+	\end{proof}
+
+	\begin{remark}
+		The convex hull of a componential set is not necessarily componential. For example, let $\Ens$ be a disk and let $A = \{\ens[a], \ens[b]\}$ be two distinct extreme points on the boundary. The set $A$ is componential (vacuously, since extreme points have no non-trivial components). However, $\hull(A)$ is the segment between them, which is not componential: any point $\ens[c]$ in the interior of the segment can be decomposed into components that lie outside the segment.
+
+		\begin{figure}[H]
+			\centering
+			\begin{tikzpicture}
+				\coordinate (center) at (2,1.5);
+				\def\radius{1.25}
+				\draw [fill=ensembleFill, thick] (center) circle (\radius);
+
+				\coordinate (a) at ($(center)+\radius*({cos(150)},{sin(150)})$);
+				\coordinate (b) at ($(center)+\radius*({cos(10)},{sin(10)})$);
+				\coordinate (c) at ($(a)!0.5!(b)$);
+				\coordinate (d) at ($(center)+\radius*({cos(69)},{sin(69)})$);
+				\coordinate (e) at ($(center)+\radius*({cos(238)},{sin(238)})$);
+
+				\filldraw [black] (a) circle (1pt) node[above left] {$\ens[a]$};
+				\filldraw [black] (b) circle (1pt) node[right] {$\ens[b]$};
+				\filldraw [black] (c) circle (1pt) node[below right] {$\ens[c]$};
+				\filldraw [black] (d) circle (1pt) node[above] {$\ens[d]$};
+				\filldraw [black] (e) circle (1pt) node[below] {$\ens[e]$};
+				\draw[thick] (a) -- (b);
+				\draw[dashed] (d) -- (e);
+			\end{tikzpicture}
+			\caption{The set $\{\ens[a], \ens[b]\}$ is componential, but its convex hull (the segment) is not: $\ens[c]$ is in the convex hull but can be decomposed into $\ens[d]$ and $\ens[e]$, which lie outside of the hull.}
+		\end{figure}
+	\end{remark}
 \end{mathSection}
 
 \subsection{Convex supremum}
@@ -2433,6 +2672,27 @@ Having defined the affine hull, we can now define the notion of algebraic interi
 
 These definitions map to standard definitions established in the literature. However, in infinite dimensions the relative algebraic interior may be empty even for well-behaved convex sets. Notions incorporating topological elements may therefore be more useful for some purposes.
 
+Lastly, we can relate affine sets to the faces defined in subsection \ref{pm-es-componentialSubsetsFaces}. While a face is defined without the notion of affine combination, it turns out that all faces are affine sets. In fact, for componential sets, convexity and affinity coincide.
+
+\begin{mathSection}
+
+	\begin{prop}\label{pm-es-facesAffine}
+		Every facial set is an affine set.
+	\end{prop}
+
+	\begin{proof}
+		Let $A \subseteq \Ens$ be facial and let $\ens[a], \ens[b] \in A$. Suppose $\ens = r\ens[a] + \bar{r}\ens[b]$ exists in $\Ens$ for some $r \in \mathbb{R}$ with $r + \bar{r} = 1$. If $r \in [0,1]$, then $\ens$ is a convex combination of $\ens[a]$ and $\ens[b]$, so $\ens \in A$ by convexity. If $r > 1$, then $\ens[a] = \frac{1}{r}\ens + \frac{-\bar{r}}{r}\ens[b]$, which means $\ens[a]$ is a convex combination of $\ens$ and $\ens[b]$ with $\frac{1}{r} \in (0,1)$. Therefore $\ens$ is a component of $\ens[a] \in A$, and since $A$ is componential, $\ens \in A$. If $r < 0$, then $\bar{r} > 1$ and $\ens[b] = \frac{1}{\bar{r}}\ens + \frac{-r}{\bar{r}}\ens[a]$, which means $\ens$ is a component of $\ens[b] \in A$, and therefore $\ens \in A$.
+	\end{proof}
+
+	\begin{coro}\label{pm-es-facialAffineComponential}
+		The notions of convex componential set and affine componential set coincide. That is, a set is facial if and only if it is both affine and componential.
+	\end{coro}
+
+	\begin{proof}
+		Every convex componential set is affine by \ref{pm-es-facesAffine}, and therefore an affine componential set. Conversely, every affine componential set is convex since affine sets are convex.
+	\end{proof}
+\end{mathSection}
+
 \subsection{Affine independence and basis}
 
 Having defined affine sets, we can define a notion of affine independence. Intuitively, for a set of linearly independent vectors, no vector can be expressed as a linear combination of the others. We, therefore, define an affinely independent set of ensembles as one in which no ensemble can be expressed as an affine combination of the others. We can then define a notion of affine basis as a set of ensembles whose affine hull is the whole space.
@@ -3680,9 +3940,7 @@ We now show that the fraction capacity recovers probability over measurements in
 
 \section{Statistical properties and quantities}
 
-In this section we begin the work to define the generalization of classical random variables and quantum observables. There are three main concepts we will want to have in the final theory: a statistical quantity is a real-valued quantity compatible with mixing (i.e. a continuous affine functional); a random variable is a continuous affine map to probability measures equipped with the total variation topology; a moment-continuous random variable is a random variable for which all moments are statistical quantities.
-
-For now, we concentrate on the statistical quantities, as they are foundational for the other two, and leave the rest for future work.
+In this section we specialize the notion of properties and quantities to those that are compatible with statistical mixing. We call these statistical properties, which, mathematically, are continuous affine maps from the ensemble space to a space of values that allows statistical mixing.
 
 \subsection{Properties and quantities}
 
@@ -4210,6 +4468,89 @@ Since orthogonality and separateness are irreflexive symmetric relations, they w
 \end{defn}
 \end{mathSection}
 
+First, we can characterize these subspaces in terms of properties we have previously defined. Every $\ortho$-subspace is closed and facial, while $\separate$-subspaces are componential but need not be convex or closed. Requiring all $\separate$-subspaces to be convex is equivalent to requiring mixtures to preserve separateness.
+
+\begin{mathSection}
+	\begin{prop}\label{pm-es-orthogonalSubspacesFacial}
+		Every $\ortho$-subspace is closed and facial.
+	\end{prop}
+
+	\begin{proof}
+		Let $X \subseteq \Ens$ be an $\ortho$-subspace, that is $X = (X^\ortho)^\ortho$.
+
+		To show that $X$ is componential, let $\ens \in X$ and $\ens = p\ens[a] + \bar{p}\ens[b]$ for some $p \in (0,1)$ and $\ens[a], \ens[b] \in \Ens$. Let $\ens[f] \in X^\ortho$. Since $\ens \in X = (X^\ortho)^\ortho$, we have $\ens \ortho \ens[f]$. Since mixtures preserve orthogonality and $\ens = p\ens[a] + \bar{p}\ens[b]$, we have $\ens[a] \ortho \ens[f]$ and $\ens[b] \ortho \ens[f]$. Since this holds for all $\ens[f] \in X^\ortho$, we have $\ens[a], \ens[b] \in (X^\ortho)^\ortho = X$. Therefore $X$ is componential.
+
+		To show that $X$ is convex, let $\ens[a], \ens[b] \in X$ and $p \in (0,1)$. The endpoint cases are immediate. Let $\ens[f] \in X^\ortho$. Since mixtures preserve orthogonality, $\ens[a] \ortho \ens[f]$ and $\ens[b] \ortho \ens[f]$ imply $p\ens[a] + \bar{p}\ens[b] \ortho \ens[f]$. Since this holds for all $\ens[f] \in X^\ortho$, we have $p\ens[a] + \bar{p}\ens[b] \in (X^\ortho)^\ortho = X$. Therefore $X$ is convex.
+
+		Since $X$ is both convex and componential, it is facial.
+
+		To show that $X$ is closed, note that
+		\begin{equation}
+			X=\bigcap_{\ens[f]\in X^\ortho}\left\{\ens\in\Ens\,\middle|\,MS(\ens,\ens[f])=I\left(\frac{1}{2},\frac{1}{2}\right)\right\}.
+		\end{equation}
+		Since $MS$ is continuous, each set in the intersection is closed. Therefore $X$ is closed.
+	\end{proof}
+
+	\begin{prop}\label{pm-es-separateSubspacesComponential}
+		Every $\separate$-subspace is componential.
+	\end{prop}
+
+	\begin{proof}
+		Let $X \subseteq \Ens$ be a $\separate$-subspace, that is $X = (X^\separate)^\separate$. Let $\ens \in X$ and $\ens = p\ens[a] + \bar{p}\ens[b]$ for some $p \in (0,1)$ and $\ens[a], \ens[b] \in \Ens$. Let $\ens[f] \in X^\separate$. Since $\ens \in X = (X^\separate)^\separate$, we have $\ens \separate \ens[f]$. Since separateness extends to all mixtures (\ref{pm-es-separateExtendsMixtures}) and $\ens = p\ens[a] + \bar{p}\ens[b]$, we have $\ens[a] \separate \ens[f]$ and $\ens[b] \separate \ens[f]$. Since this holds for all $\ens[f] \in X^\separate$, we have $\ens[a], \ens[b] \in (X^\separate)^\separate = X$. Therefore $X$ is componential.
+	\end{proof}
+
+	\begin{prop}\label{pm-es-separateSubspacesNotConvex}
+		A $\separate$-subspace need not be convex, and therefore need not be facial. It need not be topologically closed either.
+	\end{prop}
+
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}
+			\coordinate (center) at (2,1.5);
+			\def\radius{1.5}
+			\coordinate (a) at ($(center)+\radius*({cos(90)},{sin(90)})$);
+			\coordinate (b) at ($(center)+\radius*({cos(180)},{sin(180)})$);
+			\coordinate (c) at ($(center)+\radius*({cos(0)},{sin(0)})$);
+			\draw [fill=ensembleFill, thick] (center) circle (\radius);
+			\draw (b) -- (c);
+			\filldraw [black] (a) circle (1pt) node[above] {$\ens[a]$};
+			\filldraw [black] (b) circle (1pt) node[left] {$\ens[b]$};
+			\filldraw [black] (c) circle (1pt) node[right] {$\ens[c]$};
+			\filldraw [black] (center) circle (1pt) node[below] {$\ens$};
+			\node at (3.4,2.75) {$X$};
+		\end{tikzpicture}
+		\caption{A section of the Bloch ball. The $\separate$-subspace $X=\{\ens[a]\}^\separate$ contains every pure state except $\ens[a]$. The mixture $\ens=\frac{1}{2}\ens[b]+\frac{1}{2}\ens[c]$ lies outside $X$, and the omitted point $\ens[a]$ is a limit of points in $X$.}\label{pm-es-fig-separateSubspaceNotConvex}
+	\end{figure}
+
+	\begin{proof}
+		Let $\Ens$ be a qubit ensemble space (i.e. a Bloch ball). Let $\ens[a]$ be a pure state and consider $X=\{\ens[a]\}^\separate$. Since $X=(X^\separate)^\separate$, $X$ is a $\separate$-subspace. Every interior point has $\ens[a]$ as a component, while every other pure state is separate from $\ens[a]$. Therefore $X$ consists of the surface of the sphere without $\ens[a]$. Since each of these states is extreme, $X$ is componential.
+
+		As shown in Fig. \ref{pm-es-fig-separateSubspaceNotConvex}, let $\ens[b],\ens[c]\in X$ be two antipodal pure states. Their equal mixture $\ens=\frac{1}{2}\ens[b]+\frac{1}{2}\ens[c]$ is the center of the ball, which is not in $X$. Therefore $X$ is not convex, and hence not facial. Moreover, $\ens[a]$ is a limit of the other pure states but does not belong to $X$. Therefore $X$ is not closed either.
+	\end{proof}
+
+	\begin{coro}\label{pm-es-separateSubspacesFacial}
+		The $\separate$-subspaces are facial if and only if mixtures preserve separateness. That is, the following are equivalent:
+		\begin{enumerate}
+			\item $\Ens$ is monodecomposable
+			\item mixtures preserve separateness in $\Ens$
+			\item every $\separate$-subspace is convex
+			\item every $\separate$-subspace is facial
+		\end{enumerate}
+	\end{coro}
+
+	\begin{proof}
+		The equivalence of 1 and 2 was shown in \ref{pm-es-monodecomposableMixtures}.
+
+		$2 \implies 3$: Let $X = (X^\separate)^\separate$ be a $\separate$-subspace and let $\ens[a], \ens[b] \in X$ and $p \in [0,1]$. Let $\ens[f] \in X^\separate$. Then $\ens[a] \separate \ens[f]$ and $\ens[b] \separate \ens[f]$. Since mixtures preserve separateness, $p\ens[a] + \bar{p}\ens[b] \separate \ens[f]$. Since this holds for all $\ens[f] \in X^\separate$, we have $p\ens[a] + \bar{p}\ens[b] \in (X^\separate)^\separate = X$. Therefore $X$ is convex.
+
+		$3 \implies 4$: By \ref{pm-es-separateSubspacesComponential}, $\separate$-subspaces are always componential, so convexity implies they are facial.
+
+		$4 \implies 3$: Facial implies convex by definition.
+
+		$3 \implies 2$: Suppose every $\separate$-subspace is convex. Let $\ens \separate \ens[a]$ and $\ens \separate \ens[b]$, and let $p \in [0,1]$. Then $\ens[a], \ens[b] \in \{\ens\}^\separate$. Since $\{\ens\}^\separate = ((\{\ens\}^\separate)^\separate)^\separate$ is a $\separate$-subspace, it is convex by assumption, and therefore $p\ens[a] + \bar{p}\ens[b] \in \{\ens\}^\separate$. This means $\ens \separate p\ens[a] + \bar{p}\ens[b]$. Therefore mixtures preserve separateness.
+	\end{proof}
+\end{mathSection}
+
 Currently, we are using all possible sets instead of restricting ourselves to Borel sets, which should be the better strategy. To do that, we still need to check whether the separate/orthogonal closure of a Borel set is a Borel set.
 
 In the classical case, since both orthogonality and separateness coincide with disjoint support, a subspace consists of all the probability distributions whose support is within a given set $U$. Two sets $U$ and $V$ will correspond to the same subspace if they differ by a measure zero subset (i.e. $\mu(U\Delta V)=0$).
@@ -4360,9 +4701,7 @@ The fact that the lattice of separate subspaces is a Boolean algebra is actually
 			A \cap B = \emptyset \quad \Longrightarrow \quad A \subseteq B^{\separate}.
 		\end{equation}
 		
-		First, every $\separate$-subspace contains all components of its elements. Let $\ens[a] \in A$ and let $\ens[c]$ be a component of $\ens[a]$. Every ensemble in $A^{\separate}$ is separate from $\ens[a]$ and therefore from $\ens[c]$, since any common component with $\ens[c]$ would also be a common component with $\ens[a]$. Thus $\ens[c] \in (A^{\separate})^{\separate}=A$.
-		
-		Now let $A,B$ be two $\separate$-subspaces with $A \cap B = \emptyset$. If $\ens[a] \in A$ and $\ens[b] \in B$ had a common component $\ens[c]$, the previous argument would give $\ens[c] \in A \cap B$, a contradiction. Therefore $A \separate B$, which means $A \subseteq B^{\separate}$. The criterion is satisfied, so the lattice is Boolean.
+		By \ref{pm-es-separateSubspacesComponential}, both $A$ and $B$ are componential. Suppose $A \cap B = \emptyset$. If $\ens[a] \in A$ and $\ens[b] \in B$ had a common component $\ens[c]$, then $\ens[c] \in A \cap B$, a contradiction. Therefore $A \separate B$, which means $A \subseteq B^{\separate}$. The criterion is satisfied, so the lattice is Boolean.
 	\end{proof}
 \end{mathSection}
 
@@ -4589,6 +4928,495 @@ As orthogonal subspaces effectively define mutually exclusive events, we can inv
 \end{mathSection}
 
 There is still a lot of work that needs to be done to characterize these lattices and, in particular, understand when the $\ortho$-lattice properly characterizes a classical space.
+
+\section{Probability maps and random variables}\label{pm-es-randomVariables}
+
+In this section we introduce a general notion of random variables on ensemble spaces that recovers random variables in classical probability and PVMs in quantum mechanics. Probability maps map ensembles to classical probability measures while imposing basic consistency requirements. These recover stochastic maps in the classical case and POVMs in the quantum one. Random variables are a specialization that preserves, in a precise sense, mutual exclusivity. These recover standard random variables in the classical case and PVMs in the quantum one. These simple definitions create a nice, rich theory that recovers a lot of results with very few starting points, including the continuity of the maps in the total variation topology.
+
+Note that, in principle, probability spaces, with suitable adjustments, are ensemble spaces themselves. Therefore, in a larger theory, we could treat probability maps as a special case of maps between ensemble spaces. We also leave open the notion of expectation and the continuity of the moments of the probability distribution (i.e. moment-continuous probability maps and random variables). These will be addressed in the future.
+
+\subsection{Basic definitions}
+
+A probability map will be defined as a map from an ensemble space to a probability space. The ensembles can be understood as preparations while the probability distributions as the outcome of a measurement. The map will need to preserve mixing, as the mixture of the preparations will lead to the mixture of the outcome distributions. Moreover, since the output measures the input, the variability increase introduced by a mixture of preparations cannot be smaller than the variability increase on the outcome. Therefore there will be a bound that the entropy of the probability distributions will need to satisfy.
+
+In general, mutual exclusivity does not transfer exactly through a probability map. If you have an event $A$ and two preparations, one that consistently produces the event with probability one and the other with probability zero, the two preparations are mutually exclusive. In fact you can, consistently, use the measurement to tell the two cases apart. However, if you took all such preparations, you would not, in general, find a complete set of mutually exclusive preparations. For example, you could find a preparation that, in principle, is mutually exclusive with all the preparations that give probability one or zero for that event, but gives a probability that is, say, one half. A random variable is a sharp probability map, one that gives us a complete set of mutually exclusive preparations that either give probability one or probability zero.
+
+\begin{mathSection}
+\begin{defn}\label{pm-es-probabilityMap}
+	A \textbf{probability map} assigns probability distributions of outcomes to ensembles in a way compatible with statistical mixing and entropy. Formally, let $\Ens$ be an ensemble space, $(\Omega,\Sigma)$ a measurable space, and $\mathcal{P}(\Omega,\Sigma)$ the space of probability measures on $(\Omega,\Sigma)$. A probability map with outcomes in $\Omega$ is a map $F:\Ens\to\mathcal{P}(\Omega,\Sigma)$. We write $p_{F\mid\ens}=F(\ens)$ for the probability measure for $F$ given the preparation $\ens$ and $p_F(B\mid\ens)=F(\ens)(B)$ for the probability of an event $B\in\Sigma$ given $\ens$.
+
+	The map must satisfy the following properties, for every $\ens[a],\ens[b]\in\Ens$ and $\lambda\in[0,1]$:
+	\begin{itemize}
+		\item \textbf{Compatibility with mixing}: the mixture of the preparations gives the mixture of probability distributions. That is, $p_{F\mid\lambda\ens[a]+\bar\lambda\ens[b]}=\lambda p_{F\mid\ens[a]}+\bar\lambda p_{F\mid\ens[b]}$.
+		\item \textbf{Entropy bound}: during mixing, the entropy increase of the output distribution cannot be greater than the entropy increase of the ensemble preparation. That is, for every finite measurable partition $\{B_i\}_{i=1}^{n}$ of $\Omega$, let $p_i=p_F(B_i\mid\ens[a])$, $q_i=p_F(B_i\mid\ens[b])$ and $r_i=p_F(B_i\mid\lambda\ens[a]+\bar\lambda\ens[b])=\lambda p_i+\bar\lambda q_i$. Then $$I(r_1,\ldots,r_n)-\lambda I(p_1,\ldots,p_n)-\bar\lambda I(q_1,\ldots,q_n)\leq S(\lambda\ens[a]+\bar\lambda\ens[b])-\lambda S(\ens[a])-\bar\lambda S(\ens[b]),$$ where $I$ is the coefficient entropy, expressed in the same unit as $S$.
+	\end{itemize}
+\end{defn}
+
+\begin{justification}
+	A probability map describes the output of a quantity that is measured through a probability distribution. Therefore, for each ensemble, it should return a well-defined probability measure over the same space of possible outcomes. This justifies defining a probability map as a map from the ensemble space to a fixed probability space.
+
+	Under statistical mixing, the outputs of the measurement should mix as well. This justifies the affinity of the map.
+
+	Under statistical mixing, the entropy of the preparation and the entropy of the output distribution may increase. However, if the probability map describes a property of the distribution, and only the distribution, the variability increase of the output must be coming from the variability increase of the preparation, which means it cannot exceed it. It can, however, be less since the probability map may not be sensitive to all changes of preparation. Since the disjoint events of the probability map are assumed, under classical probability, mutually exclusive, the entropy increase over finitely many elements is described by the Shannon entropy of the coefficients. This justifies the entropy bound of the map.
+\end{justification}
+
+\begin{defn}\label{pm-es-practicalCertainty}
+	An event is \textbf{practically certain} for a preparation if it has probability one, and \textbf{practically impossible} if it has probability zero. That is, given a probability map $F$, an event $B\in\Sigma$ is practically certain for $\ens\in\Ens$ if $p_F(B\mid\ens)=1$, and practically impossible if $p_F(B\mid\ens)=0$.
+\end{defn}
+
+\begin{justification}
+	Probability zero does not, in general, mean that an event cannot occur. For example, a point chosen uniformly in an interval has probability zero of being any particular point, even though one of the points must be chosen. Likewise, probability one does not exclude every possible exception. The qualification ``practically'' distinguishes these probability statements from literal certainty and impossibility. Here it refers to exact probability one or zero, rather than a probability merely close to either value.
+\end{justification}
+
+\begin{coro}\label{pm-es-probabilityMapOrthogonality}
+	Preparations that make mutually exclusive events practically certain are mutually exclusive. Formally, let $\ens[a], \ens[b] \in \Ens$ be two ensembles and $A, B \in \Sigma$ be two disjoint events. If $p_F(A\mid\ens[a]) = 1$ and $p_F(B\mid\ens[b])=1$ then $\ens[a] \ortho \ens[b]$. Equivalently, if $p_F(A\mid\ens[a]) = 1$ and $p_F(A\mid\ens[b])=0$ then $\ens[a] \ortho \ens[b]$.
+\end{coro}
+
+\begin{proof}
+	Since $A\cap B=\emptyset$ and $p_F(B\mid\ens[b])=1$, we have $p_F(A\mid\ens[b])=0$. Together with $p_F(A\mid\ens[a])=1$, this means that the outcome distributions on the partition $\{A,A^{\complement}\}$ are $(1,0)$ and $(0,1)$. By affinity, their equal mixture has outcome distribution $(\frac12,\frac12)$. The entropy bound therefore gives $MS(\ens[a],\ens[b])\geq I(\frac12,\frac12)$. The upper variability bound gives the reverse inequality, so equality holds and $\ens[a]\ortho\ens[b]$.
+\end{proof}
+
+\begin{defn}\label{pm-es-randomVariable}
+	A \textbf{random variable} is a probability map that is \textbf{sharp}, meaning that a preparation mutually exclusive with all preparations making an event practically certain makes the event practically impossible. Formally, let $F:\Ens\to\mathcal{P}(\Omega,\Sigma)$ be a probability map. Then $F$ is a random variable if, given $\ens[a]\in\Ens$ and $B\in\Sigma$, the condition $\ens[a]\ortho\ens[b]$ for every $\ens[b]\in\Ens$ such that $p_F(B\mid\ens[b])=1$ implies $p_F(B\mid\ens[a])=0$.
+\end{defn}
+
+\begin{justification}
+	By \ref{pm-es-probabilityMapOrthogonality}, $p_F(A\mid\ens[a])=1$ already implies that $\ens[a]$ is orthogonal to every ensemble making the complementary event $B$ practically certain. Sharpness adds the reverse implication: being orthogonal to all such ensembles must make $A$ practically certain, or equivalently $B$ practically impossible. Thus the ensembles making $A$ practically certain form the full orthogonal complement of those making $B$ practically certain. This justifies the additional requirement in the definition.
+\end{justification}
+\end{mathSection}
+
+A very useful result is that the entropy bound forces the probability map to be continuous in total variation. That is, for small changes of the preparation, we have small changes of the probability distribution of outcomes. The reason is that the mixing entropy provides a uniform bound on the difference in probability that goes to zero when the preparations converge. Intuitively, this should not be surprising because the mixing entropy for classical probability distributions generates exactly the total variation topology.
+
+\begin{mathSection}
+\begin{prop}\label{pm-es-probabilityMapEventContinuity}
+	Every probability map is continuous when the space of probability measures is equipped with the total variation topology. In particular, for every event $B\in\Sigma$, the probability $p_F(B\mid\ens)$ is a continuous function of the preparation $\ens$. With the entropy expressed in bits, we have
+	\begin{equation}
+		\|p_{F\mid\ens[a]}-p_{F\mid\ens[b]}\|_{\mathrm{TV}}=\sup_{B\in\Sigma}|p_F(B\mid\ens[a])-p_F(B\mid\ens[b])|\leq\sqrt{2\ln 2\,MS(\ens[a],\ens[b])}.
+	\end{equation}
+\end{prop}
+
+\begin{proof}
+	Choose bits as the entropy unit and write $h(t)=I(t,1-t)$ for the binary coefficient entropy. For $t\in(0,1)$,
+	\begin{equation}
+		h''(t)=-\frac{1}{\ln 2\,t(1-t)}\leq-\frac{4}{\ln 2}.
+	\end{equation}
+	Thus $h(t)+\frac{2}{\ln 2}t^2$ is concave, including at the endpoints by continuity. Applying its concavity to an equal mixture gives
+	\begin{equation}
+		\frac{(p-q)^2}{2\ln 2}
+		\leq h\left(\frac{p+q}{2}\right)-\frac12 h(p)-\frac12 h(q).
+	\end{equation}
+	For any event $B$, set $p=p_F(B\mid\ens[a])$ and $q=p_F(B\mid\ens[b])$. The entropy bound on the partition $\{B,B^{\complement}\}$ bounds the right side by $MS(\ens[a],\ens[b])$. For $B=\emptyset$ or $B=\Omega$, the same inequality holds trivially. Taking the supremum over all events proves the total variation bound.
+
+	Since $MS$ is continuous and $MS(\ens,\ens)=0$, this bound implies continuity of $F$ in total variation. Each event probability is bounded in difference by the same total variation distance, and is therefore continuous as well.
+\end{proof}
+\end{mathSection}
+
+Consistently, the entropy and the moments for the probability distributions are not, in general, continuous under $F$. A stronger topology is needed in those cases and therefore a stronger condition for continuity.
+
+\subsection{Quotient algebras}
+
+Not all the events may be interesting for a particular probability map. For example, a real-valued random variable may only take values at specific points or intervals, like the energy for a hydrogen atom. Some events, then, are practically impossible with respect to a probability map if the probability for those events is zero under every preparation. Similarly, two events may be practically equivalent if they agree with probability one under every preparation.
+
+We can, then, consider the probability distribution over these equivalence classes of events to study more properly the structure of the probability map once these redundancies are taken out.
+
+\begin{mathSection}
+\begin{defn}\label{pm-es-nullEvent}
+	An event is \textbf{practically impossible with respect to $F$}, or \textbf{$F$-null}, if it is practically impossible for every preparation. That is, $B\in\Sigma$ is $F$-null if $p_F(B\mid\ens)=0$ for every $\ens\in\Ens$. The set of all $F$-null events is the \textbf{null ideal} of $F$, noted $\mathcal{N}_F$.
+\end{defn}
+
+\begin{defn}\label{pm-es-practicalEquivalence}
+	Two events are \textbf{practically equivalent with respect to $F$} if their symmetric difference is $F$-null. That is, given $A,B\in\Sigma$, we write $A\sim_F B$ if $A\triangle B=(A\setminus B)\cup(B\setminus A)$ belongs to $\mathcal{N}_F$.
+\end{defn}
+
+\begin{prop}\label{pm-es-nullIdealProperties}
+	The null ideal $\mathcal{N}_F$ is a proper sigma-ideal: it contains $\emptyset$, is closed under taking measurable subsets and countable unions, and does not contain $\Omega$. Practical equivalence is an equivalence relation.
+\end{prop}
+
+\begin{proof}
+	Normalization gives $\emptyset\in\mathcal{N}_F$ and $\Omega\notin\mathcal{N}_F$. Monotonicity of every output measure gives closure under measurable subsets, and countable subadditivity gives closure under countable unions.
+
+	Practical equivalence is reflexive because $A\triangle A=\emptyset$, and symmetric because $A\triangle B=B\triangle A$. For transitivity, use $A\triangle C\subseteq(A\triangle B)\cup(B\triangle C)$ and the properties of the null ideal.
+\end{proof}
+
+\begin{defn}\label{pm-es-quotientAlgebra}
+	An \textbf{event class} of a probability map $F$ is an equivalence class of events under practical equivalence. The class containing an event $B$ is noted $[B]$. The \textbf{quotient algebra} of $F$ is the set of all its event classes, noted $\Sigma/\mathcal{N}_F$.
+\end{defn}
+
+\begin{prop}\label{pm-es-quotientAlgebraProperties}
+	The quotient algebra of $F$ is a sigma-complete Boolean algebra. Its zero element is $[\emptyset]=\mathcal{N}_F$, its unit element is $[\Omega]$, and its complements, countable meets and countable joins are given by
+	\begin{equation}
+		[B]^{\complement}=[B^{\complement}],\qquad
+		\bigwedge_i[B_i]=\left[\bigcap_i B_i\right],\qquad
+		\bigvee_i[B_i]=\left[\bigcup_i B_i\right].
+	\end{equation}
+	The quotient map $B\mapsto[B]$ is a surjective sigma-homomorphism: it preserves complements, countable meets and countable joins, and therefore preserves order.
+
+	For every preparation $\ens$, the probability $p_F([B]\mid\ens)=p_F(B\mid\ens)$ is well defined and gives a countably additive probability measure on the quotient algebra.
+\end{prop}
+
+\begin{proof}
+	Taking complements leaves the symmetric difference unchanged. Also, the symmetric difference of two countable unions is contained in the union of the symmetric differences of the corresponding events. The properties of $\mathcal{N}_F$ therefore make these operations independent of the representatives. Countable intersections follow by taking complements. The Boolean identities are inherited from $\Sigma$. To check that the countable join is the least upper bound, note that $[A]\leq[B]$ precisely when $A\setminus B$ is $F$-null. Thus any common upper bound of the $[B_i]$ is also an upper bound of $[\bigcup_i B_i]$. Finally, $B\sim_F\emptyset$ precisely when $B\in\mathcal{N}_F$, which identifies the zero element. Every event class has a representative in $\Sigma$, so the quotient map is surjective. The displayed identities give the sigma-homomorphism property, and meet preservation gives order preservation.
+
+	For practical equivalence $A\sim_F B$, we have
+	\begin{equation}
+		|p_F(A\mid\ens)-p_F(B\mid\ens)|\leq p_F(A\triangle B\mid\ens)=0.
+	\end{equation}
+	Thus the probability is independent of the representative, and normalization is inherited from the output measure. For countable additivity, suppose $[B_i]\wedge[B_j]=[\emptyset]$ for $i\neq j$. Then every $B_i\cap B_j$, with $i\neq j$, is $F$-null. The events $C_i=B_i\setminus\bigcup_{j<i}B_j$ are pairwise disjoint and practically equivalent to the corresponding $B_i$. Countable additivity of the original measure, applied to the $C_i$, gives countable additivity on the quotient algebra.
+\end{proof}
+
+\begin{remark}
+	The zero element of the quotient algebra is an event class that can contain non-empty events. For example, take $\Omega=[0,1]$ with its Borel sigma-algebra and let $p_F(B\mid\ens)$ be the Lebesgue measure of $B$ for every preparation in an ensemble space. This constant map is a probability map: it preserves mixtures, and every output entropy gap is zero. Every singleton is $F$-null, while $\Omega$ has probability one. There is no contradiction because the null ideal is closed under countable unions, whereas the interval is an uncountable union of singletons. Thus this event class collects events practically impossible for every preparation, which need not be empty as subsets of $\Omega$.
+\end{remark}
+
+\end{mathSection}
+
+An interesting result is that the continuity of the event probability and second countability of the ensemble space allow us to find a measure that is zero only over all events that are practically impossible with respect to $F$. This gives us a common measure relative to which all output distributions are absolutely continuous, and connects the quotient algebra to the standard measure algebra construction.
+
+\begin{mathSection}
+\begin{prop}\label{pm-es-probabilityMapReferenceMeasure}
+	Every probability map admits a reference probability measure $\nu$ on $(\Omega,\Sigma)$ whose null events are exactly the $F$-null events. That is, $\nu(B)=0$ if and only if $p_F(B\mid\ens)=0$ for every preparation $\ens$. In particular, every output probability measure is absolutely continuous with respect to $\nu$.
+\end{prop}
+
+\begin{proof}
+	Since $\Ens$ is non-empty and second countable, choose a countable dense sequence $\{\ens_n\}_{n\geq1}$. Define
+	\begin{equation}
+		\nu(B)=\sum_{n=1}^{\infty}2^{-n}p_F(B\mid\ens_n).
+	\end{equation}
+	This is a probability measure: its coefficients are positive and sum to one, and countable additivity follows by interchanging non-negative sums.
+
+	Every $F$-null event is $\nu$-null. Conversely, if $\nu(B)=0$, every term of the sum vanishes, so $p_F(B\mid\ens_n)=0$ for every $n$. By \ref{pm-es-probabilityMapEventContinuity}, the function $\ens\mapsto p_F(B\mid\ens)$ is continuous. Its zero set is closed and contains the dense sequence, so it is the whole ensemble space. Thus $B$ is $F$-null. The absolute continuity of each output measure follows from this equivalence.
+\end{proof}
+
+\begin{remark}
+	The reference measure depends on the choice of preparations and coefficients, but its null events, and therefore the quotient algebra, do not. It need not be the output of a single preparation. Equipping the quotient algebra with the induced reference measure $[B]\mapsto\nu(B)$ gives the standard measure algebra of the probability space $(\Omega,\Sigma,\nu)$.\footnote{See \href{https://www1.essex.ac.uk/maths/people/fremlin/chap32.ro.pdf}{Fremlin, \emph{Measure Theory}, 321H--I}, for the standard quotient construction.}
+\end{remark}
+\end{mathSection}
+
+\subsection{Event faces}
+
+A way to study the relationship between the ensemble space and a probability map is by looking at the sets of preparations that make a particular event practically certain. These sets are called event faces because they are faces in the convex geometry sense. More than that, they are topologically closed, identify a closure system and therefore provide a complete lattice.
+
+\begin{mathSection}
+\begin{defn}\label{pm-es-eventFace}
+	Let $F:\Ens\to\mathcal{P}(\Omega,\Sigma)$ be a probability map and $B\in\Sigma$ an event. The \textbf{event face} associated with $B$, noted $\evface_F(B)$, is the set of preparations for which $B$ is practically certain. That is, $\evface_F(B)=\{\ens\in\Ens\mid p_F(B\mid\ens)=1\}$.
+\end{defn}
+
+\begin{defn}\label{pm-es-preparableEvent}
+	An event is \textbf{preparable with respect to $F$} if some preparation makes it practically certain. That is, $B\in\Sigma$ is preparable if $p_F(B\mid\ens)=1$ for some $\ens\in\Ens$, or equivalently if $\evface_F(B)\neq\emptyset$.
+\end{defn}
+
+\begin{prop}\label{pm-es-eventFaceProperties}
+	The event faces of a probability map have the following properties:
+	\begin{enumerate}
+		\item every event face is closed and facial
+		\item $\evface_F(\emptyset)=\emptyset$ and $\evface_F(\Omega)=\Ens$
+		\item $A\subseteq B$ implies $\evface_F(A)\subseteq\evface_F(B)$
+		\item for every countable family of events $\{B_i\}_{i\in J}$, $\evface_F(\bigcap_{i\in J}B_i)=\bigcap_{i\in J}\evface_F(B_i)$
+		\item $A\cap B=\emptyset$ implies $\evface_F(A)\ortho\evface_F(B)$
+		\item practically equivalent events have the same event face. Thus $\evface_F([B])=\evface_F(B)$ is a well-defined map from the quotient algebra of $F$ to its event faces.
+	\end{enumerate}
+\end{prop}
+
+\begin{proof}
+	For 1, let $\ens=p\ens[a]+\bar p\ens[b]$ with $p\in(0,1)$. By affinity,
+	\begin{equation}
+		p_F(B\mid\ens)=p\,p_F(B\mid\ens[a])+\bar p\,p_F(B\mid\ens[b]).
+	\end{equation}
+	Since both probabilities on the right are in $[0,1]$, the left side equals one if and only if both probabilities equal one. Thus $\evface_F(B)$ is convex and componential, and therefore facial. By \ref{pm-es-probabilityMapEventContinuity}, it is the inverse image of the closed set $\{1\}$ under a continuous function, and therefore closed.
+
+	For 2 and 3, use the normalization and monotonicity of each probability measure $p_{F\mid\ens}$.
+
+	For 4, an ensemble belongs to every $\evface_F(B_i)$ if and only if every $B_i^{\complement}$ has probability zero. By countable subadditivity, this is equivalent to their union having probability zero, or their complementary intersection having probability one. The empty family gives $\evface_F(\Omega)=\Ens$.
+
+	For 5, apply \ref{pm-es-probabilityMapOrthogonality} to every pair of ensembles from the two event faces.
+
+	For 6, practical equivalence gives $p_F(A\mid\ens)=p_F(B\mid\ens)$ for every preparation by \ref{pm-es-quotientAlgebraProperties}. These probabilities therefore equal one for the same preparations, so $\evface_F(A)=\evface_F(B)$. The event face depends only on the event class.
+\end{proof}
+
+\begin{prop}\label{pm-es-eventFaceLattice}
+	The set of all event faces of a probability map, ordered by inclusion, is a topped $\bigcap$-structure and therefore a complete lattice.
+\end{prop}
+
+\begin{proof}
+	The whole ensemble space is an event face. It remains to show that arbitrary intersections of event faces are event faces. Consider a non-empty family $\{\evface_F(B_i)\}_{i\in J}$. The complements $\Ens\setminus\evface_F(B_i)$ are open and cover their union. Since $\Ens$ is second countable, this open cover of an open subspace has a countable subcover. Thus there is a countable $J_0\subseteq J$ such that
+	\begin{equation}
+		\bigcap_{i\in J}\evface_F(B_i)
+		=\bigcap_{i\in J_0}\evface_F(B_i)
+		=\evface_F\left(\bigcap_{i\in J_0}B_i\right).
+	\end{equation}
+	The empty intersection is $\Ens$. Therefore the event faces form a topped $\bigcap$-structure, and hence a complete lattice.
+\end{proof}
+\end{mathSection}
+
+Random variables can now be characterized in multiple ways from the event lattice. They have the property that the event face of the complement of an event is the orthogonal complement of the face of that event. This shows how random variables preserve the notion of mutual exclusivity between the preparations and the outcomes. Moreover, the event face lattice is a Boolean complemented sublattice of the $\ortho$-lattice once practically indistinguishable events over the random variable are collapsed. Therefore, the lattice of the quotient algebra of $F$ embeds into the lattice of $\ortho$-subspaces as a complete Boolean algebra. That is, the lattice of statements over which the probability of a random variable is defined corresponds to the standard Boolean algebra of classical logic, where the complement is the negation.
+
+Note, however, that this chain of maps is not fully invertible. Going from the $\sigma$-algebra of events to the quotient algebra, in fact, loses information. Multiple $\sigma$-algebras can map to the same quotient algebras. Therefore, the structure of the random variable has more information than the corresponding Boolean algebra of orthogonal subspaces.
+
+\begin{mathSection}
+\begin{prop}\label{pm-es-randomVariableEventFaces}\label{pm-es-randomVariableCharacterization}
+	For a probability map $F$, the following statements are equivalent:
+	\begin{enumerate}
+		\item $F$ is a random variable
+		\item $\evface_F(B^{\complement})=\evface_F(B)^\ortho$ for every $B\in\Sigma$
+		\item the event faces form a Boolean sublattice of the lattice of $\ortho$-subspaces, with the same orthogonal complement, and every event that is not preparable is $F$-null
+		\item the map $[B]\mapsto\evface_F([B])$ embeds the quotient algebra of $F$ into the lattice of $\ortho$-subspaces as a complemented lattice.
+	\end{enumerate}
+	In that case, the lattice of event faces is a complete Boolean lattice and the embedding preserves countable meets and countable joins.
+\end{prop}
+
+\begin{proof}
+	For (1) to (2), \ref{pm-es-probabilityMapOrthogonality} gives $\evface_F(B^{\complement})\subseteq\evface_F(B)^\ortho$. Sharpness gives the reverse inclusion, since $p_F(B\mid\ens)=0$ is equivalent to $p_F(B^{\complement}\mid\ens)=1$.
+
+	For (2) to (3), applying the equality to both $B$ and $B^{\complement}$ gives
+	\begin{equation}
+		(\evface_F(B)^\ortho)^\ortho
+		=\evface_F(B^{\complement})^\ortho
+		=\evface_F(B).
+	\end{equation}
+	Therefore every event face is an $\ortho$-subspace. The event faces are closed under orthogonal complementation and arbitrary intersections, so their lattice joins are given by the orthogonal complement of the intersection of the orthogonal complements. In particular, for every countable family of events,
+	\begin{equation}
+		\bigvee_{i\in J}\evface_F(B_i)=\left(\bigcap_{i\in J}\evface_F(B_i)^\ortho\right)^\ortho=\evface_F\left(\bigcup_{i\in J}B_i\right).
+	\end{equation}
+	The map therefore preserves complements, countable meets and countable joins. The finite distributive identities follow from the corresponding identities for measurable events. Together with \ref{pm-es-eventFaceLattice}, this makes the lattice of event faces a complete Boolean lattice. If $B$ is not preparable, then $\evface_F(B)=\emptyset$, so 2 gives $\evface_F(B^{\complement})=\Ens$. Thus $p_F(B\mid\ens)=0$ for every preparation, and $B$ is $F$-null. This proves 3.
+
+	For (3) to (4), the map on event classes is well defined and preserves meets by \ref{pm-es-eventFaceProperties}. Suppose $\evface_F(A)=\evface_F(B)$. Then
+	\begin{equation}
+		\evface_F(A\setminus B)=\evface_F(A)\cap\evface_F(B^{\complement})
+		=\evface_F(B)\cap\evface_F(B^{\complement})
+		=\emptyset.
+	\end{equation}
+	Likewise, $\evface_F(B\setminus A)=\emptyset$. By 3, both differences are $F$-null, so $A\triangle B$ is $F$-null and $[A]=[B]$. Thus the map is injective. Since it preserves meets, it also reflects order and is an order isomorphism onto its image. By 3, this image is a Boolean sublattice with the same orthogonal complement. The isomorphism therefore preserves joins and complements, proving 4.
+
+	For (4) to (1), let $\ens$ be orthogonal to every preparation in $\evface_F(B)$. Preservation of complements gives $\ens\in\evface_F(B)^\ortho=\evface_F(B^{\complement})$. Thus $p_F(B\mid\ens)=0$, which is sharpness. The completeness and countable preservation assertions were established in (2) to (3).
+\end{proof}
+
+\begin{coro}\label{pm-es-randomVariableEventClassIsomorphism}
+	For a random variable $F$, the map $[B]\mapsto\evface_F([B])$ is an isomorphism of complete Boolean algebras from the quotient algebra of $F$ onto its lattice of event faces. In particular, it preserves arbitrary meets and joins.
+\end{coro}
+
+\begin{proof}
+	By \ref{pm-es-randomVariableEventFaces}, the map is a complemented lattice embedding. Every event face is the image of an event class, so the map is an order isomorphism onto the lattice of event faces. That lattice is a complete Boolean lattice. An order isomorphism transfers least upper bounds and greatest lower bounds in both directions, so the quotient algebra is complete as well, and the map preserves arbitrary meets and joins.
+\end{proof}
+
+\begin{remark}
+	The lattice of event faces need not be a sigma-algebra of subsets of $\Ens$, even for a random variable. Consider the classical binary ensemble space $\Ens=[0,1]$ with entropy $S(t)=I(t,1-t)$, outcome space $\{0,1\}$, all subsets measurable, and $p_F(\{1\}\mid t)=t$. This defines a probability map: the entropy bound is saturated for the partition into single outcomes, while for the trivial partition its left side is zero. The only distinct orthogonal ensembles are the endpoints, so $F$ is a random variable and its event faces are $\emptyset$, $\{0\}$, $\{1\}$ and $[0,1]$. The union $\{0\}\cup\{1\}$ is not an event face. Their lattice join is the whole interval. Likewise, the orthogonal complement of $\{0\}$ is $\{1\}$, while its set-theoretic complement is $(0,1]$.
+\end{remark}
+
+\begin{remark}
+	An event face need not be a $\separate$-subspace. Restrict the preceding example to $\Ens=[0,1)$, keeping the same entropy and probability map. The entropy bound still holds, and $\evface_F(\{0\})=\{0\}$. However, every ensemble has $0$ as a component: for $t<1$, choose $t<u<1$ and write $t=\frac{t}{u}u+(1-\frac{t}{u})0$. Thus no two ensembles are separate. The separate complement of $\{0\}$ is empty and its double separate complement is the whole space, so $\{0\}$ is not a $\separate$-subspace.
+\end{remark}
+\end{mathSection}
+
+\subsection{Classical probability maps and random variables}
+
+In the classical cases, probability maps recover stochastic maps. A stochastic map is an affine map between probability spaces, which can be understood as assigning an outcome probability distribution for each incoming ensemble, and taking the statistical average over the incoming distributions.
+
+\begin{mathSection}
+\begin{prop}\label{pm-es-classicalProbabilityMaps}
+	On classical ensemble spaces, probability maps and stochastic maps coincide. That is, let $\Ens$ be a discrete or continuous classical ensemble space over $(X, \Sigma_X,\mu)$, and let $(\Omega,\Sigma)$ be a measurable outcome space. A map $F:\Ens\to\mathcal P(\Omega,\Sigma)$ is a probability map if and only if there exists a stochastic map $f:\mathcal P(X,\Sigma_X) \to \mathcal P(\Omega,\Sigma)$ such that $F = f |_{\Ens}$.
+\end{prop}
+
+\begin{proof}
+	Recall that a classical stochastic map is an affine map between spaces of probability measures. See \href{https://www.mat.savba.sk/~jencova/pdf/commutative_publ.pdf}{Jen\v{c}ov\'a and Pulmannov\'a, \emph{Characterizations of Commutative POV Measures}}, section 2.
+
+	Suppose first that $F$ is a probability map. This is already a map from a subset of $\mathcal P(X,\Sigma_X)$ to $\mathcal P(\Omega,\Sigma)$. We need to show that it can be extended to the whole space. Every input probability measure has a Lebesgue decomposition $\nu=\rho\mu+\nu_{\mathrm s}$ into an absolutely continuous part with density $\rho$ and a singular part $\nu_{\mathrm s}$. Therefore we need to extend $F$ to
+	\begin{equation}
+		f(\nu)=T(\rho)+Z(\nu_{\mathrm s})
+	\end{equation}
+	where $T$ acts on all absolutely continuous distributions and $Z$ on all the singular ones.
+
+	For the singular part, we can simply choose a fixed $\lambda \in \mathcal P(\Omega,\Sigma)$ and set $Z(\nu_{\mathrm s}) = \nu_{\mathrm s}(X) \lambda$. For $T$, let $V$ be the real span of the finite-entropy input densities. For $g\in V$, each nonzero positive or negative part, after normalization, is again a finite-entropy density: $|g|$ is bounded by a finite sum of finite-entropy densities, and for $0\leq u\leq v$ we have $|u\log u|\leq|v\log v|+(\log e)v$. Affinity therefore gives a positive linear extension $T$ of $F$ to $V$, taking values in finite signed output measures. The total variation norm of $T(g)$ is at most $\|g\|_1$, since the positive and negative parts give positive output measures with the same respective masses. Since $\mu$ is sigma-finite, normalized indicators of sets of finite positive measure belong to $\Ens$. Thus $V$ is dense in $L^1(X,\mu)$, and completeness of the space of finite signed measures in total variation extends $T$ to a positive, mass-preserving linear map on $L^1(X,\mu)$.
+
+	Based on the previous definition, $f(\nu)$ is a probability measure because $T$ is positive and mass-preserving. The two parts of the Lebesgue decomposition depend linearly on the input measure, so $f$ is affine and hence a classical stochastic map. For $\nu \in \Ens$, the singular part vanishes and $T$ agrees with $F$. Thus $f|_{\Ens}=F$.
+
+	Conversely, suppose $f:\mathcal P(X,\Sigma_X)\to\mathcal P(\Omega,\Sigma)$ is a stochastic map and $F=f|_{\Ens}$. Affinity of $f$ gives compatibility with mixing. For every finite output partition, apply the classical data-processing inequality for relative entropy to each preparation relative to their mixture, and take the weighted sum with the mixing coefficients.\footnote{See \href{https://people.lids.mit.edu/yp/homepage/data/itbook-export.pdf}{Polyanskiy and Wu, \emph{Information Theory}}, Theorem 7.4.} On the finite-entropy preparations these weighted sums equal the entropy increases under mixing, giving exactly the entropy bound in \ref{pm-es-probabilityMap}. Therefore $F$ is a probability map.
+\end{proof}
+
+\begin{coro}\label{pm-es-classicalKernelRepresentation}
+	Every classical probability map has a representation
+	\begin{equation}
+		p_F(B\mid\rho)=\int_X k_F(B\mid x)\rho(x)\,d\mu(x),
+	\end{equation}
+	where each event function $k_F(B\mid\cdot):X\to[0,1]$ is measurable and unique almost everywhere. The event functions are normalized and countably additive almost everywhere, separately for each disjoint sequence. Conversely, any such family defines a probability map by this formula.
+
+	If $(\Omega,\Sigma)$ is standard Borel,\footnote{A standard Borel space is a measurable space isomorphic to a Borel subset of a complete separable metric space. Countable discrete spaces and Euclidean spaces with their Borel sets are standard Borel.} the functions can be chosen to form a Markov kernel, so $B\mapsto k_F(B\mid x)$ is a probability measure for every $x$. The kernel is unique outside a common $\mu$-null set.
+\end{coro}
+
+\begin{proof}
+	Apply the standard eventwise representation of a stochastic map to the restriction of $f$ in \ref{pm-es-classicalProbabilityMaps} to $\mu$-absolutely continuous inputs. The event functions are given by $L^1$--$L^\infty$ duality; their almost-everywhere identities are the weak Markov-kernel formulation.\footnote{See Jen\v{c}ov\'a and Pulmannov\'a, \emph{Characterizations of Commutative POV Measures}, section 2.1.} For standard Borel outcomes, the kernel representation theorem gives a Markov kernel.\footnote{See the same reference, Theorem 2.1.} A countable generating algebra and uniqueness of probability measures give uniqueness outside a common null set. Conversely, integrating the event functions gives an affine map on preparations, and classical data processing gives its entropy bound.
+\end{proof}
+
+\begin{coro}\label{pm-es-classicalEventFaces}
+	For a classical probability map $F$ with the representation in \ref{pm-es-classicalKernelRepresentation}, let $U_B=\{x\in X:k_F(B\mid x)=1\}$. Then
+	\begin{equation}
+		\evface_F(B)=\left\{\rho\in\Ens:\int_{U_B}\rho\,d\mu=1\right\}.
+	\end{equation}
+	Every event face is an $\ortho$-subspace. Moreover, $B$ is $F$-null if and only if $k_F(B\mid\cdot)=0$ almost everywhere, and $B$ is preparable if and only if $\mu(U_B)>0$.
+\end{coro}
+
+\begin{proof}
+	Since $0\leq k_F(B\mid x)\leq1$, its expectation is one exactly when the preparation is concentrated on $U_B$. This proves the event-face formula. Classical orthogonality is disjointness of the sets where the densities are positive, up to null sets. Since normalized indicators of all sets of finite positive measure are available, the orthogonal complement of this face consists exactly of the preparations concentrated on $X\setminus U_B$. Taking the complement again recovers the face, so it is an $\ortho$-subspace.
+
+	If an event function is positive on a set of positive measure, a normalized indicator on a subset of finite positive measure gives the event positive probability. This proves the null-event characterization. The same indicator construction on $U_B$ gives a preparation making $B$ practically certain precisely when $\mu(U_B)>0$.
+\end{proof}
+\end{mathSection}
+
+In the classical cases, random variables essentially recover the standard notion of random variables. The transition probabilities, in fact, effectively become either ones or zeros, building a correspondence between the events of the two spaces. If the final space is well-behaved (e.g. it is a complete separable metric space with its Borel sigma-algebra), then this correspondence can be turned into a measurable map $f : X \to \Omega$ between the sample spaces. This is the case, for example, if $\Omega = \mathbb{R}^n$ with the standard topology and Borel algebra.
+
+\begin{mathSection}
+\begin{prop}\label{pm-es-classicalRandomVariables}
+	For a probability map $F$ on a classical ensemble space, the following statements are equivalent:
+	\begin{enumerate}
+		\item $F$ is a random variable
+		\item for every event $B$, the function $k_F(B\mid\cdot)$ takes only the values zero and one almost everywhere
+		\item $F$ is an extreme point of the convex set of probability maps on $\Ens$ with the same outcome space $(\Omega,\Sigma)$.
+	\end{enumerate}
+\end{prop}
+
+\begin{proof}
+	For (1) to (2), suppose $F$ is sharp and fix an event $B\in\Sigma$. Suppose the measurable region $\{x\in X:0<k_F(B\mid x)<1\}$ has positive $\mu$-measure. Since $\mu$ is sigma-finite, choose a measurable subset $A\in\Sigma_X$ of this region with $0<\mu(A)<\infty$. Let $\rho=1_A/\mu(A)$, where $1_A$ is the indicator function of $A$. This density defines an ensemble in $\Ens$, with entropy $\log\mu(A)$.
+
+	By \ref{pm-es-classicalEventFaces}, every preparation in $\evface_F(B)$ is concentrated where $k_F(B\mid x)=1$, which is disjoint from $A$. Thus $\rho$ is orthogonal to the whole event face. However, $p_F(B\mid\rho)=\mu(A)^{-1}\int_A k_F(B\mid x)\,d\mu(x)>0$, whereas sharpness requires this probability to be zero. This is a contradiction.
+
+	For (2) to (1), fix an event $B\in\Sigma$. The identity $k_F(B^{\complement}\mid x)=1-k_F(B\mid x)$ makes the two event functions complementary indicators almost everywhere. By \ref{pm-es-classicalEventFaces}, $\evface_F(B^{\complement})=\evface_F(B)^\ortho$. Thus \ref{pm-es-randomVariableEventFaces} gives sharpness.
+
+	For (2) to (3), suppose $F=\lambda G+\bar\lambda H$, where $G,H:\Ens\to\mathcal P(\Omega,\Sigma)$ are probability maps and $0<\lambda<1$. For each event $B\in\Sigma$, uniqueness of event functions gives $k_F(B\mid\cdot)=\lambda k_G(B\mid\cdot)+\bar\lambda k_H(B\mid\cdot)$ almost everywhere. A convex combination of numbers in $[0,1]$ equals zero or one only when both numbers equal that value. Hence the event functions agree almost everywhere for each event, and $G=H=F$.
+
+	For (3) to (2), suppose $F$ is extreme but (2) fails for an event $B\in\Sigma$. Write $a(x)=k_F(B\mid x)$ for its event function, with $x\in X$. We will construct two distinct probability maps $F_+,F_-:\Ens\to\mathcal P(\Omega,\Sigma)$ whose average is $F$, contradicting extremality.
+
+	At each $x$, transfer probability $a(x)(1-a(x))$ from $B^{\complement}$ to $B$ in the first map, and in the opposite direction in the second. Keep the relative probabilities within each part unchanged. These transfers are possible because $a(x)(1-a(x))$ is no larger than either $a(x)$ or $1-a(x)$. Explicitly, for every event $C\in\Sigma$, the new event functions are
+	\begin{equation}
+		\begin{aligned}
+			k_+(C\mid x)&=(2-a(x))k_F(C\cap B\mid x)+(1-a(x))k_F(C\setminus B\mid x),\\
+			k_-(C\mid x)&=a(x)k_F(C\cap B\mid x)+(1+a(x))k_F(C\setminus B\mid x).
+		\end{aligned}
+	\end{equation}
+	The coefficients are non-negative, and the probability added to one part equals that removed from the other, so total probability remains one. Measurability and countable additivity are preserved. Thus \ref{pm-es-classicalKernelRepresentation} gives probability maps $F_+$ and $F_-$, with the event functions understood up to null sets.
+
+	The opposite transfers cancel in their average, giving $F=\frac12F_++\frac12F_-$. They differ on $B$ wherever $0<a(x)<1$. Since this region has positive $\mu$-measure, uniqueness of event functions gives $F_+\ne F_-$. This contradicts extremality.\footnote{For the standard Markov-kernel formulation of the extremality characterization, see Jen\v{c}ov\'a and Pulmannov\'a, \emph{Characterizations of Commutative POV Measures}, section 5.1.}
+\end{proof}
+
+\begin{coro}\label{pm-es-classicalRandomVariableRepresentation}
+	If $(\Omega,\Sigma)$ is standard Borel, a classical probability map $F$ is a random variable if and only if there is a measurable function $f:X\to\Omega$ such that
+	\begin{equation}
+		p_F(B\mid\rho)=\int_{f^{-1}(B)}\rho\,d\mu.
+	\end{equation}
+	The function $f$ is unique up to a $\mu$-null set, and the event face of $B$ is the set of preparations concentrated on $f^{-1}(B)$.
+
+	An event $B$ is $F$-null if and only if $\mu(f^{-1}(B))=0$, and
+	\begin{equation}
+		A\sim_F B\quad\Longleftrightarrow\quad
+		\mu\bigl(f^{-1}(A\triangle B)\bigr)=0.
+	\end{equation}
+	The pullback $B\mapsto f^{-1}(B)$ therefore induces an isomorphism of sigma-complete Boolean algebras from $\Sigma/\mathcal N_F$ onto $f^{-1}(\Sigma)$ modulo $\mu$-null sets.
+\end{coro}
+
+\begin{proof}
+	The existence and uniqueness of $f$ use a standard result: for standard Borel outcomes, a Markov kernel with zero-or-one event functions almost everywhere has the form $k_F(B\mid x)=1_{f^{-1}(B)}(x)$ almost everywhere, where $f:X\to\Omega$ is measurable and unique up to a $\mu$-null set.\footnote{See \href{https://www.mat.savba.sk/~jencova/pdf/commutative_publ.pdf}{Jen\v{c}ov\'a and Pulmannov\'a, \emph{Characterizations of Commutative POV Measures}}, section 5.1.} Here \ref{pm-es-classicalKernelRepresentation} supplies a Markov kernel, and \ref{pm-es-classicalRandomVariables} says that $F$ is a random variable exactly when its event functions are zero or one almost everywhere. Applying the standard result gives $f$; substituting its indicator event functions into the integral representation gives the stated formula for $p_F(B\mid\rho)$.
+
+	The event-face and null-event descriptions now follow from \ref{pm-es-classicalEventFaces} with $U_B=f^{-1}(B)$. Applying the null-event description to $A\triangle B$ gives practical equivalence. Finally, inverse images preserve the Boolean operations and countable unions and intersections. Two inverse-image sets agree modulo $\mu$-null sets exactly when the original events are practically equivalent, which gives the claimed quotient-algebra isomorphism.
+\end{proof}
+
+\begin{remark}
+	When $X$ and $\Omega$ are finite, the kernel is a stochastic matrix, with one probability distribution for each initial state. The probability map is a random variable exactly when each column has a single entry equal to one. In the continuous classical case, the integral representation replaces this argument; no point preparation or pure state is needed. Changing any of the event functions on a $\mu$-null set cannot affect a preparation.
+
+	The standard Borel assumption is sufficient for the kernel and measurable-function representation corollaries. The eventwise representation, the event-face characterizations and the equivalence with extremality hold for arbitrary measurable outcome spaces. Possible extensions of the two representation corollaries under weaker regularity assumptions are left open.
+\end{remark}
+\end{mathSection}
+
+\subsection{Quantum probability maps and random variables}
+
+In the quantum case, probability maps recover positive operator-valued measures (POVMs). In fact, every affine map between the space of density operators and the space of probability measures over a given set of outcomes is exactly representable by a POVM. As in the classical case, the entropy bound, which corresponds to the Holevo bound, is automatically satisfied by every affine map.
+
+\begin{mathSection}
+\begin{prop}\label{pm-es-quantumProbabilityMaps}
+	On quantum ensemble spaces, probability maps and POVMs coincide. That is, let $\Ens$ be a quantum ensemble space over $\mathcal{H}$, and let $(\Omega,\Sigma)$ be a measurable outcome space. A map $F:\Ens\to\mathcal P(\Omega,\Sigma)$ is a probability map if and only if there exists a unique positive operator-valued measure $E_F:\Sigma\to\mathcal B(\mathcal H)$, with $E_F(\Omega)=I$, such that
+	\begin{equation}
+		p_F(B\mid\rho)=\tr\bigl(\rho E_F(B)\bigr).
+	\end{equation}
+\end{prop}
+
+\begin{proof}
+	Suppose first that $F$ is a probability map. It is affine by definition. Fix an event $B\in\Sigma$. The standard representation of bounded affine event probabilities gives an effect $E_F(B)$, with $0\leq E_F(B)\leq I$, such that $p_F(B\mid\rho)=\tr(\rho E_F(B))$.\footnote{Holevo, \href{https://doi.org/10.1515/9783110642490}{\emph{Quantum Systems, Channels, Information: A Mathematical Introduction}}, second edition, 2019, Theorem 2.6 and the trace-class duality in section 11.1.} To apply it to our finite-entropy domain, first extend the event functional from finite-rank density operators by scaling with the trace and linearity. Its trace-norm bound gives the unique continuous extension to all trace-class operators, to which the duality applies.
+
+	This extension agrees with $F$ on every $\rho\in\Ens$. Indeed, if $\rho$ has infinite rank, let $\rho_n$ be its normalized first $n$ spectral terms, $\sigma_n$ its normalized remaining tail, and $t_n$ the total weight of those first $n$ terms. Then $\rho=t_n\rho_n+(1-t_n)\sigma_n$, with $t_n\to1$. Both components have finite entropy: $\rho_n$ has finite rank, while the entropy series of the normalized tail remains finite. Thus affinity and boundedness of probabilities give $p_F(B\mid\rho)=\lim_n p_F(B\mid\rho_n)$. Since $\rho_n\to\rho$ in trace norm, the trace formula passes to the limit.
+
+	Normalization and countable additivity of the output measures, tested on pure states and extended to all matrix elements by polarization, make $E_F$ a normalized POVM, with countable additivity in the weak operator topology.\footnote{See Holevo, Definition 11.29 and the Born rule (11.47); Corollary 2.8 gives the finite-dimensional representation.} Pure states also determine every effect uniquely, so the representing POVM is unique. No regularity assumption on the measurable outcome space is needed.
+
+	Conversely, suppose $F$ is given by the stated trace formula for a normalized POVM $E_F$. The trace is linear, so $F$ is affine. For every finite measurable output partition, its effects define a finite-outcome POVM. Apply relative-entropy contraction to each of two preparations relative to their mixture, and take the weighted sum.\footnote{Holevo, Theorem 7.6 and section 11.2 for the infinite-dimensional extension.} These weighted sums are the entropy increases under mixing, giving exactly the bound in \ref{pm-es-probabilityMap}. Thus $F$ is a probability map.
+
+	The construction of $E_F$ used only the affinity of $F$. Therefore every affine map from $\Ens$ to $\mathcal P(\Omega,\Sigma)$ is a probability map.
+\end{proof}
+
+\begin{coro}\label{pm-es-quantumEventFaces}
+	For a quantum probability map $F$, let $U_B=\ker(I-E_F(B))$. Then
+	\begin{equation}
+		\evface_F(B)=\{\rho\in\Ens:\support(\rho)\subseteq U_B\}.
+	\end{equation}
+	Every event face is an $\ortho$-subspace. Moreover, $B$ is $F$-null if and only if $E_F(B)=0$, and $B$ is preparable if and only if $1$ is an eigenvalue of $E_F(B)$.
+\end{coro}
+
+\begin{proof}
+	Write a preparation as $\rho=\sum_j r_j|\psi_j\rangle\langle\psi_j|$, where the $r_j$ are its positive eigenvalues and the $\psi_j$ are corresponding orthonormal eigenvectors. The event has probability one exactly when
+	\begin{equation}
+		\tr\bigl(\rho(I-E_F(B))\bigr)
+		=\sum_j r_j\langle\psi_j,(I-E_F(B))\psi_j\rangle=0.
+	\end{equation}
+	Every term is non-negative. Since $I-E_F(B)$ is positive, the sum vanishes exactly when every $\psi_j$ belongs to $U_B$. Their closed linear span is $\support(\rho)$, proving the formula. The preparations supported in a closed Hilbert subspace form an $\ortho$-subspace, as established above.
+
+	An event is $F$-null exactly when its effect has zero expectation in every preparation. Pure states test all unit vectors of $\mathcal H$, so this is equivalent to $E_F(B)=0$. Finally, a nonzero $U_B$ contains a unit vector whose pure state makes $B$ practically certain, while $U_B=\{0\}$ supports no density operator. This proves the preparability characterization.
+\end{proof}
+
+\begin{remark}
+	In infinite dimensions, $\|E_F(B)\|=1$ does not suffice for preparability: the value one must be an eigenvalue. For example, on $\ell^2(\mathbb N)$ with orthonormal basis $\{e_n\}_{n\geq1}$, the effect $Ee_n=\frac{n}{n+1}e_n$ has norm one but no eigenvector with eigenvalue one. The binary POVM $\{E,I-E\}$ therefore has a non-null first event with an empty event face.
+\end{remark}
+\end{mathSection}
+
+In the quantum case, random variables correspond to PVMs. Sharpness turns the effects of a POVM into projectors, thus recovering standard projective measurements. Moreover, if the outcome space is the real line, random variables become the standard quantum observables.
+
+\begin{mathSection}
+\begin{prop}\label{pm-es-quantumRandomVariables}
+	For a probability map $F$ on a quantum ensemble space, the following statements are equivalent:
+	\begin{enumerate}
+		\item $F$ is a random variable
+		\item every effect $E_F(B)$ is an orthogonal projector
+		\item the representing POVM $E_F$ is a PVM.
+	\end{enumerate}
+	In that case, $[B]\mapsto E_F(B)$ identifies the quotient algebra of $F$ with the range of the PVM as sigma-complete Boolean algebras. The corresponding event face consists of the preparations supported in the range of $E_F(B)$.
+\end{prop}
+
+\begin{proof}
+	For (1) to (2), suppose $F$ is sharp and fix $B\in\Sigma$. Write $E=E_F(B)$ and $U=\ker(I-E)$. Every unit vector $\psi\in U^\ortho$ defines a pure preparation orthogonal to the whole event face, by \ref{pm-es-quantumEventFaces}. Sharpness therefore gives $\langle\psi,E\psi\rangle=0$. Since $E$ is positive, $E\psi=0$. Thus $E$ vanishes on $U^\ortho$ and is the identity on $U$, so it is the orthogonal projector onto $U$.
+
+	For (2) to (1), suppose every effect is a projector. For each event $B$, let $U$ be the range of $E_F(B)$. The complementary effect is $E_F(B^{\complement})=I-E_F(B)$, the projector onto $U^\ortho$. By \ref{pm-es-quantumEventFaces}, the two event faces consist of the preparations supported in $U$ and $U^\ortho$, respectively. They are full orthogonal complements, so \ref{pm-es-randomVariableEventFaces} gives sharpness.
+
+	Statements (2) and (3) are equivalent by the definition of a PVM.
+
+	For a PVM, the event-face formula identifies each spectral projection with its corresponding $\ortho$-subspace of preparations. This correspondence preserves orthogonal complements, countable meets and countable joins, and distinct projectors give distinct faces because pure states test their ranges. Under this identification, the quotient-algebra embedding in \ref{pm-es-randomVariableEventFaces} is precisely $[B]\mapsto E_F(B)$. This proves the final statement.
+\end{proof}
+
+\begin{coro}\label{pm-es-quantumRandomVariableExtremality}
+	Every quantum random variable is an extreme point of the convex set of probability maps with the same outcome space. The converse does not hold in general.
+\end{coro}
+
+\begin{proof}
+	By \ref{pm-es-quantumRandomVariables}, random variables correspond to PVMs. Their extremality is Holevo's Theorem 2.19; its eventwise argument also applies to arbitrary measurable outcomes. Each projector is extreme in the operator interval $[0,I]$, so any convex decomposition of a PVM into two POVMs forces their effects to agree on every event. The affine correspondence in \ref{pm-es-quantumProbabilityMaps} transfers this conclusion to probability maps.
+
+	For the failure of the converse, Holevo's Example 2.27 is the qubit trine POVM, extreme by his Theorem 2.21. Its singleton effects have eigenvalues $0$ and $2/3$, so they are not projectors. Its probability map is therefore extreme but is not a random variable.
+\end{proof}
+
+\begin{coro}\label{pm-es-quantumRandomVariableRepresentation}
+	Quantum random variables with real outcomes and the Borel sigma-algebra $\mathcal B(\mathbb R)$ correspond uniquely to self-adjoint operators on $\mathcal H$, possibly unbounded. If $A$ is the operator and $E_A$ its spectral measure, the correspondence is
+	\begin{equation}
+		p_F(B\mid\rho)=\tr\bigl(\rho E_A(B)\bigr),\qquad
+		A=\int_{\mathbb R}\omega\,dE_F(\omega).
+	\end{equation}
+\end{coro}
+
+\begin{proof}
+	Combine \ref{pm-es-quantumRandomVariables} with the standard one-to-one correspondence between real spectral measures and self-adjoint operators, including unbounded ones, described by Holevo in section 12.1.1. His spectral integral (12.3) gives the operator associated with $E_F$.
+\end{proof}
+\end{mathSection}
 
 \section{Finite-dimensional ensemble spaces and subspaces}
 
@@ -5625,6 +6453,12 @@ Does imposing this special case for every triple, together with the ensemble axi
 
 The main question remains the physical justification. We would like a requirement expressed in terms of preparations or variability, rather than assuming a distance function or a Hilbert space representation from the outset. Even if such a requirement is found, the topology generated by the distance must still be distinguished from the given ensemble topology.
 
+\openproblem{Three-point entropy condition from generalized Holevo bound}{pm-es-HolevoBoundProblem}{Ensemble spaces}{Convex spaces, Affine spaces, Entropy}{}
+{The current, incomplete, axiom of entropy may be strengthened by taking ideas for the generalized Holevo bound one imposes on random variables. The challenge is to transform that into a property that does not depend on measurements.}
+
+\openproblem{Probability densities through pseudo-integral representations}{pm-es-pseudoIntegralRepresentation}{Ensemble spaces}{Probability, Measure theory}{}
+{Clarify how the standard pseudo-integral representation applies to classical probability maps. Let $\rho$ be the input density on $X$ with respect to $\mu$, and let $\rho_\nu$ be the density of $\nu=F(\rho)$ with respect to an output reference measure $\eta$ on $\Omega$. We want a precise formulation of $\rho_\nu(\omega)=\int_X\rho(x)\,df_\omega(x)$, using one family of positive measures $f_\omega$ on $X$, independent of $\rho$. State the exact hypotheses and almost-everywhere interpretation, including singular kernels such as Dirac measures. See \href{https://msp.org/pjm/1982/99-1/pjm-v99-n1-p11-s.pdf}{Sourour, \emph{Characterization and order properties of pseudo-integral operators}}, Corollary 3.4 and Remark 2.7.}
+
 \openproblem{Convex integrals of ensembles}{pm-es-ConvexIntegralProblem}{Ensemble spaces}{Convex spaces, Affine spaces, Measure theory}{}
 {In the context of ensemble spaces, we have defined infinite mixture combinations $\sum p_i \ens_i$ in terms of finite convex combinations that converge in the topology. It may be possible to define convex integrals $\int_{\Ens} \ens \, dp$ of a probability measures in terms of sequences of finite combinations that become dense at infinity.}
 
@@ -6057,262 +6891,9 @@ The second open problem is understanding whether the notion of orthogonality is 
 
 Therefore, we do not exclude the idea that there may be a physical requirement on the notion of orthogonality which may make this extension not work. For example, an effect can turn into a probability value of an experiment if and only if the outcomes are mutually exclusive. If they are not, we cannot have a clear association between the two subspaces and the two distinguishable outcome of an experiment. The question is whether we may still be able to talk about statistical quantities in these case. 
 
-Below we leave the definition of componentiality (i.e. the property of a set of ensembles to have all its components) and of faces (i.e. affine sets that are also componential) as these clearly play a role in a potential generalization. We also show a couple of attempts at this generalization and why they didn't work.
+The definitions of componential sets, faces and their closure operators are given in subsection \ref{pm-es-componentialSubsetsFaces}. Their relationships with affine sets and separate/orthogonal subspaces are established in \ref{pm-es-facesAffine}, \ref{pm-es-orthogonalSubspacesFacial} and \ref{pm-es-separateSubspacesFacial}.
 
-Let as define a set to be componential if it contains all the components of its elements. As in the case of convex and affine sets, this natually leads to a closure operation.
-
-\begin{mathSection}
-	\begin{defn}
-		Let $\Ens$ be an ensemble space. We say $A \subseteq \Ens$ is \textbf{componential} if it contains all components of its elements. That is, if $\ens \in A$ and $\ens = p\ens[a] + \bar{p}\ens[b]$ for some $p \in (0,1)$ and $\ens[a], \ens[b] \in \Ens$, then $\ens[a], \ens[b] \in A$.
-	\end{defn}
-	
-	\begin{defn}
-		Let $A \subseteq \Ens$ be a subset of an ensemble space. The \textbf{componential closure} of $A$, noted $\component(A)$, is the set of all components of elements of $A$. That is, $\component(A) = \{ \ens[a] \in \Ens \mid \exists\, \ens \in A,\, \ens[b] \in \Ens,\, p \in (0,1] \text{ s.t. } \ens = p\ens[a] + \bar{p}\ens[b] \}$.
-	\end{defn}
-	\begin{prop}
-		The componential closure $\component$ is a closure operator. That is:
-		\begin{enumerate}
-			\item \textbf{extensive}: $A \subseteq \component(A)$
-			\item \textbf{increasing}: $A \subseteq B \implies \component(A) \subseteq \component(B)$
-			\item \textbf{idempotent}: $\component(\component(A)) = \component(A)$
-		\end{enumerate}
-	\end{prop}
-	
-	\begin{proof}
-		1. Every element of $A$ is a component of itself by idempotence of mixing ($\ens = p\ens + \bar{p}\ens$). Therefore $A \subseteq \component(A)$.
-		
-		2. Let $\ens[a] \in \component(A)$. Then there exists $\ens \in A$ such that $\ens = p\ens[a] + \bar{p}\ens[b]$. Since $A \subseteq B$, $\ens \in B$ and therefore $\ens[a] \in \component(B)$.
-		
-		3. Let $\ens[c] \in \component(\component(A))$. Then there exists $\ens[a] \in \component(A)$ such that $\ens[a] = \lambda\ens[c] + \bar{\lambda}\ens[d]$ for some $\lambda \in (0,1]$ and $\ens[d] \in \Ens$. Since $\ens[a] \in \component(A)$, there exists $\ens \in A$ such that $\ens = p\ens[a] + \bar{p}\ens[b]$ for some $p \in (0,1]$ and $\ens[b] \in \Ens$. Substituting, $\ens = p\lambda\ens[c] + p\bar{\lambda}\ens[d] + \bar{p}\ens[b]$, which means $\ens[c]$ is a component of $\ens \in A$. Therefore $\ens[c] \in \component(A)$.
-	\end{proof}
-	
-	\begin{coro}
-		A subset $A \subseteq \Ens$ is componential if and only if $A = \component(A)$.
-	\end{coro}
-	
-	\begin{proof}
-		Let $A \subseteq \Ens$ be componential. By extensivity, $A \subseteq \component(A)$. By definition, every component of an element of $A$ is in $A$, therefore $\component(A) \subseteq A$. Thus $A = \component(A)$. Conversely, if $A = \component(A)$, then $A$ contains all components of its elements and is therefore componential.
-	\end{proof}
-	
-	\begin{prop}
-		The set of all componential sets of $\Ens$, ordered by inclusion, is a topped $\bigcap$-structure and therefore a complete lattice.
-	\end{prop}
-	
-	\begin{proof}
-		Since $\component$ is a closure operator, the set of all componential sets, ordered by inclusion, is a topped $\bigcap$-structure and therefore a complete lattice.
-	\end{proof}
-\end{mathSection}
-
-We can now define a face, like in convex geometry, to be a set that is both convex and has all its components. We also define a notion of facial closure, that, given a set, returns all the ensembles generated by taking affine combinations and their components.
-
-\begin{mathSection}
-	\begin{defn}
-		Let $\Ens$ be an ensemble space. A \textbf{facial} set ( or a \textbf{face}) is a convex componential set. That is, a subset $A \subseteq \Ens$ that is both convex and componential.
-	\end{defn}
-	
-	\begin{defn}
-		Let $A \subseteq \Ens$ be a subset of an ensemble space. The \textbf{facial hull} of $A$, noted $\face(A)$, is the smallest facial set that contains $A$.
-	\end{defn}
-	
-	\begin{prop}
-		The facial hull $\face$ is a closure operator. That is:
-		\begin{enumerate}
-			\item \textbf{extensive}: $A \subseteq \face(A)$
-			\item \textbf{increasing}: $A \subseteq B \implies \face(A) \subseteq \face(B)$
-			\item \textbf{idempotent}: $\face(\face(A)) = \face(A)$
-		\end{enumerate}
-	\end{prop}
-	
-	\begin{proof}
-		Since the intersection of facial sets is facial (intersections preserve both convexity and the componential property), the set of all facial sets containing $A$ is non-empty (as $\Ens$ is facial) and its intersection is the smallest facial set containing $A$. The three closure properties follow from the standard argument for intersection-defined closures.
-	\end{proof}
-	
-	\begin{prop}
-		The set of all facial sets of $\Ens$, ordered by inclusion, is a topped $\bigcap$-structure and therefore a complete lattice.
-	\end{prop}
-	
-	\begin{proof}
-		Since $\face$ is a closure operator, the set of all facial sets, ordered by inclusion, is a topped $\bigcap$-structure and therefore a complete lattice.
-	\end{proof}
-	
-\end{mathSection}
-
- Interestingly, these are also affine, which means that the notions of convex component set and affine component set coincide.
-
-\begin{mathSection}
-	
-	\begin{prop}
-		Every facial set is an affine set.
-	\end{prop}
-	
-	\begin{proof}
-		Let $A \subseteq \Ens$ be facial and let $\ens[a], \ens[b] \in A$. Suppose $\ens = r\ens[a] + \bar{r}\ens[b]$ exists in $\Ens$ for some $r \in \mathbb{R}$ with $r + \bar{r} = 1$. If $r \in [0,1]$, then $\ens$ is a convex combination of $\ens[a]$ and $\ens[b]$, so $\ens \in A$ by convexity. If $r > 1$, then $\ens[a] = \frac{1}{r}\ens + \frac{-\bar{r}}{r}\ens[b]$, which means $\ens[a]$ is a convex combination of $\ens$ and $\ens[b]$ with $\frac{1}{r} \in (0,1)$. Therefore $\ens$ is a component of $\ens[a] \in A$, and since $A$ is componential, $\ens \in A$. If $r < 0$, then $\bar{r} > 1$ and $\ens[b] = \frac{1}{\bar{r}}\ens + \frac{-r}{\bar{r}}\ens[a]$, which means $\ens$ is a component of $\ens[b] \in A$, and therefore $\ens \in A$.
-	\end{proof}
-	
-	\begin{coro}
-		The notions of convex componential set and affine componential set coincide. That is, a set is facial if and only if it is both affine and componential.
-	\end{coro}
-	
-	\begin{proof}
-		Every convex componential set is affine by the previous proposition, and therefore an affine componential set. Conversely, every affine componential set is convex since affine sets are convex.
-	\end{proof}
-\end{mathSection}
-
-Note that the componential closure of a convex set it convex, and therefore the facial closure is the componential closure of the convex hull. The converse does not hold: the convex hull of a componential set is not, in general, componential.
-
-\begin{mathSection}
-	\begin{prop}
-		The componential closure of a convex set is convex, and therefore facial.
-	\end{prop}
-	\begin{figure}[H]
-		\centering
-		\begin{tikzpicture}
-			%\draw [help lines] (0,0) grid (10,5);
-			
-			\coordinate (a) at (-0.5,3);
-			\coordinate (b) at (4,2.5);
-			\coordinate (c) at (0.7,0);
-			\coordinate (dp) at (3,0);
-			\coordinate (d) at ($(b)!1.3!(dp)$);
-			\coordinate (e1) at ($(a)!0.4!(c)$);
-			\coordinate (e2) at ($(b)!0.4!(dp)$);
-			\coordinate (e3) at ($(e1)!0.6!(e2)$);
-			\coordinate (pab) at ($(a)!0.6!(b)$);
-			\coordinate (pcdp) at ($(c)!0.6!(dp)$);
-			
-			% Oval around e1, e2, e3 to represent A
-			\draw[fill=ensembleFill, thick, rounded corners=10pt] 
-			($(e1)+(-0.6,-0.5)$) -- ($(e1)+(-0.6,0.5)$) -- ($(e2)+(0.6,0.5)$) -- ($(e2)+(0.6,-0.5)$) -- cycle;
-			\node at ($(e2)+(0.8,0)$) {$A$};
-			
-			\filldraw [black] (a) circle (1pt) node[above left] {$\ens[a]$};
-			\filldraw [black] (b) circle (1pt) node[above right] {$\ens[b]$};
-			\filldraw [black] (c) circle (1pt) node[below left] {$\ens[c]$};
-			\filldraw [black] (d) circle (1pt) node[below] {$\ens[d]$};
-			\filldraw [black] (dp) circle (1pt) node[below right] {$\ens[d']$};
-			\filldraw [black] (e1) circle (1pt) node[left] {$\ens_1$};
-			\filldraw [black] (e2) circle (1pt) node[right] {$\ens_2$};
-			\filldraw [black] (e3) circle (1pt) node[above right] {$\ens_3$};
-			\filldraw [black] (pab) circle (1pt) node[above] {$p\ens[a]+\bar{p}\ens[b]$};
-			\filldraw [black] (pcdp) circle (1pt) node[below] {$p\ens[c]+\bar{p}\ens[d']$};
-			
-			\draw[thick] (a) -- (c);
-			\draw[thick] (b) -- (dp);
-			\draw[thick] (e1) -- (e2);
-			\draw[dashed] (pab) -- (pcdp);
-			\draw[dotted] (b) -- (d);
-		\end{tikzpicture}
-	\end{figure}
-	
-	\begin{proof}
-		Let $A \subseteq \Ens$ be convex and let $\ens[a], \ens[b] \in \component(A)$. Then there exist $\ens_1, \ens_2 \in A$ such that $\ens_1 = \lambda_1 \ens[a] + \bar{\lambda}_1 \ens[c]$ and $\ens_2 = \lambda_2 \ens[b] + \bar{\lambda}_2 \ens[d]$ for some $\lambda_1, \lambda_2 \in (0,1]$ and $\ens[c], \ens[d] \in \Ens$.
-		
-		Without loss of generality, suppose $\lambda_1 \leq \lambda_2$. Since $\ens[b]$ is a component of $\ens_2$ with coefficient $\lambda_2 \geq \lambda_1$, we can rewrite $\ens_2 = \lambda_1 \ens[b] + \bar{\lambda}_1 \ens[d']$ where $\ens[d'] = \frac{\lambda_2 - \lambda_1}{\bar{\lambda}_1} \ens[b] + \frac{\bar{\lambda}_2}{\bar{\lambda}_1} \ens[d]$ is a convex combination and therefore an element of $\Ens$.
-		
-		Now let $p \in [0,1]$ and consider $\ens_3 = p \ens_1 + \bar{p} \ens_2 \in A$ by convexity. Expanding:
-		\begin{equation}
-			\begin{aligned}
-				\ens_3 &= p(\lambda_1 \ens[a] + \bar{\lambda}_1 \ens[c]) + \bar{p}(\lambda_1 \ens[b] + \bar{\lambda}_1 \ens[d']) \\
-				&= \lambda_1(p \ens[a] + \bar{p} \ens[b]) + \bar{\lambda}_1(p \ens[c] + \bar{p} \ens[d']).
-			\end{aligned}
-		\end{equation}
-		Therefore $p\ens[a] + \bar{p}\ens[b]$ is a component of $\ens_3 \in A$, which means $p\ens[a] + \bar{p}\ens[b] \in \component(A)$. Since $\component(A)$ is convex and componential (by idempotence), it is facial.
-	\end{proof}
-	
-	\begin{coro}
-		The facial hull of a set is the componential closure of its convex hull. That is, $\face(A) = \component(\hull(A))$.
-	\end{coro}
-	
-	\begin{proof}
-		Since $\hull(A)$ is convex, $\component(\hull(A))$ is facial by the previous proposition. Since $A \subseteq \hull(A) \subseteq \component(\hull(A))$, and $\face(A)$ is the smallest facial set containing $A$, we have $\face(A) \subseteq \component(\hull(A))$. Conversely, since $\face(A)$ is facial and contains $A$, it is convex and contains $A$, therefore $\hull(A) \subseteq \face(A)$. Since $\face(A)$ is componential and contains $\hull(A)$, we have $\component(\hull(A)) \subseteq \face(A)$. Therefore $\face(A) = \component(\hull(A))$.
-	\end{proof}
-	
-	\begin{remark}
-		The convex hull of a componential set is not necessarily componential. For example, let $\Ens$ be a disk and let $A = \{\ens[a], \ens[b]\}$ be two extreme points on the boundary. The set $A$ is componential (vacuously, since extreme points have no non-trivial components). However, $\hull(A)$ is the segment between them, which is not componential: any point $\ens[c]$ in the interior of the segment can be decomposed into components that lie outside the segment.
-		
-		\begin{figure}[H]
-			\centering
-			\begin{tikzpicture}
-				\coordinate (center) at (2,1.5);
-				\def\radius{1.25}
-				\draw [fill=ensembleFill, thick] (center) circle (\radius);
-				
-				\coordinate (a) at ($(center)+\radius*({cos(150)},{sin(150)})$);
-				\coordinate (b) at ($(center)+\radius*({cos(10)},{sin(10)})$);
-				\coordinate (c) at ($(a)!0.5!(b)$);
-				\coordinate (d) at ($(center)+\radius*({cos(69)},{sin(69)})$);
-				\coordinate (e) at ($(center)+\radius*({cos(238)},{sin(238)})$);
-				
-				\filldraw [black] (a) circle (1pt) node[above left] {$\ens[a]$};
-				\filldraw [black] (b) circle (1pt) node[right] {$\ens[b]$};
-				\filldraw [black] (c) circle (1pt) node[below right] {$\ens[c]$};
-				\filldraw [black] (d) circle (1pt) node[above] {$\ens[d]$};
-				\filldraw [black] (e) circle (1pt) node[below] {$\ens[e]$};
-				\draw[thick] (a) -- (b);
-				\draw[dashed] (d) -- (e);
-			\end{tikzpicture}
-			\caption{The set $\{\ens[a], \ens[b]\}$ is componential, but its convex hull (the segment) is not: $\ens[c]$ is in the convex hull but can be decomposed into $\ens[d]$ and $\ens[e]$, which lie outside of the hull.}
-		\end{figure}
-	\end{remark}
-\end{mathSection}
-
-Lastly, we show that every $\ortho$-subspace is a facial set, while $\separate$-subspaces are componential but not necessarily convex. In fact, they are convex if and only if we are in the classical case.
-
-\begin{mathSection}
-	\begin{prop}
-		Every $\ortho$-subspace is facial.
-	\end{prop}
-	
-	\begin{proof}
-		Let $X \subseteq \Ens$ be an $\ortho$-subspace, that is $X = (X^\ortho)^\ortho$.
-		
-		To show that $X$ is componential, let $\ens \in X$ and $\ens = p\ens[a] + \bar{p}\ens[b]$ for some $p \in (0,1)$ and $\ens[a], \ens[b] \in \Ens$. Let $\ens[f] \in X^\ortho$. Since $\ens \in X = (X^\ortho)^\ortho$, we have $\ens \ortho \ens[f]$. Since mixtures preserve orthogonality and $\ens = p\ens[a] + \bar{p}\ens[b]$, we have $\ens[a] \ortho \ens[f]$ and $\ens[b] \ortho \ens[f]$. Since this holds for all $\ens[f] \in X^\ortho$, we have $\ens[a], \ens[b] \in (X^\ortho)^\ortho = X$. Therefore $X$ is componential.
-		
-		To show that $X$ is convex, let $\ens[a], \ens[b] \in X$ and $p \in [0,1]$. Let $\ens[f] \in X^\ortho$. Since $\ens[a] \ortho \ens[f]$ and $\ens[b] \ortho \ens[f]$, by mixtures preserve orthogonality, $p\ens[a] + \bar{p}\ens[b] \ortho \ens[f]$. Since this holds for all $\ens[f] \in X^\ortho$, we have $p\ens[a] + \bar{p}\ens[b] \in (X^\ortho)^\ortho = X$. Therefore $X$ is convex.
-		
-		Since $X$ is both convex and componential, it is facial.
-	\end{proof}
-	
-	\begin{prop}
-		Every $\separate$-subspace is componential.
-	\end{prop}
-	
-	\begin{proof}
-		Let $X \subseteq \Ens$ be a $\separate$-subspace, that is $X = (X^\separate)^\separate$. Let $\ens \in X$ and $\ens = p\ens[a] + \bar{p}\ens[b]$ for some $p \in (0,1)$ and $\ens[a], \ens[b] \in \Ens$. Let $\ens[f] \in X^\separate$. Since $\ens \in X = (X^\separate)^\separate$, we have $\ens \separate \ens[f]$. Since separateness extends to all mixtures (\ref{pm-es-separateExtendsMixtures}) and $\ens = p\ens[a] + \bar{p}\ens[b]$, we have $\ens[a] \separate \ens[f]$ and $\ens[b] \separate \ens[f]$. Since this holds for all $\ens[f] \in X^\separate$, we have $\ens[a], \ens[b] \in (X^\separate)^\separate = X$. Therefore $X$ is componential.
-	\end{proof}
-	
-	\begin{prop}
-		A $\separate$-subspace is not necessarily convex, and therefore not necessarily facial.
-	\end{prop}
-	
-	\begin{proof}
-		Let $\Ens$ be a two-dimensional quantum ensemble space (i.e. a Bloch ball). Let $\ens[a]$ be a pure state and consider $\{ \ens[a]\}^\separate$. Since $\{\ens[a]\}^\separate = ((\{\ens[a]\}^\separate)^\separate)^\separate$, $\{ \ens[a]\}^\separate$ is a $\separate$-subspace. It will contain only extreme points different from $\ens[a]$, that is the surface of the sphere without a point. This means that $\{ \ens[a]\}^\separate$ is a $\separate$-subspace but is not convex.
-	\end{proof}
-	
-	\begin{coro}
-		The $\separate$-subspaces are facial if and only if mixtures preserve separateness. That is, the following are equivalent:
-		\begin{enumerate}
-			\item $\Ens$ is monodecomposable
-			\item mixtures preserve separateness in $\Ens$
-			\item every $\separate$-subspace is convex
-			\item every $\separate$-subspace is facial
-		\end{enumerate}
-	\end{coro}
-	
-	\begin{proof}
-		The equivalence of 1 and 2 was shown previously. 
-		
-		$2 \implies 3$: Let $X = (X^\separate)^\separate$ be a $\separate$-subspace and let $\ens[a], \ens[b] \in X$. Let $\ens[f] \in X^\separate$. Then $\ens[a] \separate \ens[f]$ and $\ens[b] \separate \ens[f]$. Since mixtures preserve separateness, $p\ens[a] + \bar{p}\ens[b] \separate \ens[f]$. Since this holds for all $\ens[f] \in X^\separate$, we have $p\ens[a] + \bar{p}\ens[b] \in (X^\separate)^\separate = X$. Therefore $X$ is convex.
-		
-		$3 \implies 4$: Since $\separate$-subspaces are always componential, convexity implies they are facial.
-		
-		$4 \implies 3$: Facial implies convex by definition.
-		
-		$3 \implies 2$: Suppose every $\separate$-subspace is convex. Let $\ens \separate \ens[a]$ and $\ens \separate \ens[b]$. Then $\ens[a], \ens[b] \in \{\ens\}^\separate$. Since $\{\ens\}^\separate = ((\{\ens\}^\separate)^\separate)^\separate$ is a $\separate$-subspace, it is convex by assumption, and therefore $p\ens[a] + \bar{p}\ens[b] \in \{\ens\}^\separate$. This means $\ens \separate p\ens[a] + \bar{p}\ens[b]$. Therefore mixtures preserve separateness.
-	\end{proof}
-\end{mathSection}
-
-We now list a couple of attempt of defining ensembles supported by a Borel set that ultimately didn't work.
+We now list a couple of attempts at defining ensembles supported by a Borel set that ultimately did not work.
 
 	\begin{remark}[Failed attempt 1: support via affine hull]
 		An earlier attempt defined an ensemble $\ens[a]$ to be \textbf{supported by $(-\infty, f]$ of $F$} if:
