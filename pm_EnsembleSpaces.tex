@@ -1657,9 +1657,11 @@ Note that the curried function $+_{p\ens[a]}(\ens[b]) = p\ens[a] + \bar{p}\ens[b
 
 \subsection{Vector space embedding}
 
-TODO: update exposition.
+As we said before, the cancellative property is necessary and sufficient for the embedding of a convex space into a vector space. While this can be proved with a short mathematical proof, it would be an abstract construction which would not give us any insight into what is actually being represented physically.
 
-As we said before, the cancellative property is necessary and sufficient for the embedding of a convex space into a vector space. While this can be proved with a short mathematical proof, it would be an abstract construction which would not give us any insight into what is actually being represented physically. Therefore, after choosing an internal point $\ens[a] \in \Ens$ as an origin, we will construct a vector space from the ground up, as the space of differences between ensembles. This will also justify why, locally at every point, this space becomes the space of variations.
+Effectively, there are three spaces we want to talk about. The first is the space of differences, which is a vector space that includes all changes from one ensemble to another. The scale factor can, potentially, make the result go outside the ensemble space. However, one can always ``shrink'' the difference until, at some point, it enters the ensemble space. The second is the affine extension, which extends the ensemble space with all formal affine combinations, including those that do not correspond to ensembles. The third is the linear extension, which extends the ensemble space with all linear combinations.
+
+All three spaces provide an embedding. For the space of differences, one first needs to define which point one should take the differences from. Then, each ensemble corresponds to one and only one difference. The embeddings in the affine and linear extensions, instead, do not require selecting the origin: the affine extension is an affine space, and therefore has no origin, while the origin for the linear extension corresponds to a linear combination that simplifies to zero.
 
 \begin{figure}[H]
 	\centering
@@ -1691,7 +1693,7 @@ As we said before, the cancellative property is necessary and sufficient for the
 		\filldraw [black] (e) circle (1pt) node[below right] {$\ens[e]$};
 		\filldraw [black] (f) circle (1pt) node[above right] {$\ens[f]$};
 		
-		\node at (label1) [right] {$\ens[a] = \frac{1}{2} \ens[b] + \frac{1}{2} \ens[c] \iff 1(\ens[c]-\ens[a]) = -1(\ens[b]-\ens[a])$};
+		\node at (label1) [right] {$\ens[a] = \frac{1}{2} \ens[b] + \frac{1}{2} \ens[c] \iff 1(\ens[c]-\ens[a]) = -1(\ens[b]-\ens[a]) = 1(\ens[a] - \ens[b])$};
 		
 		\node at (label2) [right] {$\ens[d] = \frac{1}{3} \ens[a] + \frac{2}{3} \ens[b] \iff 1(\ens[d]-\ens[a]) = \frac{2}{3}(\ens[b]-\ens[a])$};
 		
@@ -1699,18 +1701,99 @@ As we said before, the cancellative property is necessary and sufficient for the
 		
 	\end{tikzpicture}
 	%\includegraphics[width=0.7\textwidth]{tempimages/EnsembleDifferences.jpg}
-	\caption{Once a reference point is picked (i.e. $\ens[a]$ in the figure), the differences with respect to that point behave like elements of a vector space. The relationship between ensembles in terms of mixtures become vector space relationships between differences. Note that the sum is effectively a ``half parallelogram law,'' so that the result always is a member of the convex space.}\label{pm-es-vectorJustification}
+	\caption{Once a reference point is picked (i.e. $\ens[a]$ in the figure), the differences with respect to that point behave like elements of a vector space. The relationship between ensembles in terms of mixtures becomes vector space relationships between differences. Note that the sum is effectively a ``half parallelogram law,'' so that the \textbf{result} always is a member of the convex space.}\label{pm-es-vectorJustification}
 \end{figure}
 
-Figure \ref{pm-es-vectorJustification} shows the motivation of the construction. We take an internal point $\ens[a] \in \Ens$ to be a reference, the origin. For any other ensemble $\ens[b]$, we imagine the change from $\ens[a]$ to $\ens[b]$ as the arrow that connects the first to the second. This is the ensemble difference $(\ens[b] - \ens[a])$. The negative of that difference would find an ensemble $\ens[c]$ in the opposite direction. Note that $\ens[a]$ now sits exactly in between $\ens[b]$ and $\ens[c]$, and therefore $\ens[a] = \frac{1}{2}\ens[b] + \frac{1}{2}\ens[c]$ if and only if $(\ens[b] - \ens[a]) = - (\ens[c]- \ens[a])$. That is, relationships between vectors are re-expressed as convex combinations of ensembles.
+Figure \ref{pm-es-vectorJustification} shows the motivation of the construction. We take an internal point $\ens[a] \in \Ens$ to be a reference, the origin. For any other ensemble $\ens[b]$, we imagine the change from $\ens[a]$ to $\ens[b]$ as the arrow that connects the first to the second. This is the ensemble difference $(\ens[b] - \ens[a])$. The negative of that difference would find an ensemble $\ens[c]$ in the opposite direction, or, equivalently, the change from $\ens[b]$ to $\ens[a]$. Note that $\ens[a]$ now sits exactly in between $\ens[b]$ and $\ens[c]$, and therefore $\ens[a] = \frac{1}{2}\ens[b] + \frac{1}{2}\ens[c]$ if and only if $(\ens[b] - \ens[a]) = - (\ens[c]- \ens[a]) = 1(\ens[b] - \ens[a])$. That is, relationships between vectors are re-expressed as convex combinations of ensembles.
 
-Similarly, we can now stretch or shrink differences by a factor. For example, multiplying the difference by a third will give us the ensemble that is at a third between $\ens[a]$ and $\ens[b]$. Similarly, we can add differences. For example, $\frac{1}{2}(\ens[b] - \ens[a]) + \frac{1}{2}(\ens[c] - \ens[a])$ will give us the difference $\left(\left(\frac{1}{2}\ens[b] + \frac{1}{2}\ens[c]\right) - \ens[a]\right)$, the difference between $\ens[a]$ and the midpoint between $\ens[b]$ and $\ens[c]$. Note that if we double that difference, we obtain the parallelogram law for vector addition.
+Similarly, we can now stretch or shrink differences by a factor. For example, the difference rescaled by a third will reach the ensemble that is at a third between $\ens[a]$ and $\ens[b]$. Similarly, we can add differences. For example, $\frac{1}{2}(\ens[b] - \ens[a]) + \frac{1}{2}(\ens[c] - \ens[a])$ will give us the difference $\left(\left(\frac{1}{2}\ens[b] + \frac{1}{2}\ens[c]\right) - \ens[a]\right)$, the difference between $\ens[a]$ and the midpoint between $\ens[b]$ and $\ens[c]$. Note that if we double that difference, we obtain the parallelogram law for vector addition.
 
-Clearly, if we stretch a difference too much, we will go out of the ensemble space. Yet, since we can always shrink and then stretch,  all operations defined on differences within the ensemble space can be formally defined on differences that go outside the ensemble space. Given that $\ens[a]$ is an internal point, then differences exist in every direction. This is, in a nutshell, the vector space we are constructing. This clarifies that, in the end, we are always going to be interested in sets of vectors that can be shrunk within the ensemble space.\footnote{It is unclear whether this insight may help us understand what the topology of the embedding vector space is.}
+Clearly, if we stretch a difference too much, we will go out of the ensemble space. Yet, since we can always shrink and then stretch, all operations defined on differences within the ensemble space can be formally defined on differences that go outside the ensemble space. Given that $\ens[a]$ is an internal point, then differences exist in every direction. This is, in a nutshell, the vector space we are constructing.\footnote{It is unclear whether this insight may help us understand what the topology of the embedding vector space is.}
 
-While the motivation is straightforward, the construction is complicated by the fact that there are multiple ways of expressing the same difference. In the second example in figure \ref{pm-es-vectorJustification}, $(\ens[b] - \ens[a])$ and $\frac{3}{2}(\ens[d] - \ens[a])$ correspond to the same vector. Therefore, we need to specify this equivalence class and prove that the set of equivalence classes forms a vector space. The way that the equivalence relationship is specified is so that the proofs remain short and manageable, and it is therefore mainly a technical issue.\footnote{Originally, the equivalence relationship was specified by three separate cases. While more directly justifiable, that gave 6 different possible combinations to check in every proof.}
+The added complication is that the same difference can be expressed in many equivalent ways. From figure \ref{pm-es-vectorJustification}, we have $1(\ens[c] - \ens[a]) = 1(\ens[a] - \ens[b])$ and $1(\ens[d] - \ens[a]) = \frac{2}{3}(\ens[b] - \ens[a])$. In principle, two differences are equivalent if we can see that they are parallel, point in the same direction and are of equal size, once the factor is taken into account. Fortunately, this test is equivalent to checking that two mixtures coincide, as shown in figure \ref{pm-es-equivalentDifferences}.
 
-We should note that this construction is provisional as it assumes the origin of the vector space must be an internal point. An open problem, then, is to generalize the construction while retaining its concrete physical justification.
+\usetikzlibrary{decorations.pathreplacing}
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+	  endpoint/.style={circle,draw=black,fill=black,minimum size=2pt,inner sep=0pt},
+	  side/.style={draw=black!35},
+	  difference/.style={-Stealth,draw=black},
+	  first mixture/.style={draw=blue!65!black},
+	  second mixture/.style={draw=orange!80!black}
+	]
+	  % Equivalent differences: r(b-c)=s(d-e).
+	  % The displayed geometry has r=2 and s=3.
+	  \def\rweight{2}
+	  \def\sweight{3}
+	  \pgfmathsetmacro{\equivalenceMix}{\sweight/(\rweight+\sweight)}
+
+	  % Tilt both arrows and translate the upper one along its own line.
+	  % This breaks the symmetric placement while preserving equivalence.
+	  \def\upperShift{2.9}
+	  \begin{scope}[rotate=12]
+	    \coordinate (c) at (0,0);
+	    \coordinate (b) at ({2*\sweight},0);
+	    \coordinate (e) at (\upperShift,3.2);
+	    \coordinate (d) at ({\upperShift+2*\rweight},3.2);
+	  \end{scope}
+	  \coordinate (m) at ($(c)!\equivalenceMix!(d)$);
+	  \coordinate (u) at ($(c)!\equivalenceMix!(e)$);
+	  \coordinate (v) at ($(b)!\equivalenceMix!(d)$);
+
+	  % Connect corresponding endpoints; these sides are divided in the same ratio.
+	  \draw[side] (c) -- (e);
+	  \draw[side] (b) -- (d);
+
+	  % Crossed mixtures: b with e, and d with c.
+	  \draw[first mixture] (b) -- (e);
+	  \draw[second mixture] (c) -- (d);
+
+	  % A parallel through their common mixture point.
+	  \draw[black!65,dashed] (u) -- (v);
+	  \fill[black!65] (u) circle (1pt);
+	  \fill[black!65] (v) circle (1pt);
+	 % \node[anchor=west,text=black!65] at ($(v)+(.26,0)$) {parallel to both arrows};
+
+	  % Both differences point in the same direction. Their lengths are s:r.
+	  \draw[difference] (c) -- (b)
+	    node[midway,below=11pt] {$\ens[b]-\ens[c]$};
+	  \draw[difference] (e) -- (d)
+	    node[midway,above=11pt] {$\ens[d]-\ens[e]$};
+
+	  \node[endpoint,label=below left:{$\ens[c]$}] at (c) {};
+	  \node[endpoint,label=below right:{$\ens[b]$}] at (b) {};
+	  \node[endpoint,label=above left:{$\ens[e]$}] at (e) {};
+	  \node[endpoint,label=above right:{$\ens[d]$}] at (d) {};
+	  \node[endpoint,label={[fill=white,inner sep=2pt]above:{$\ens[m]$}}]
+	    at (m) {};
+
+	  % Fractions of either connecting side, measured upward from the lower arrow.
+	  \draw[decorate,decoration={brace,mirror,amplitude=4pt}]
+	    ($(u)+(-.62,0)$) -- ($(c)+(-.62,0)$)
+	    node[midway,above left] {$\frac{s}{r+s}$};
+	  \draw[decorate,decoration={brace,mirror,amplitude=4pt}]
+	    ($(e)+(-.62,0)$) -- ($(u)+(-.62,0)$)
+	    node[midway,above left] {$\frac{r}{r+s}$};
+
+	  \node[anchor=north,align=center] at (10, 4) {
+	    $\ens[m]
+	      ={\color{blue!65!black}\frac{r}{r+s}\ens[b]
+	        +\frac{s}{r+s}\ens[e]}
+	      ={\color{orange!80!black}\frac{s}{r+s}\ens[d]
+	        +\frac{r}{r+s}\ens[c]}$
+	  };
+	  \node[anchor=north] at (10,3) {
+	    $r(\ens[b]-\ens[c])\sim s(\ens[d]-\ens[e]),\qquad r,s>0$
+	  };
+	  \node[anchor=north,text=black!65] at (10,2.3) {
+	    Drawn with $r:s=2:3$.
+	  };
+	\end{tikzpicture}
+	\caption{Two scaled differences are equivalent when mixtures of their crossed endpoints coincide. The dashed parallel passes through their common mixture $\ens[m]$ and divides the connecting sides in the ratios determined by the mixing coefficients.}\label{pm-es-equivalentDifferences}
+\end{figure}
+
+If we take two differences $r(\ens[b]-\ens[c])$ and $s(\ens[d]-\ens[e])$, these will be equivalent if mixing the opposite endpoints will give the same mixture. Geometrically, since they are parallel and not anti-parallel, the connecting lines will meet at a point. Moreover, the parallel that passes through that point will divide the space into two fractions that will have to match the fractions given by the coefficients. This turns the equivalence of the size and direction of differences into a property of their mixture, which allows us to construct the embedding using only this physically meaningful operation.
 
 \begin{mathSection}
 \begin{defn}[Ensemble differences]
