@@ -323,7 +323,114 @@ which means it converges. However, let $I = \{2,4,6,\dots\}$. We have
 \end{equation*}
 Therefore the convex combination of all even elements of the series diverges.
 
-Note that the above counterexample works because the series is effectively the sum of two divergent series. A notion of boundedness is therefore useful, but it will not be sufficient. We would need a notion of completeness, which is for now left as an open problem. \draftcomment{For more details, see \ref{pm-es-ensembleSpaceCompleteness}.}
+Note that the above counterexample works because the series is effectively the sum of two divergent series. A notion of boundedness is therefore useful, but it will not be sufficient. We need a notion of completeness, which in turn requires a notion of closeness between ensembles.
+
+The convex structure alone already provides one. Suppose that mixing a small amount of $\ens[c]$ into $\ens[a]$ gives the same ensemble as mixing the same small amount of $\ens[d]$ into $\ens[b]$. Then the difference between $\ens[a]$ and $\ens[b]$ has been hidden by a small amount of other preparations, and therefore the two ensembles must be close. The mixing distance is the least amount, relative to the original ensembles, that is needed to hide the difference.\footnote{This is the intrinsic metric of \href{https://doi.org/10.1007/BF01645250}{Gudder, S. (1973). Commun. Math. Phys. 29, 249--264}, up to the parametrization of the mixing coefficient.}
+
+\begin{mathSection}
+\begin{defn}\label{pm-es-mixingDistance}
+	Given two ensembles $\ens[a], \ens[b] \in \Ens$, the \textbf{mixing distance} is the smallest amount of other ensembles, relative to the original ones, that has to be mixed into $\ens[a]$ and $\ens[b]$ to make them equal. That is:
+	$$D(\ens[a], \ens[b]) = \inf\left\{k \in [0,1] \, \middle| \, \tfrac{1}{1+k}\ens[a] + \tfrac{k}{1+k}\ens[c] = \tfrac{1}{1+k}\ens[b] + \tfrac{k}{1+k}\ens[d] \text{ for some } \ens[c], \ens[d] \in \Ens \right\}.$$
+\end{defn}
+
+\begin{check}
+	The set is never empty. For $k=1$, we can take $\ens[c] = \ens[b]$ and $\ens[d] = \ens[a]$, since $\frac{1}{2}\ens[a] + \frac{1}{2}\ens[b] = \frac{1}{2}\ens[b] + \frac{1}{2}\ens[a]$.
+\end{check}
+
+\begin{prop}\label{pm-es-mixingDistanceProp}
+	The mixing distance satisfies the following:
+	\begin{enumerate}
+		\item \textbf{unit boundedness}: $0 \leq D(\ens[a], \ens[b]) \leq 1$
+		\item \textbf{zero on equals}: $D(\ens[a], \ens[a]) = 0$
+		\item \textbf{symmetry}: $D(\ens[a], \ens[b]) = D(\ens[b], \ens[a])$
+		\item \textbf{triangle inequality}: $D(\ens[a], \ens[b]) \leq D(\ens[a], \ens) + D(\ens, \ens[b])$
+		\item \textbf{contraction under mixing}: $D(p\ens + \bar{p}\ens[a], p\ens + \bar{p}\ens[b]) \leq \bar{p} D(\ens[a], \ens[b])$ for all $p \in [0,1]$.
+	\end{enumerate}
+\end{prop}
+
+\begin{proof}
+	For 1, the bounds are given by the definition and by the previous check.
+	
+	For 2, the equality in the definition is satisfied with $k = 0$.
+	
+	For 3, the definition is symmetric in $\ens[a]$ and $\ens[b]$.
+	
+	For 4, let $k, l \in [0,1]$ and $\ens[c], \ens[d], \ens[f], \ens[g] \in \Ens$ such that
+	\begin{equation}
+		\begin{aligned}
+			\tfrac{1}{1+k}\ens[a] + \tfrac{k}{1+k}\ens[c] &= \tfrac{1}{1+k}\ens + \tfrac{k}{1+k}\ens[d] \\
+			\tfrac{1}{1+l}\ens + \tfrac{l}{1+l}\ens[f] &= \tfrac{1}{1+l}\ens[b] + \tfrac{l}{1+l}\ens[g].
+		\end{aligned}
+	\end{equation}
+	If $k + l \geq 1$, the inequality $D(\ens[a], \ens[b]) \leq k + l$ follows from 1. If $k + l = 0$, then $\ens[a] = \ens = \ens[b]$. Otherwise, we can mix $\ens[a]$, $\ens[c]$ and $\ens[f]$ in proportions $1:k:l$. Using the first equality on the first two elements, and then the second equality on the first and last element, we have
+	\begin{equation}
+		\begin{aligned}
+			\tfrac{1}{1+k+l}\ens[a] + \tfrac{k}{1+k+l}\ens[c] + \tfrac{l}{1+k+l}\ens[f] &= \tfrac{1}{1+k+l}\ens + \tfrac{k}{1+k+l}\ens[d] + \tfrac{l}{1+k+l}\ens[f] \\
+			&= \tfrac{1}{1+k+l}\ens[b] + \tfrac{k}{1+k+l}\ens[d] + \tfrac{l}{1+k+l}\ens[g].
+		\end{aligned}
+	\end{equation}
+	Collecting the last two elements on both sides, we find that mixing an amount $k+l$ of $\frac{k}{k+l}\ens[c] + \frac{l}{k+l}\ens[f]$ into $\ens[a]$ is the same as mixing an amount $k+l$ of $\frac{k}{k+l}\ens[d] + \frac{l}{k+l}\ens[g]$ into $\ens[b]$. Therefore $D(\ens[a], \ens[b]) \leq k + l$. The triangle inequality follows by taking the infimum over $k$ and $l$.
+	
+	For 5, let $\frac{1}{1+k}\ens[a] + \frac{k}{1+k}\ens[c] = \frac{1}{1+k}\ens[b] + \frac{k}{1+k}\ens[d]$. We have
+	\begin{equation}
+		\begin{aligned}
+			\tfrac{1}{1+\bar{p}k}(p\ens + \bar{p}\ens[a]) + \tfrac{\bar{p}k}{1+\bar{p}k}\ens[c] &= \tfrac{p}{1+\bar{p}k}\ens + \tfrac{\bar{p}(1+k)}{1+\bar{p}k}\left(\tfrac{1}{1+k}\ens[a] + \tfrac{k}{1+k}\ens[c]\right) \\
+			&= \tfrac{p}{1+\bar{p}k}\ens + \tfrac{\bar{p}(1+k)}{1+\bar{p}k}\left(\tfrac{1}{1+k}\ens[b] + \tfrac{k}{1+k}\ens[d]\right) \\
+			&= \tfrac{1}{1+\bar{p}k}(p\ens + \bar{p}\ens[b]) + \tfrac{\bar{p}k}{1+\bar{p}k}\ens[d].
+		\end{aligned}
+	\end{equation}
+	Therefore $D(p\ens + \bar{p}\ens[a], p\ens + \bar{p}\ens[b]) \leq \bar{p}k$. Taking the infimum over $k$ gives the result.
+\end{proof}
+
+\begin{prop}\label{pm-es-mixingDistanceStandardCases}
+	In discrete and continuous classical ensemble spaces, the mixing distance is the total variation distance. In quantum ensemble spaces, it is the trace distance. That is, $D(\ens[a], \ens[b]) = \frac{1}{2}\|\ens[a] - \ens[b]\|_1$, where $\|\cdot\|_1$ is the $\ell^1$ norm, the $L^1$ norm or the trace norm. The same is true if the spaces are restricted to the ensembles with finite entropy.
+\end{prop}
+
+\begin{proof}
+	In all cases, the equality in the definition can be rewritten as $\ens[a] - \ens[b] = k(\ens[d] - \ens[c])$. Let $(\ens[a] - \ens[b])^+$ and $(\ens[a] - \ens[b])^-$ be the positive and negative parts of the difference. Since both $\ens[a]$ and $\ens[b]$ are normalized, the two parts have the same total (i.e. the same sum, integral or trace) $T = \frac{1}{2}\|\ens[a] - \ens[b]\|_1 \leq 1$.
+	
+	To show that $k \geq T$, consider the set where the difference is positive or, in the quantum case, the projector on the positive part of the difference. The probability that $\ens[a]$ assigns to it exceeds the one assigned by $\ens[b]$ by exactly $T$. The probabilities assigned by $\ens[d]$ and $\ens[c]$, instead, cannot differ by more than one. Therefore $T \leq k$.
+	
+	To show that $T$ is reached, if $T = 0$ then $\ens[a] = \ens[b]$ and $k = 0$ satisfies the equality. If $T > 0$, set $\ens[c] = \frac{1}{T}(\ens[a] - \ens[b])^-$ and $\ens[d] = \frac{1}{T}(\ens[a] - \ens[b])^+$, which are normalized and non-negative. Then $\ens[a] - \ens[b] = T(\ens[d] - \ens[c])$.
+	
+	If $\ens[a]$ and $\ens[b]$ have finite entropy, so do $\ens[c]$ and $\ens[d]$. In the classical cases, $\ens[d] \leq \frac{1}{T}\ens[a]$ and $\ens[c] \leq \frac{1}{T}\ens[b]$. If $0 \leq \theta \leq 1$, then $|\theta \rho \log (\theta \rho)| \leq |\rho \log \rho| + \rho \, |\theta \log \theta|$, so a density bounded by a multiple of one with finite entropy has finite entropy. In the quantum case, since $\ens[a] - \ens[b] \leq \ens[a]$, the eigenvalues of the positive part, in decreasing order, are bounded by those of $\ens[a]$, and similarly for the negative part and $\ens[b]$. Since $-x\log x$ is increasing for small $x$, the entropy is again finite.
+\end{proof}
+\end{mathSection}
+
+With the mixing distance we can tell whether the elements of a sequence become arbitrarily close to one another without referring to a limit. It turns out that this is always the case for the finite mixtures that define an infinite mixture, regardless of which ensembles are being mixed. The same is true for its submixtures, and changing the order produces finite mixtures that are arbitrarily close to the original ones.
+
+\begin{mathSection}
+\begin{prop}\label{pm-es-infiniteMixtureCauchy}
+	Let $\{\ens_i\}_{i=1}^{\infty} \subseteq \Ens$ be a sequence of ensembles and $\{p_i\}_{i=1}^{\infty} \subseteq [0,1]$ be a sequence of coefficients such that $\sum_{i=1}^{\infty} p_i = 1$. Let $\ens[m]_n = \sum_{i=1}^{n} \frac{p_i}{P_n} \ens_i$, where $P_n = \sum_{i=1}^{n} p_i$ with $n$ sufficiently large that $P_n \neq 0$. Then:
+	\begin{enumerate}
+		\item $D(\ens[m]_n, \ens[m]_{n'}) \leq 1 - P_n$ for all $n' \geq n$, and therefore the sequence is Cauchy with respect to the mixing distance
+		\item the same is true for the finite mixtures of any submixture $\sum_{i \in I} \frac{p_i}{p_I} \ens_i$ where $I \subseteq \mathbb{N}$ and $p_I = \sum_{i \in I} p_i > 0$
+		\item if $\sigma : \mathbb{N} \to \mathbb{N}$ is a permutation, and $\ens[m]^{\sigma}_n$ and $P^{\sigma}_n$ are the finite mixtures and the sums for the reordered sequence, then $D(\ens[m]_n, \ens[m]^{\sigma}_n) \leq (1 - P_n) + (1 - P^{\sigma}_n) \to 0$.
+	\end{enumerate}
+\end{prop}
+
+\begin{proof}
+	For 1, if $P_{n'} = P_n$ then $\ens[m]_{n'} = \ens[m]_n$. Otherwise, let $p = \frac{P_n}{P_{n'}}$ and collect the elements after the first $n$ in the ensemble $\ens[t]$, so that $\ens[m]_{n'} = p \ens[m]_n + \bar{p} \ens[t]$. Since $\ens[m]_n = p\ens[m]_n + \bar{p}\ens[m]_n$, by \ref{pm-es-mixingDistanceProp} we have $D(\ens[m]_n, \ens[m]_{n'}) \leq \bar{p} D(\ens[m]_n, \ens[t]) \leq 1 - \frac{P_n}{P_{n'}} \leq 1 - P_n$. Since $P_n \to 1$, the sequence is Cauchy.
+	
+	For 2, note that a submixture is itself an infinite mixture, once the coefficients outside of $I$ are set to zero and the others are rescaled by $p_I$.
+	
+	For 3, let $N \geq n$ be large enough that the first $N$ elements include $\ens_{\sigma(1)}, \dots, \ens_{\sigma(n)}$. Then $\ens[m]^{\sigma}_n$ is a component of $\ens[m]_N$ with coefficient $\frac{P^{\sigma}_n}{P_N}$ and, as before, $D(\ens[m]^{\sigma}_n, \ens[m]_N) \leq 1 - P^{\sigma}_n$. The result follows from $D(\ens[m]_n, \ens[m]_N) \leq 1 - P_n$ and the triangle inequality.
+\end{proof}
+\end{mathSection}
+
+The finite mixtures, then, always behave as if they were converging. What can fail is either the ability of the mixing distance to tell ensembles apart, or the existence of an ensemble at the limit.
+
+The first is what happens in the counterexample above. Given any two real numbers $a, b \in \mathbb{R}$ and any $k > 0$, we have $\frac{1}{1+k}a + \frac{k}{1+k}c = \frac{1}{1+k}b + \frac{k}{1+k}\left(c + \frac{a-b}{k}\right)$. That is, since the real line extends indefinitely, an arbitrarily small amount of something sufficiently far away is enough to hide any difference. Therefore $D(a,b) = 0$ for all $a, b \in \mathbb{R}$. As we will see in \ref{pm-es-ensembleSpaceNoRays}, the entropy, which we have yet to introduce, excludes this case.
+
+The second cannot be excluded in general, since we saw that an infinite mixture may lead to infinite entropy. Imposing completeness with respect to the mixing distance alone, then, would be too strong. On the other hand, if an infinite mixture converges, the entropies of its finite mixtures converge as well, since the entropy is continuous, and are therefore bounded. We can then ask that this necessary condition is also sufficient: as long as the variability stays bounded while we keep adding preparations, we obtain a valid preparation.
+
+\begin{mathSection}
+\begin{defn}\label{pm-es-mixtureComplete}
+	An ensemble space, with entropy $S$ as defined in \ref{pm-es-axiomEntropy}, is \textbf{mixture complete} if every infinite mixture whose finite mixtures have bounded entropy converges. That is, let $\{\ens_i\}_{i=1}^{\infty} \subseteq \Ens$ and $\{p_i\}_{i=1}^{\infty} \subseteq [0,1]$ such that $\sum_{i=1}^{\infty} p_i = 1$, and let $\ens[m]_n = \sum_{i=1}^{n} \frac{p_i}{P_n} \ens_i$ as before. If there is an $M \in \mathbb{R}$ such that $|S(\ens[m]_n)| \leq M$ for all $n$, then $\sum_{i=1}^{\infty} p_i \ens_i$ converges.
+\end{defn}
+\end{mathSection}
+
+We do not impose mixture completeness as an axiom. In particular, it is not clear whether the entropy is the only quantity that has to stay bounded or whether, as in the example with the number of particles, there are others. \draftcomment{For more details, see \ref{pm-es-ensembleSpaceCompleteness}.}
 
 Another open problem is whether we can extend infinite convex combinations to integrals. That is, given a probability measure $p : \Sigma_{\Ens} \to [0,1]$ defined over the Borel algebra of the ensemble space, we would want to define the mixture $\int_{\Ens} \ens \, dp$ as the limit of the convex combinations that represent approximations over finer and finer partitions. \draftcomment{For more details, see \ref{pm-es-ConvexIntegralProblem}.}
 
@@ -1564,7 +1671,7 @@ As with the other axioms, we should now verify that the axiom of entropy is sati
 		
 		For the quantum case, we haven't found a short proof that does not require defining the KL divergence and the entropy for a joint distribution. The result, however, is generally known and can be found, for example, in \href{https://www.cambridge.org/highereducation/books/quantum-computation-and-quantum-information/01E10196D0A682A6AEFFEA52D53BE9AE}{Nielsen and Chuang}.
 		
-		As discussed in the review of standard cases, the entropy fails to be finite on the whole space of probability measures in infinite-dimensional cases. Moreover, as discussed in lesson learned \ref{pm-es-lessonEntropyContinuity}, entropy is not, in general, continuous in the standard topology on probability measures, and the same problem appears in the quantum case. While these issues are not well-known and of little interest in many applications, they become relevant in physical mathematics as the definitions must be more stringently justified by physical requirements. As one may expect, since these issues do not cause practical problems in applications, they can be fixed. The standard cases can be restricted to finite-entropy ensembles, and their topologies can be refined to ensure that entropy is continuous while preserving continuity of mixtures. With such an entropy-compatible topology, the standard cases satisfy the axiom of entropy. A better specification of these cases will be, effectively, one of the outputs of this work.
+		As discussed in the review of standard cases, the entropy fails to be finite on the whole space of probability measures in infinite-dimensional cases. Moreover, as discussed in lesson learned \ref{pm-es-lessonEntropyContinuity}, entropy is not, in general, continuous in the standard topology on probability measures, and the same problem appears in the quantum case. While these issues are not well-known and of little interest in many applications, they become relevant in physical mathematics as the definitions must be more stringently justified by physical requirements. As one may expect, since these issues do not cause practical problems in applications, they can be fixed. The standard cases can be restricted to finite-entropy ensembles, and their topologies can be refined to ensure that entropy is continuous while preserving continuity of mixtures. The coarsest such refinement, as shown in \ref{pm-es-standardCasesCoarsestTopology}, is the one where ensembles converge if and only if they converge in the standard topology and their entropy converges. With such an entropy-compatible topology, the standard cases satisfy the axiom of entropy. A better specification of these cases will be, effectively, one of the outputs of this work.
 	\end{proof}
 \end{mathSection}
 
@@ -3084,6 +3191,59 @@ Though the mixing entropy is not a distance function, we can find interesting bo
 	which gives the result.
 \end{proof}
 
+\end{mathSection}
+
+The previous bound assumes that one ensemble is a mixture of the other. We can find a similar bound for any pair of ensembles using the mixing distance defined in \ref{pm-es-mixingDistance}: if a small amount of other preparations is enough to hide the difference between two ensembles, then mixing the two cannot increase the entropy by much. Since the mixing entropy is zero only if the ensembles are the same, neither can the mixing distance be zero for different ensembles. Therefore, though the mixing entropy is not itself a distance function, it makes the mixing distance one. Neither the convex structure nor the entropy is able to achieve this alone.
+
+\begin{mathSection}
+\begin{prop}\label{pm-es-mixingDistanceEntropyBound}
+	Let $\ens[a], \ens[b] \in \Ens$ and let $D = D(\ens[a], \ens[b])$ be their mixing distance. Then $MS(\ens[a],\ens[b]) \leq (1+D) I\left(\frac{1}{1+D},\frac{D}{1+D}\right)$.
+\end{prop}
+
+\begin{proof}
+	Let $k \in [0,1]$ and $\ens[c], \ens[d] \in \Ens$ such that $\frac{1}{1+k}\ens[a] + \frac{k}{1+k}\ens[c] = \frac{1}{1+k}\ens[b] + \frac{k}{1+k}\ens[d]$. Let $\ens$ be this common mixture and $p = \frac{1}{1+k}$, which means $\bar{p} = \frac{k}{1+k}$. The upper variability bound for each of the two decompositions gives
+	\begin{equation}
+		\begin{aligned}
+			S(\ens) &\leq I(p, \bar{p}) + p S(\ens[a]) + \bar{p} S(\ens[c]) \\
+			S(\ens) &\leq I(p, \bar{p}) + p S(\ens[b]) + \bar{p} S(\ens[d]).
+		\end{aligned}
+	\end{equation}
+	
+	Since $\ens$ is also the equal mixture of its two decompositions, we have $\ens = p\left(\frac{1}{2}\ens[a] + \frac{1}{2}\ens[b]\right) + \bar{p}\left(\frac{1}{2}\ens[c] + \frac{1}{2}\ens[d]\right)$, and concavity gives
+	\begin{equation}
+		S(\ens) \geq p S\left(\frac{1}{2}\ens[a] + \frac{1}{2}\ens[b]\right) + \bar{p}\left(\frac{1}{2}S(\ens[c]) + \frac{1}{2}S(\ens[d])\right).
+	\end{equation}
+	Subtracting this from the average of the two upper bounds eliminates $S(\ens)$, $S(\ens[c])$ and $S(\ens[d])$ and yields
+	\begin{equation}
+		p \, MS(\ens[a], \ens[b]) \leq I(p, \bar{p}).
+	\end{equation}
+	
+	Therefore $MS(\ens[a], \ens[b]) \leq \varphi(k)$ where $\varphi(k) = (1+k) I\left(\frac{1}{1+k},\frac{k}{1+k}\right) = (1+k)\log(1+k) - k \log k$. Since $\varphi$ is continuous and strictly increasing on $[0,1]$, taking the infimum over $k$ gives the result.
+\end{proof}
+
+\begin{coro}\label{pm-es-mixingDistanceIsDistance}
+	The mixing distance is a distance function on every ensemble space. Moreover, if $D(\ens[a]_i, \ens[a]) \to 0$, then $MS(\ens[a]_i, \ens[a]) \to 0$.
+\end{coro}
+
+\begin{proof}
+	Let $\varphi(k) = (1+k) I\left(\frac{1}{1+k},\frac{k}{1+k}\right)$ as before, and note that $\varphi(k) \to 0$ as $k \to 0$. This proves the second statement. For the first, by \ref{pm-es-mixingDistanceProp} we only need to show that different ensembles have non-zero distance. If $D(\ens[a], \ens[b]) = 0$, then $MS(\ens[a], \ens[b]) \leq \varphi(0) = 0$, and therefore $\ens[a] = \ens[b]$.
+\end{proof}
+
+\begin{coro}\label{pm-es-ensembleSpaceNoRays}
+	An ensemble space contains no ray. That is, given two different ensembles $\ens[a], \ens[b] \in \Ens$, there is an $r > 1$ such that the affine combination $r\ens[b] + (1-r)\ens[a]$ does not exist in $\Ens$.
+\end{coro}
+
+\begin{proof}
+	Suppose, to the contrary, that $\ens_r = r\ens[b] + (1-r)\ens[a]$ exists in $\Ens$ for all $r > 1$. By the definition of affine combination, $\ens[b] = \frac{r-1}{r}\ens[a] + \frac{1}{r}\ens_r$. For $r \geq 2$, let $k = \frac{1}{r-1} \in (0,1]$. We have
+	\begin{equation}
+		\tfrac{1}{1+k}\ens[a] + \tfrac{k}{1+k}\ens_r = \ens[b] = \tfrac{1}{1+k}\ens[b] + \tfrac{k}{1+k}\ens[b]
+	\end{equation}
+	and therefore $D(\ens[a], \ens[b]) \leq \frac{1}{r-1}$. Since $r$ can be arbitrarily large, $D(\ens[a], \ens[b]) = 0$ and, by \ref{pm-es-mixingDistanceIsDistance}, $\ens[a] = \ens[b]$, a contradiction.
+\end{proof}
+
+\begin{remark}
+	This is the sense in which an ensemble space extends over a bounded interval in each direction. Intuitively, if we could move away from an ensemble indefinitely, a vanishingly small amount of a sufficiently distant ensemble would be enough to hide any difference along that direction. In particular, the real line used to construct a convergent infinite mixture with a divergent submixture satisfies the axioms of ensemble and mixture, but it does not admit an entropy and is therefore not an ensemble space.
+\end{remark}
 \end{mathSection}
 
 The fact that the mixing entropy decreases from all directions as we get closer to an ensemble allows us to create a notion of open ball, which allows to prove the topology is at least Hausdorff.
@@ -6144,6 +6304,50 @@ One may therefore expect the Shannon entropy to be continuous in this topology. 
 
 While the standard topology does not make entropy continuous, the continuity of the entropy and statistical mixing forces the standard topology. That is, suppose $\tau$ is a topology on a space of finite-entropy probability densities such that statistical mixing $p\rho + \bar{p}\sigma$ and the entropy $S(\rho)=-\int_X \rho\log\rho\,d\mu$ are continuous. Then the mixing entropy $MS(\rho, \sigma)$ is continuous, which means $\tau$ must include the topology generated by $MS$, which is the standard strong topology on probability measures. Therefore, the standard topology is necessary but not sufficient: any physically meaningful ensemble topology with continuous entropy must refine the usual topology of probability measures.
 
+It turns out that adding the convergence of the entropy is enough. The resulting topology satisfies the axioms, and it is the coarsest topology that does so.
+
+\begin{thrm}[Coarsest topology for the standard cases]\label{pm-es-standardCasesCoarsestTopology}
+	Let $\Ens$ be the set of ensembles with finite entropy of a discrete classical, continuous classical or quantum ensemble space. Let $\|\cdot\|_1$ be, respectively, the $\ell^1$ norm, the $L^1$ norm or the trace norm. Let $\tau_S$ be the topology generated by the distance $\frac{1}{2}\|\ens[a]-\ens[b]\|_1 + |S(\ens[a]) - S(\ens[b])|$. Then:
+	\begin{enumerate}
+		\item $\Ens$ with the topology $\tau_S$ satisfies the axioms of ensemble, mixture and entropy
+		\item every topology with which $\Ens$, with the same mixing and entropy, satisfies the axioms contains $\tau_S$.
+	\end{enumerate}
+\end{thrm}
+
+\begin{proof}
+	For 1, since $\tau_S$ is generated by a distance, it is Hausdorff. The map $\ens \mapsto (\ens, S(\ens))$ identifies $\Ens$ with a subspace of the product of a separable normed space and $\mathbb{R}$, therefore $\tau_S$ is second countable. This satisfies the axiom of ensemble. The entropy is continuous by construction, and its other properties do not depend on the topology. The upper variability bound guarantees that mixtures of ensembles with finite entropy have finite entropy. We are left to show that mixing is continuous.
+	
+	Let $MS_p(\ens[a], \ens[b]) = S(p\ens[a] + \bar{p}\ens[b]) - p S(\ens[a]) - \bar{p}S(\ens[b])$ be the increase of entropy during mixing. By strict concavity and the upper variability bound, $0 \leq MS_p(\ens[a], \ens[b]) \leq I(p, \bar{p}) \leq 1$. First we show that $MS_p$ is continuous in each ensemble with respect to the norm. Let $\ens[a], \ens[a]' \in \Ens$. By the proof of \ref{pm-es-mixingDistanceStandardCases}, there exist $\ens[c], \ens[d] \in \Ens$ such that $\bar{\lambda}\ens[a] + \lambda\ens[c] = \bar{\lambda}\ens[a]' + \lambda\ens[d]$ with $\lambda = \frac{k}{1+k}$ and $k = \frac{1}{2}\|\ens[a] - \ens[a]'\|_1$. Note that
+	\begin{equation}
+		p(\bar{\lambda}\ens[a] + \lambda\ens[c]) + \bar{p}\ens[b] = \bar{\lambda}(p\ens[a] + \bar{p}\ens[b]) + \lambda(p\ens[c] + \bar{p}\ens[b]).
+	\end{equation}
+	On both sides, the entropy of the mixture with coefficient $\lambda$ is the average entropy of the components plus an increase between zero and $I(\lambda, \bar{\lambda})$. Therefore
+	\begin{equation}
+		MS_p(\bar{\lambda}\ens[a] + \lambda\ens[c], \ens[b]) = \bar{\lambda} MS_p(\ens[a], \ens[b]) + \lambda MS_p(\ens[c], \ens[b]) + \delta \quad \text{with} \quad |\delta| \leq I(\lambda, \bar{\lambda}).
+	\end{equation}
+	The same is true for $\ens[a]'$ and $\ens[d]$, with the same left-hand side. Taking the difference, and recalling that all entropy increases are between zero and one, we have
+	\begin{equation}
+		|MS_p(\ens[a], \ens[b]) - MS_p(\ens[a]', \ens[b])| \leq 2\lambda + 2 I(\lambda, \bar{\lambda}).
+	\end{equation}
+	The right side goes to zero as $\|\ens[a] - \ens[a]'\|_1 \to 0$ and does not depend on $p$ or $\ens[b]$. By symmetry, the same is true for the second argument.
+	
+	Next we show that $S(p\ens[a] + \bar{p}\ens[b])$ is continuous in $p$. Let $0 < p - q < 1$. Setting $r = p - q$ and $\ens = \frac{q}{\bar{r}}\ens[a] + \frac{\bar{p}}{\bar{r}}\ens[b]$, we have $p\ens[a] + \bar{p}\ens[b] = \bar{r}\ens + r\ens[a]$ and $q\ens[a] + \bar{q}\ens[b] = \bar{r}\ens + r\ens[b]$. Again, each entropy is the average entropy of the components plus an increase between zero and $I(r, \bar{r})$, therefore
+	\begin{equation}
+		|S(p\ens[a] + \bar{p}\ens[b]) - S(q\ens[a] + \bar{q}\ens[b])| \leq r|S(\ens[a]) - S(\ens[b])| + I(r, \bar{r}),
+	\end{equation}
+	which goes to zero as $q \to p$.
+	
+	Now let $p_n \to p$, $\ens[a]_n \to \ens[a]$ and $\ens[b]_n \to \ens[b]$ in $\tau_S$. The mixtures converge in the norm. For the entropy, we have
+	\begin{equation}
+		S(p_n\ens[a]_n + \bar{p}_n\ens[b]_n) = MS_{p_n}(\ens[a]_n, \ens[b]_n) + p_n S(\ens[a]_n) + \bar{p}_n S(\ens[b]_n).
+	\end{equation}
+	By the first bound, $MS_{p_n}(\ens[a]_n, \ens[b]_n) - MS_{p_n}(\ens[a], \ens[b]) \to 0$. By the second, $MS_{p_n}(\ens[a], \ens[b]) \to MS_p(\ens[a], \ens[b])$. Therefore the right side converges to $S(p\ens[a] + \bar{p}\ens[b])$. Mixing is continuous, and the axiom of mixture is satisfied.
+	
+	For 2, let $\tau$ be a topology with which $\Ens$ satisfies the axioms, and let $\ens[a]_n \to \ens[a]$ in $\tau$. By \ref{pm-es-mixingEntropyConverge}, $MS(\ens[a]_n, \ens[a]) \to 0$. By the lower bound above, which also holds in the quantum case with the trace norm,\footnote{See theorem 14 in \href{https://arxiv.org/abs/0806.4472}{arXiv:0806.4472}.} $\|\ens[a]_n - \ens[a]\|_1 \to 0$. Since the entropy is continuous in $\tau$, $S(\ens[a]_n) \to S(\ens[a])$. Therefore every sequence that converges in $\tau$ converges to the same limit in $\tau_S$. Since $\tau$ is second countable, this is enough to conclude that $\tau$ contains $\tau_S$.
+\end{proof}
+
+Note that the axioms only fix the least that the topology must contain. The physically meaningful topology may still be finer, for example if the expectation of other quantities must be continuous as well.
+
 \subsection{Continuity of affine combinations}
 
 \begin{insight}
@@ -6510,6 +6714,8 @@ S\left(\frac{1}{2}\ens[a]+\frac{1}{2}\ens[b]\right)
 \frac{1}{2}S(\ens[b])
 \]
 is non-negative, symmetric, vanishes only when \(\ens[a]=\ens[b]\), and is bounded above by one. Thus it behaves like a pseudo-distance, though it need not satisfy the triangle inequality. In the standard classical case it coincides with the Jensen--Shannon divergence, and in the quantum case with the quantum Jensen--Shannon divergence. It is therefore natural to ask whether \(MS\), \(\sqrt{MS}\), or a related entropic construction can define a useful uniformity or Cauchy structure on ensemble spaces. Such a structure may provide the right notion of completeness for infinite mixtures and may clarify the relationship between the intrinsic topology of an ensemble space and possible embeddings into topological vector spaces.
+
+The mixing distance (definition \ref{pm-es-mixingDistance}) provides a partial answer. It is defined by the convex structure alone, the entropy makes it a distance function, and the finite mixtures of every infinite mixture are Cauchy with respect to it. This leads to mixture completeness (definition \ref{pm-es-mixtureComplete}). If a mixture complete space has entropy bounded below, all submixtures and all reorderings of a convergent infinite mixture converge. With the topology of theorem \ref{pm-es-standardCasesCoarsestTopology}, discrete classical and quantum ensemble spaces are mixture complete, while continuous classical ensemble spaces are mixture complete if and only if the phase space has finite volume. The proofs are in the notes attached to \href{https://github.com/assumptionsofphysics/book/issues/39}{issue 39}. What remains is to understand whether mixture completeness can be physically justified, which quantities other than the entropy must stay bounded, and what the correct requirement is for the continuous classical case.
 
 \openproblem{Classicality as reducibility}{pm-es-reducibility}{Ensemble spaces}{Convex spaces}{}
 {We still need a solid characterization of the ensemble space for classical theories. Effectively, we are looking for a characterization of a convex space to be a simplex without extreme points, such that the extreme points can be understood as limits, and not elements of the convex space.}
