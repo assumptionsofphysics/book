@@ -1443,7 +1443,7 @@ Thinking of ensembles and the variability of their instances, then, makes it cle
 \begin{axiom}[Axiom of entropy]\label{pm-es-axiomEntropy}
 	Every ensemble is associated with an \textbf{entropy} which quantifies the variability of the instances within an ensemble. Formally, an ensemble space $\Ens$ is equipped with a function $S : \Ens \to \mathbb{R}$, defined up to a positive multiplicative constant representing the unit numerical value. The entropy has the following properties:
 	\begin{itemize}
-		\item \textbf{Continuity}\footnote{Currently, we are imposing that the entropy is continuous. There may be a chance that this requirement is redundant, as strict concavity and the upper variability bound may already impose this. We have found proofs that show that real-valued convex/concave functions of real values are continuous. These proofs fail at the extreme points, but the upper variability bound may fix this. Another open question is whether differentiability is also an independent requirement.}
+		\item \textbf{Continuity}\footnote{Currently, we are imposing that the entropy is continuous. In finite dimensions, this is redundant if the topology is Hausdorff. In that case, the affine functionals are continuous: the proof of \ref{pm-es-affineFunctionalContinuous} uses the entropy only to have unique limits and unique affine combinations, and both follow if the topology is Hausdorff and mixing is continuous. Therefore the topology is at least as fine as the one of the vector space, in which a concave function is continuous at the internal points. The upper variability bound extends this to all ensembles. Let $\ens[d]$ be an internal point. For all $\ens$ and $p \in (0,1)$, $p\ens[d] + \bar{p}\ens$ is an internal point and $S(p\ens[d] + \bar{p}\ens) - pS(\ens[d]) - \bar{p}S(\ens)$ is between $0$ and $I(p,\bar{p})$, which goes to zero as $p \to 0$. If the topology is only $\mathsf{T}_0$, the requirement is not redundant: for the Shannon entropy of a two-state system with the topology of \ref{pm-es-realIntervalRightTopology}, mixing is continuous but the entropy is not. In infinite dimensions it is not redundant even if the topology is Hausdorff, as shown in \ref{pm-es-lessonEntropyContinuity}. Another open question is whether differentiability is also an independent requirement.}
 		\item \textbf{Strict concavity}: $S(p\ens[a] + \bar{p} \ens[b]) \geq p S(\ens[a]) + \bar{p} S(\ens[b])$ with the equality holding if and only if $\ens[a] = \ens[b]$ or $p \in \{0,1\}$
 		\item \textbf{Upper variability bound}: there exists a universal function $I(p, \bar{p})$ (i.e. the same for all ensemble spaces) such that $S(p\ens[a] + \bar{p} \ens[b]) \leq I(p, \bar{p}) + p S(\ens[a]) + \bar{p} S(\ens[b])$; if the equality holds for one $p \in (0,1)$, then it holds for all $p \in [0,1]$, $\ens[a]$ and $\ens[b]$ are \textbf{mutually exclusive} or \textbf{orthogonal}, noted $\ens[a] \ortho \ens[b]$
 		\item \textbf{Mixtures preserve orthogonality}:\footnote{It is unclear whether ``mixtures preserve orthogonality'' is an independent axiom. Intuitively, the following argument tells us that it is. Take the 2-dimensional simplex (i.e. a triangle) that represents a classical discrete probability space over three elements. Take the standard entropy, which will satisfy ``mixtures preserve orthogonality''. This is because the middle point has entropy $\log 3$. We can imagine redefining the entropy so that it is a little bit lower in the center but it is unchanged on the sides. However, one needs to provide an actual example and show that it satisfies all axioms. It may also be that only one direction of the implication is an independent axiom. That is, that orthogonality with the components implies orthogonality with the mixtures. This is what does not hold for separateness.} $\ens[a] \ortho \ens[b]$ and $\ens[a] \ortho \ens[c]$ if and only if $\ens[a] \ortho p \ens[b] + \bar{p} \ens[c]$ for any $p \in (0,1)$
@@ -1577,64 +1577,76 @@ We note that the Shannon entropy in our framework does not represent an absolute
 
 \begin{mathSection}
 \begin{thrm}[Uniqueness of entropy]\label{pm-es-entropyUnique}
-	If there exists an ensemble space with an infinite set of orthogonal ensembles, then the entropy of the coefficients $I(p,\bar{p})$ is the Shannon entropy. That is, $I(p,\bar{p}) = - \kappa \left(p \log p + \bar{p} \log \bar{p}\right)$ where $\kappa>0$ is the arbitrary multiplicative constant for the entropy. For a mixture of arbitrarily many elements, $I(\{p_i\}) = - \kappa \sum_i p_i \log p_i$.
+	If there exists an ensemble space with three distinct pairwise orthogonal ensembles, then the entropy of the coefficients $I(p,\bar{p})$ is the Shannon entropy. That is, $I(p,\bar{p}) = - \kappa \left(p \log p + \bar{p} \log \bar{p}\right)$ where $\kappa>0$ is the arbitrary multiplicative constant for the entropy. For a mixture of finitely many pairwise orthogonal ensembles, in any ensemble space, the increase of entropy is $I(\{p_i\}) = - \kappa \sum_i p_i \log p_i$.
 \end{thrm}
 
 \begin{proof}
-	Since the upper entropy bound has to be the same for all spaces, let us assume that $\Ens$ is such that it contains countably many orthogonal ensembles $\{\ens_l\}_{l=1}^{\infty}$. Since mixtures preserve orthogonality, for any convex combinations $\sum_i p_i \ens[a]_i$ of finitely many $\{\ens[a]_i\}_{i=1}^{n} \subset \{\ens_l\}_{l=1}^{\infty}$,  we have $S(\sum_i p_i \ens[a]_i ) = I_n(p_1, p_2, \dots, p_n) + \sum_i p_i S(\ens[a]_i)$ where $I_n$ is a function of the mixing coefficients only. Note that, given commutativity, the order of the $p_i$ does not matter and, since the coefficients can be zero, we must have $I_n(p_1, p_2, \dots, p_n) = I_{n+1}(p_1, p_2, \dots, p_n, 0)$. Therefore we can think of $I$ as a function of the coefficients and write $I(\{p_i\}_{i=1}^{n})$. Note that since we can write $I(\{p_i\}_{i=1}^{n}) = S(\sum_i p_i \ens[a]_i ) - \sum_i p_i S(\ens[a]_i)$, and both entropy and mixing are continuous, then $I$ is continuous.
-	
-	We now show that $I\left(\left\{\frac{1}{n}\right\}_{i=1}^{n}\right) = \kappa \log n$ with $\kappa > 0$. That is, the maximum increase of entropy for a uniform distribution is proportional to the logarithm of the number of cases. Pick two positive integers $n, m \in \mathbb{Z}^+$. Pick $nm$ elements $\ens[a]_{jk} \in \{\ens_l\}_{l=1}^{\infty}$ where $1\leq j \leq n$ and $1 \leq  k \leq m$. We have:
+	Since the upper entropy bound has to be the same for all spaces, let us assume that $\Ens$ is such that it contains three distinct pairwise orthogonal ensembles $\ens[a]$, $\ens[b]$ and $\ens[c]$. We write $I(p)$ for $I(p,\bar{p})$. Since $\ens[a] \ortho \ens[b]$, we have $I(p) = S(p\ens[a] + \bar{p}\ens[b]) - pS(\ens[a]) - \bar{p}S(\ens[b])$ for all $p \in [0,1]$. This tells us that:
+	\begin{itemize}
+		\item $I(0) = I(1) = 0$
+		\item $I(p) > 0$ for $p \in (0,1)$, since the entropy is strictly concave and $\ens[a] \neq \ens[b]$
+		\item $I$ is concave, since $S$ is concave and the other terms are linear in $p$, and it is therefore continuous on $(0,1)$
+		\item $I(p) = I(\bar{p})$: since $p\ens[b] + \bar{p}\ens[a] = \bar{p}\ens[a] + p\ens[b]$, the upper variability bound gives $I(\bar{p}) \leq I(p)$ for all $p$, and therefore also $I(p) \leq I(\bar{p})$.
+	\end{itemize}
+
+	We now calculate the entropy of the same mixture in two different ways. Let $x, y, z \in (0,1)$ such that $x + y + z = 1$. We can obtain $x\ens[a] + y\ens[b] + z\ens[c]$ by first selecting between $\ens[a]$ and the rest, and then between $\ens[b]$ and $\ens[c]$, or by first selecting between $\ens[b]$ and the rest, and then between $\ens[a]$ and $\ens[c]$. Since mixtures preserve orthogonality, $\ens[a]$ is orthogonal to the mixtures of $\ens[b]$ and $\ens[c]$, and $\ens[b]$ is orthogonal to the mixtures of $\ens[a]$ and $\ens[c]$. Therefore each selection increases the entropy by the maximum amount, and we have
 	\begin{equation}
 		\begin{aligned}
-			S\left(\sum_{j=1}^{n}\sum_{k=1}^{m} \frac{1}{n}\frac{1}{m} \ens[a]_{jk}\right) &= I\left(\left\{ \frac{1}{n}\frac{1}{m}\right\}_{i=1}^{nm}\right) + \sum_{j=1}^{n}\sum_{k=1}^{m} \frac{1}{n}\frac{1}{m} S\left(\ens[a]_{jk}\right) \\
-			= S\left(\sum_{j=1}^{n} \frac{1}{n} \sum_{k=1}^{m} \frac{1}{m} \ens[a]_{jk}\right)  &=I\left(\left\{ \frac{1}{n}\right\}_{i=1}^{n}\right) + \sum_{j=1}^{n} \frac{1}{n} S\left(\sum_{k=1}^{m}\frac{1}{m}\ens[a]_{jk}\right) \\
-			&=I\left(\left\{ \frac{1}{n}\right\}_{i=1}^{n}\right) + \sum_{j=1}^{n} \frac{1}{n}\left(I\left(\left\{ \frac{1}{m}\right\}_{i=1}^{m}\right) +  \sum_{k=1}^{m}\frac{1}{m}S\left(\ens[a]_{jk}\right)\right) \\
-			&=I\left(\left\{ \frac{1}{n}\right\}_{i=1}^{n}\right) + I\left(\left\{ \frac{1}{m}\right\}_{i=1}^{m}\right) + \sum_{j=1}^{n} \sum_{k=1}^{m}\frac{1}{n}\frac{1}{m}S\left(\ens[a]_{jk}\right).
+			S(x\ens[a] + y\ens[b] + z\ens[c]) &= I(x) + \bar{x} I\left(\frac{y}{\bar{x}}\right) + xS(\ens[a]) + yS(\ens[b]) + zS(\ens[c]) \\
+			&= I(y) + \bar{y} I\left(\frac{x}{\bar{y}}\right) + xS(\ens[a]) + yS(\ens[b]) + zS(\ens[c]).
 		\end{aligned}
 	\end{equation}
-	Therefore
+	Therefore\footnote{This is known as the fundamental equation of information. See J. Acz\'el and Z. Dar\'oczy, \emph{On Measures of Information and Their Characterizations}, Academic Press (1975). The solution by integration follows H. Tverberg, \emph{A new derivation of the information function}, Math. Scand. 6 (1958), 297--298.}
 	\begin{equation}
-		\begin{aligned}
-			I\left(\left\{ \frac{1}{nm}\right\}_{i=1}^{nm}\right) &=I\left(\left\{ \frac{1}{n}\right\}_{i=1}^{n}\right) + I\left(\left\{ \frac{1}{m}\right\}_{i=1}^{m}\right).
-		\end{aligned}
+		I(x) + \bar{x} I\left(\frac{y}{\bar{x}}\right) = I(y) + \bar{y} I\left(\frac{x}{\bar{y}}\right).
 	\end{equation}
-	Note that $f(n) = I\left(\left\{ \frac{1}{n}\right\}_{i=1}^{n}\right)$ is a function of $n$ only, such that $f(nm) = f(n) + f(m)$. Since entropy is concave, $I$ is symmetric and concave and it reaches its maximum when all coefficients are equal. Since adding a coefficient equal to zero does not change its value, we have
+
+	It is convenient to use amounts instead of probabilities. For $u, v > 0$, let $G(u,v) = (u+v) I\left(\frac{u}{u+v}\right)$. Note that $G$ is symmetric and that $G(\lambda u, \lambda v) = \lambda G(u, v)$ for $\lambda > 0$. Given $u, v, w > 0$, set $x = \frac{w}{u+v+w}$ and $y = \frac{u}{u+v+w}$ in the previous equation and multiply by $u+v+w$. We have
 	\begin{equation}
-		f(n)=I\left(\frac{1}{n},\ldots,\frac{1}{n},0\right)
-		\leq I\left(\frac{1}{n+1},\ldots,\frac{1}{n+1}\right)=f(n+1).
+		G(u,v) + G(u+v,w) = G(v,w) + G(u,v+w).
 	\end{equation}
-	Therefore $f$ is increasing. Now let $k_j=\left\lfloor j\log_2 n\right\rfloor$, then $2^{k_j}\leq n^j<2^{k_j+1}$. We have
+	Now let $k(s) = G(1,s)$, so that $G(u,v) = u \, k\left(\frac{v}{u}\right)$. For $u=1$, $v=s$ and $w=t$ we have
 	\begin{equation}
-		k_j f(2)\leq j f(n)\leq(k_j+1)f(2).
+		k(s) + (1+s) \, k\left(\frac{t}{1+s}\right) = s \, k\left(\frac{t}{s}\right) + k(s+t).
 	\end{equation}
-	Dividing by $j$ and taking the limit as $j\to\infty$, we have $\frac{k_j}{j}\to\log n$ and therefore $f(n)=f(2)\log n$. Setting $\kappa=f(2)$, we have $f(n)=\kappa\log n$. Since the entropy is strictly concave, $\kappa>0$.
-	
-	We now show that if the coefficients $p_i$ are rationals, $I_n\left(\left\{ p_i\right\}_{i=1}^{n}\right) = - \kappa \sum_{i=1}^{n} p_i \log p_i$. Let $\{p_i\}_{i=1}^{n}$ be positive rational coefficients for a convex combination. We can write them as $p_i = \frac{m_i}{m}$ where $\{m_i\}, m \in \mathbb{Z}^+$ and $m$ is the least common denominator. Since $p_i$ are the coefficients of a convex combination, we must have $\sum_{i=1}^{n} m_i = m$. Since $m_i$ is a positive integer, we can write $m_i = \sum_{j=1}^{m_i} 1$. We now take $m$ orthogonal ensembles $\ens[a]_{ij}$ where $1 \leq i \leq n$ and $1 \leq j \leq m_i$. We have
+
+	We show that $k$ is continuously differentiable. Integrating over $t \in [1,2]$ and changing variables, we have
 	\begin{equation}
-		\begin{aligned}
-			S\left(\sum_{i=1}^{n}\sum_{j=1}^{m_i} \frac{1}{m} \ens[a]_{ij}\right) &= I\left(\left\{ \frac{1}{m}\right\}_{i=1}^{m}\right) + \sum_{i=1}^{n}\sum_{j=1}^{m_i} \frac{1}{m} S\left(\ens[a]_{ij}\right) \\
-			&= \kappa \log m + \sum_{i=1}^{n}\sum_{j=1}^{m_i} \frac{1}{m} S\left(\ens[a]_{ij}\right) \\
-		\end{aligned}
+		k(s) = \int_{1+s}^{2+s} k(r) \, dr + s^2 \int_{1/s}^{2/s} k(r) \, dr - (1+s)^2 \int_{1/(1+s)}^{2/(1+s)} k(r) \, dr.
 	\end{equation}
+	Since $I$ is continuous on $(0,1)$, $k$ is continuous. Therefore the right side is continuously differentiable, and so is $k$.
+
+	We can then take the derivative with respect to $t$, which gives
 	\begin{equation}
-		\begin{aligned}
-			= S\left(\sum_{i=1}^{n} \frac{m_i}{m} \sum_{j=1}^{m_i} \frac{1}{m_i} \ens[a]_{ij}\right)  &=I\left(\left\{ \frac{m_i}{m}\right\}_{i=1}^{n}\right) + \sum_{i=1}^{n} \frac{m_i}{m}  S\left(\sum_{j=1}^{m_i} \frac{1}{m_i} \ens[a]_{ij}\right) \\
-			&=I\left(\left\{ p_i\right\}_{i=1}^{n}\right) + \sum_{i=1}^{n} \frac{m_i}{m}\left(I\left(\left\{ \frac{1}{m_i}\right\}_{i=1}^{m_i}\right) + \sum_{j=1}^{m_i} \frac{1}{m_i} S\left(\ens[a]_{ij}\right)\right) \\
-			&=I\left(\left\{ p_i\right\}_{i=1}^{n}\right) + \sum_{i=1}^{n} \frac{m_i}{m} I\left(\left\{ \frac{1}{m_i}\right\}_{i=1}^{m_i}\right) + \sum_{i=1}^{n} \frac{m_i}{m} \sum_{j=1}^{m_i} \frac{1}{m_i}S\left(\ens[a]_{ij}\right) \\
-			&=I\left(\left\{ p_i\right\}_{i=1}^{n}\right) + \sum_{i=1}^{n} p_i \kappa \log m_i + \sum_{i=1}^{n}  \sum_{j=1}^{m_i} \frac{1}{m} S\left(\ens[a]_{ij}\right).
-		\end{aligned}
+		k'\left(\frac{t}{1+s}\right) = k'\left(\frac{t}{s}\right) + k'(s+t).
 	\end{equation}
-	Therefore
+	For $\alpha > 1$, let $L(\alpha) = k'\left(\frac{1}{\alpha-1}\right)$. If we set $\alpha = \frac{s+t}{t}$ and $\beta = \frac{1+s+t}{s+t}$, then $\alpha\beta = \frac{1+s+t}{t}$ and the equation becomes $L(\alpha\beta) = L(\alpha) + L(\beta)$. All pairs $\alpha,\beta > 1$ can be obtained this way. Since $L$ is continuous, $L(\alpha) = \kappa \log \alpha$ for some constant $\kappa$. Therefore $k'(s) = \kappa \log \frac{1+s}{s}$ and
 	\begin{equation}
-		\begin{aligned}
-			\kappa \log m &= I\left(\left\{ p_i\right\}_{i=1}^{n}\right) + \sum_{i=1}^{n} p_i \kappa \log m_i \\
-			I\left(\left\{ p_i\right\}_{i=1}^{n}\right) &= \kappa \log m - \sum_{i=1}^{n} p_i \kappa \log m_i = \sum_{i=1}^{n} p_i \kappa \log m - \sum_{i=1}^{n} p_i \kappa \log m_i \\
-			&= - \sum_{i=1}^{n} p_i \kappa \log \frac{m_i}{m} = - \kappa \sum_{i=1}^{n} p_i \log p_i.
-		\end{aligned}
+		k(s) = \kappa \left( (1+s) \log (1+s) - s \log s \right) + C.
 	\end{equation}
-	
-	Lastly, let $\{p_i\}_{i=1}^{n}$ be coefficients for a convex combination, not necessarily rational. Since $I$ is continuous and $p_i$ can be approximated with rational values to an arbitrary level of precision, we will have $I\left(\left\{ p_i\right\}_{i=1}^{n}\right) = - \kappa \sum_{i=1}^{n} p_i \log p_i$. In the case of $n=2$, we have $I(p_1, p_2) = - \kappa p_1 \log p_1 - \kappa p_2 \log p_2$.	
+	Since $G$ is symmetric, $k(s) = s \, k\left(\frac{1}{s}\right)$. The first term satisfies this relationship, therefore $C = sC$ for all $s > 0$, which means $C=0$. For $p \in (0,1)$ we have
+	\begin{equation}
+		I(p) = G(p,\bar{p}) = p \, k\left(\frac{\bar{p}}{p}\right) = - \kappa \left(p \log p + \bar{p} \log \bar{p}\right).
+	\end{equation}
+	The same is true for $p \in \{0,1\}$, where both sides are zero. Since $\kappa = I\left(\frac{1}{2}\right)$, we have $\kappa > 0$.
+
+	Lastly, let $\{\ens[a]_i\}_{i=1}^{n}$ be pairwise orthogonal ensembles and let $\{p_i\}_{i=1}^{n}$ be the coefficients of a convex combination, which we can assume to be all different from zero. We show by induction that $S(\sum_i p_i \ens[a]_i) = - \kappa \sum_i p_i \log p_i + \sum_i p_i S(\ens[a]_i)$. The case $n=1$ is trivial. For $n > 1$, since mixtures preserve orthogonality, $\ens[a]_1$ is orthogonal to the mixture of the others, whose coefficients are $\frac{p_i}{\bar{p}_1}$. The total increase of entropy is therefore
+	\begin{equation}
+		- \kappa \left(p_1 \log p_1 + \bar{p}_1 \log \bar{p}_1\right) - \bar{p}_1 \kappa \sum_{i=2}^{n} \frac{p_i}{\bar{p}_1} \log \frac{p_i}{\bar{p}_1} = - \kappa \sum_{i=1}^{n} p_i \log p_i.
+	\end{equation}
 \end{proof}
+
+\begin{remark}
+	The proof uses neither the continuity of the entropy nor that of mixing. What fixes the entropy is that a selection among three mutually exclusive ensembles can be made in different orders, and the result must not depend on the order. With only two there is a single selection, and nothing to compare.
+
+	In fact, two orthogonal ensembles are not enough. Consider a classical system with two states, or a qubit, with the linear entropy $S(\ens[a]) = 2\kappa\left(1 - \sum_i a_i^2\right)$ or $S(\rho) = 2\kappa\left(1 - \tr(\rho^2)\right)$. In both cases the space is a ball of radius one, a segment or the Bloch ball, and $S(r) = \kappa(1 - |r|^2)$ where $r$ is the position in the ball. We have
+	\begin{equation}
+		S(pr + \bar{p}s) = pS(r) + \bar{p}S(s) + \kappa p\bar{p} |r-s|^2.
+	\end{equation}
+	Since $|r - s| \leq 2$, the axiom of entropy is satisfied with $I(p,\bar{p}) = 4 \kappa p \bar{p}$. The bound is saturated only by opposite points on the surface, which are the same pairs that are orthogonal for the usual entropy. Since each ensemble is orthogonal to at most one other, which is an extreme point and therefore a mixture only of itself, mixtures preserve orthogonality. Therefore a two-state system or a qubit, taken alone, does not determine its entropy. It is determined because $I$ is universal, and there are systems with three mutually exclusive ensembles, such as a pair of qubits.
+
+	With three states the linear entropy fails. The pure states $x_1$, $x_2$ and $x_3$ are pairwise orthogonal, but mixing $x_1$ with $\frac{1}{2}x_2 + \frac{1}{2}x_3$ increases the entropy by only $3 \kappa p \bar{p}$. Therefore mixtures do not preserve orthogonality.
+\end{remark}
 
 \begin{coro}
 	The unit for the entropy is determined (up to the physical dimension) by the maximum of the entropy of the coefficients $I\left(\frac{1}{2}, \frac{1}{2}\right)$. If the entropy is measured in bits, then $I\left(\frac{1}{2}, \frac{1}{2}\right) = 1$.
@@ -1669,7 +1681,7 @@ Quantum states have a lower bound on the entropy. If two pure states have an ove
 \end{prop}
 
 \begin{proof}
-	For 1, let $\ens[a] \in \Ens$ and $p \in (0,1)$. We have $S(p\ens[a] + \bar{p}\ens[a]) = S(\ens[a]) < I(p,\bar{p}) + p S(\ens[a]) + \bar{p} S(\ens[a])$. Therefore $\ens[a]$ is not orthogonal to itself as it does not saturate the upper bound.
+	For 1, let $\ens[a] \in \Ens$ and $p \in (0,1)$. Since $I(p,\bar{p}) > 0$ by \ref{pm-es-entropyUnique}, we have $S(p\ens[a] + \bar{p}\ens[a]) = S(\ens[a]) < I(p,\bar{p}) + p S(\ens[a]) + \bar{p} S(\ens[a])$. Therefore $\ens[a]$ is not orthogonal to itself as it does not saturate the upper bound.
 	
 	For 2, note that the upper entropy bound is symmetric in $\ens[a]$ and $\ens[b]$.
 	
@@ -5882,7 +5894,7 @@ This example shows how one can have a topological convex space that embeds in a 
 
 Note that the topology in the example is $\mathsf{T}_0$ but not $\mathsf{T}_1$. The existence of an entropy function forces the space to be at least Hausdorff, therefore this is not a valid ensemble space.
 
-\begin{example}[Real interval with right topology]
+\begin{example}[Real interval with right topology]\label{pm-es-realIntervalRightTopology}
 	Let $\Ens$ be the interval $[0,1] \subset \mathbb{R}$ with the topology generated by sets of the form $(r,1]$. Since the topology is not $\mathsf{T}_1$, it cannot be an ensemble space, but the mixing operation is continuous.
 \end{example}
 
