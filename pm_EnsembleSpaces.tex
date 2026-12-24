@@ -1106,11 +1106,25 @@ Given a set of ensembles $A$, we can ask for all ensembles that can be construct
 \end{proof}
 \end{mathSection}
 
-There may be a relationship between the algebraic notion of $\sigma$-convexity and the topological notion of interior. For example, let $U$ be a convex open set. While it need not be closed convex, is it $\sigma$-convex? The idea is that convexity can only return points that are ``inside'' the set, and $\sigma$-convexity is required to fill in all the limits. If that is true, it would be natural to look at some sort of converse, though it is not clear, at this point, what that would be.
+We can ask how the algebraic notion of $\sigma$-convexity relates to the topological notion of interior. For example, let $U$ be a convex open set. While it need not be closed convex, is it $\sigma$-convex? Physically, if a verifiable statement about ensembles survives every finite mixture, does it survive every infinite one? One may expect so, since convexity should only return points that are ``inside'' the set. However, the axioms alone do not guarantee it: without a completeness requirement, an infinite mixture can even be an extreme point of the space.
 
-\begin{conj}
-	Let $U \subseteq \Ens$ be a convex open set. Then $U$ is $\sigma$-convex.
-\end{conj}
+\begin{mathSection}
+\begin{prop}\label{pm-es-convexOpenNotSigmaConvex}
+	A convex open set need not be $\sigma$-convex.
+\end{prop}
+
+\begin{proof}
+	Let $X = \{x_i\}_{i=1}^{\infty}$ be the pure states of a discrete classical ensemble space and let $\ens[m] = \sum_{i=1}^{\infty} p_i x_i$ with $p_i > 0$ for all $i$ and finite Shannon entropy (for example, $p_i = 2^{-i}$). Let $\Ens$ be the set of all finite mixtures of $\ens[m]$ and elements of $X$, equipped with the Shannon entropy $S$ (\ref{pm-es-axiomEntropy}). That is, we can prepare each pure state, we have a single procedure that prepares $\ens[m]$, and we can only select among finitely many procedures. As topology, take the one in which ensembles converge if and only if they converge in total variation and their entropy converges.
+
+	This is an ensemble space. The topology is that of a subspace of $\ell^1 \times \mathbb{R}$, through the map $\ens \mapsto (\ens, S(\ens))$, and is therefore Hausdorff and second countable. The entropy is continuous by construction, and its other properties are those of the Shannon entropy. For the continuity of mixing, let $\eta(u) = -u \log u$ and note that $\eta(u+v) \leq \eta(u) + \eta(v)$ if $u + v \leq 1$. If $\ens[a]_n \to \ens[a]$, $\ens[b]_n \to \ens[b]$ and $\lambda_n \to \lambda$, the terms in the entropy of $\lambda_n \ens[a]_n + \bar{\lambda}_n \ens[b]_n$ converge and are bounded by the corresponding terms for $\lambda_n \ens[a]_n$ and $\bar{\lambda}_n \ens[b]_n$, whose sum is $\eta(\lambda_n) + \eta(\bar{\lambda}_n) + \lambda_n S(\ens[a]_n) + \bar{\lambda}_n S(\ens[b]_n)$, which converges to the sum of its limiting terms. By dominated convergence, the entropy of the mixture converges.
+
+	In this space, $\ens[m]$ is an extreme point. Every element is of the form $\alpha \ens[m] + \sum_i \beta_i x_i$ with finitely many non-zero $\beta_i$. It assigns probability $\alpha p_i$ to all but finitely many $x_i$, so $\alpha$ is determined by the ensemble, and the $\alpha$ of a mixture is the mixture of the $\alpha$. Since $\alpha \leq 1$, and $\alpha = 1$ only for $\ens[m]$, a non-trivial mixture can equal $\ens[m]$ only if both components are $\ens[m]$. Now let $U = \Ens \setminus \{\ens[m]\}$. It is open because the space is Hausdorff, and it is convex because $\ens[m]$ is an extreme point. It contains all $x_i$. However, the finite mixtures $\sum_{i=1}^{n} \frac{p_i}{P_n} x_i$ (with $P_n = \sum_{i=1}^{n} p_i$) converge to $\ens[m]$ in total variation, and so does their entropy. Therefore the infinite mixture $\sum_{i=1}^{\infty} p_i x_i = \ens[m]$ is not in $U$, and $U$ is not $\sigma$-convex.
+\end{proof}
+
+\begin{remark}
+	What fails in this counterexample is completeness: the tails $\sum_{i>n} \frac{p_i}{\bar{P}_n} x_i$ (with $\bar{P}_n = \sum_{i > n} p_i$) are missing from $\Ens$, so $\ens[m]$ cannot be decomposed into a finite part and a tail. In the standard classical and quantum spaces, convex open sets are $\sigma$-convex; what completeness condition ensures this in general remains open. \draftcomment{For more details on completeness, see \ref{pm-es-ensembleSpaceCompleteness}.} Note also that the converse fails trivially: a singleton $\{\ens\}$ is $\sigma$-convex, yet is not open whenever $\Ens$ has more than one ensemble.
+\end{remark}
+\end{mathSection}
 
 We close this subsection by showing a useful relationship between convexity and topology. Namely, the hull of finitely many elements is a compact set.
 
