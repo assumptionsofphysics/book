@@ -1106,56 +1106,23 @@ Given a set of ensembles $A$, we can ask for all ensembles that can be construct
 \end{proof}
 \end{mathSection}
 
-We can ask how the algebraic notion of $\sigma$-convexity relates to the topological notion of interior. Let $U$ be a convex open set. While it need not be closed convex, is it $\sigma$-convex? Physically, if a verifiable statement about ensembles survives every finite mixture, does it survive every infinite one? One may expect so, since convexity should only return points that are ``inside'' the set. However, the axioms alone do not guarantee it. We need two additional conditions: that an infinite mixture converges whenever the entropy of its finite mixtures is bounded, and that the entropy, which we will introduce in \ref{pm-es-axiomEntropy}, is bounded below. The first is a form of completeness.
+We can ask how the algebraic notion of $\sigma$-convexity relates to the topological notion of interior. For example, let $U$ be a convex open set. While it need not be closed convex, is it $\sigma$-convex? Physically, if a verifiable statement about ensembles survives every finite mixture, does it survive every infinite one? One may expect so, since convexity should only return points that are ``inside'' the set. However, the axioms alone do not guarantee it: without a completeness requirement, an infinite mixture can even be an extreme point of the space.
 
 \begin{mathSection}
-\begin{prop}\label{pm-es-convexOpenSigmaConvex}
-	Let $\Ens$ be an ensemble space in which the entropy is bounded below and every infinite mixture whose finite mixtures have bounded entropy converges. Let $U \subseteq \Ens$ be a convex open set. Then $U$ is $\sigma$-convex.
+\begin{prop}\label{pm-es-convexOpenNotSigmaConvex}
+	A convex open set need not be $\sigma$-convex.
 \end{prop}
 
 \begin{proof}
-	Let $\ens[m] = \sum_{i=1}^{\infty} p_i \ens_i$ be an infinite mixture with $\ens_i \in U$. We need to show that $\ens[m] \in U$. We can drop all elements with $p_i = 0$. If only finitely many elements are left, $\ens[m] \in U$ because $U$ is convex. We can therefore assume $p_i > 0$ for all $i$. Let $P_n = \sum_{i=1}^{n} p_i$, $\bar{P}_n = 1 - P_n$ and $\ens[m]_n = \sum_{i=1}^{n} \frac{p_i}{P_n} \ens_i$. Recall that limits are unique by \ref{pm-es-Hausdorff}. We measure the entropy in bits, so that $I$ is the Shannon entropy in base two by \ref{pm-es-entropyUnique}.
-
-	First, we show that what is left of the mixture after the first $n$ elements is an ensemble. For $n' > n$, let $\ens[t]_{n,n'}$ be the finite mixture of $\ens_{n+1}, \dots, \ens_{n'}$ with coefficients proportional to $p_i$. We have $\ens[m]_{n'} = \frac{P_n}{P_{n'}} \ens[m]_n + \left(1 - \frac{P_n}{P_{n'}}\right) \ens[t]_{n,n'}$. By concavity
-	\begin{equation}
-		\left(1 - \tfrac{P_n}{P_{n'}}\right) S(\ens[t]_{n,n'}) \leq S(\ens[m]_{n'}) - \tfrac{P_n}{P_{n'}} S(\ens[m]_n).
-	\end{equation}
-	For fixed $n$, the right side is bounded because $S(\ens[m]_{n'}) \to S(\ens[m])$, and $1 - \frac{P_n}{P_{n'}} \geq 1 - \frac{P_n}{P_{n+1}} > 0$. Therefore the entropy of $\ens[t]_{n,n'}$ is bounded above and, by assumption, below. Since these are the finite mixtures of $\sum_{i > n} \frac{p_i}{\bar{P}_n} \ens_i$, the infinite mixture converges to an ensemble $\ens[t]_n$. By continuity of mixing and of the entropy we have
-	\begin{equation}
-		\ens[m] = P_n \ens[m]_n + \bar{P}_n \ens[t]_n \quad \text{and} \quad \bar{P}_n S(\ens[t]_n) \leq S(\ens[m]) - P_n S(\ens[m]_n) \to 0.
-	\end{equation}
-
-	Second, we construct a single ensemble in which the later elements are over-represented. Since $\bar{P}_n \to 0$, we can choose $n_1 < n_2 < \cdots$ such that $k \bar{P}_{n_k} \leq 2^{-k}$ and $k \bar{P}_{n_k} S(\ens[t]_{n_k}) \leq 2^{-k}$ for all $k \geq 1$. Let $\kappa_N = \sum_{k=1}^{N} k \bar{P}_{n_k}$, which converges to some $\kappa \leq 1$. Let $\ens[z]_N = \sum_{k=1}^{N} w_k \ens[t]_{n_k}$ with $w_k = k \bar{P}_{n_k} / \kappa_N \leq 2^{-k}/\kappa_1$. These are the finite mixtures of a single infinite mixture with coefficients $k \bar{P}_{n_k} / \kappa$. Applying the upper variability bound repeatedly, we have
-	\begin{equation}
-		S(\ens[z]_N) \leq - \sum_{k=1}^{N} w_k \log w_k + \sum_{k=1}^{N} w_k S(\ens[t]_{n_k}) \leq \sum_{k=1}^{N} k w_k + \frac{1}{\kappa_1} \leq \frac{3}{\kappa_1}.
-	\end{equation}
-	The bound on the first term is Gibbs' inequality, which gives $\sum_k w_k \log \frac{w_k}{2^{-k}} \geq 0$ because $\sum_k 2^{-k} \leq 1$. The entropy of $\ens[z]_N$ is therefore bounded above and, by assumption, below. Therefore $\ens[z]_N$ converges to an ensemble $\ens[z]$.
-
-	Third, since $U$ is open, it tolerates a small amount of $\ens[z]$. For $\omega > 0$, let
-	\begin{equation}
-		\ens[y]_N = \tfrac{\omega}{\omega + \kappa_N} \ens_1 + \tfrac{\kappa_N}{\omega + \kappa_N} \ens[z]_N \quad \text{and} \quad \ens[y] = \tfrac{\omega}{\omega + \kappa} \ens_1 + \tfrac{\kappa}{\omega + \kappa} \ens[z].
-	\end{equation}
-	As $\omega \to \infty$, $\ens[y] \to \ens_1 \in U$. We can therefore fix $\omega$ such that $\ens[y] \in U$. Since $\ens[y]_N \to \ens[y]$, we have $\ens[y]_N \in U$ for all $N$ sufficiently large.
-
-	Finally, we write $\ens[m]$ as a finite mixture of elements of $U$. Let $M = n_N$ and $K = \sum_{k=1}^{N} k$. For every $k \leq N$, what is left after the first $n_k$ elements consists of the elements up to $M$ and of what is left after $M$. That is, $\bar{P}_{n_k} \ens[t]_{n_k}$ contributes $p_i \ens_i$ for all $n_k < i \leq M$, and $\bar{P}_M \ens[t]_M$. Therefore $\ens[y]_N$ is the mixture of $\ens_1, \dots, \ens_M$ and $\ens[t]_M$ with coefficients proportional to $\omega$ for $\ens_1$, to $c_i = p_i \sum_{k \leq N, \, n_k < i} k \leq K p_i$ for $\ens_i$ with $2 \leq i \leq M$, and to $K \bar{P}_M$ for $\ens[t]_M$. Since $\ens[m] = \sum_{i=1}^{M} p_i \ens_i + \bar{P}_M \ens[t]_M$, we have
-	\begin{equation}
-		\ens[m] = \tfrac{\omega + \kappa_N}{K} \ens[y]_N + \left(p_1 - \tfrac{\omega}{K}\right) \ens_1 + \sum_{i=2}^{M} \left(p_i - \tfrac{c_i}{K}\right) \ens_i.
-	\end{equation}
-	The coefficients sum to one, and they are all non-negative if $N$ is large enough that $K \geq \omega / p_1$. Therefore $\ens[m]$ is a finite mixture of elements of $U$ and, since $U$ is convex, $\ens[m] \in U$.
-\end{proof}
-
-\begin{remark}
-	To see why the axioms are not enough, let $X = \{x_i\}_{i=1}^{\infty}$ be the pure states of a discrete classical ensemble space and let $\ens[m] = \sum_{i=1}^{\infty} p_i x_i$ with $p_i > 0$ for all $i$ and finite entropy. For example, $p_i = 2^{-i}$. Let $\Ens$ be the set of all finite mixtures of $\ens[m]$ and elements of $X$, with the Shannon entropy. That is, we can prepare each pure state, we have a single procedure that prepares $\ens[m]$, and we can only select among finitely many procedures. As topology, take the one in which ensembles converge if and only if they converge in total variation and their entropy converges.
+	Let $X = \{x_i\}_{i=1}^{\infty}$ be the pure states of a discrete classical ensemble space and let $\ens[m] = \sum_{i=1}^{\infty} p_i x_i$ with $p_i > 0$ for all $i$ and finite Shannon entropy (for example, $p_i = 2^{-i}$). Let $\Ens$ be the set of all finite mixtures of $\ens[m]$ and elements of $X$, equipped with the Shannon entropy $S$ (\ref{pm-es-axiomEntropy}). That is, we can prepare each pure state, we have a single procedure that prepares $\ens[m]$, and we can only select among finitely many procedures. As topology, take the one in which ensembles converge if and only if they converge in total variation and their entropy converges.
 
 	This is an ensemble space. The topology is that of a subspace of $\ell^1 \times \mathbb{R}$, through the map $\ens \mapsto (\ens, S(\ens))$, and is therefore Hausdorff and second countable. The entropy is continuous by construction, and its other properties are those of the Shannon entropy. For the continuity of mixing, let $\eta(u) = -u \log u$ and note that $\eta(u+v) \leq \eta(u) + \eta(v)$ if $u + v \leq 1$. If $\ens[a]_n \to \ens[a]$, $\ens[b]_n \to \ens[b]$ and $\lambda_n \to \lambda$, the terms in the entropy of $\lambda_n \ens[a]_n + \bar{\lambda}_n \ens[b]_n$ converge and are bounded by the corresponding terms for $\lambda_n \ens[a]_n$ and $\bar{\lambda}_n \ens[b]_n$, whose sum is $\eta(\lambda_n) + \eta(\bar{\lambda}_n) + \lambda_n S(\ens[a]_n) + \bar{\lambda}_n S(\ens[b]_n)$, which converges to the sum of its limiting terms. By dominated convergence, the entropy of the mixture converges.
 
-	In this space, $\ens[m]$ is an extreme point. In fact, every element is of the form $\alpha \ens[m] + \sum_i \beta_i x_i$ with finitely many non-zero $\beta_i$. It assigns probability $\alpha p_i$ to all but finitely many $x_i$, so $\alpha$ is determined by the ensemble, and the $\alpha$ of a mixture is the mixture of the $\alpha$. Since $\alpha \leq 1$, and $\alpha = 1$ only for $\ens[m]$, a non-trivial mixture can be equal to $\ens[m]$ only if both components are $\ens[m]$. Now let $U = \Ens \setminus \{\ens[m]\}$. It is open because the space is Hausdorff, and it is convex because $\ens[m]$ is an extreme point. It contains all $x_i$. However, the finite mixtures $\sum_{i=1}^{n} \frac{p_i}{P_n} x_i$ converge to $\ens[m]$ in total variation, and so does their entropy. Therefore the infinite mixture $\sum_{i=1}^{\infty} p_i x_i = \ens[m]$ is not in $U$, and $U$ is not $\sigma$-convex.
-
-	An infinite mixture, then, need not be ``inside'' anything: it can even be an extreme point. What fails is the first condition. The rest of the mixture, $\sum_{i>n} \frac{p_i}{\bar{P}_n} x_i$ with $\bar{P}_n = \sum_{i > n} p_i$, is not in $\Ens$, even though the entropy of its finite mixtures is bounded.
-\end{remark}
+	In this space, $\ens[m]$ is an extreme point. Every element is of the form $\alpha \ens[m] + \sum_i \beta_i x_i$ with finitely many non-zero $\beta_i$. It assigns probability $\alpha p_i$ to all but finitely many $x_i$, so $\alpha$ is determined by the ensemble, and the $\alpha$ of a mixture is the mixture of the $\alpha$. Since $\alpha \leq 1$, and $\alpha = 1$ only for $\ens[m]$, a non-trivial mixture can equal $\ens[m]$ only if both components are $\ens[m]$. Now let $U = \Ens \setminus \{\ens[m]\}$. It is open because the space is Hausdorff, and it is convex because $\ens[m]$ is an extreme point. It contains all $x_i$. However, the finite mixtures $\sum_{i=1}^{n} \frac{p_i}{P_n} x_i$ (with $P_n = \sum_{i=1}^{n} p_i$) converge to $\ens[m]$ in total variation, and so does their entropy. Therefore the infinite mixture $\sum_{i=1}^{\infty} p_i x_i = \ens[m]$ is not in $U$, and $U$ is not $\sigma$-convex.
+\end{proof}
 
 \begin{remark}
-	The entropy is bounded below in discrete classical and quantum ensemble spaces, where it is non-negative, but not in continuous classical ensemble spaces, which are therefore not covered by the proposition. It is not clear whether the lower bound is needed. The converse of the proposition does not hold: a set with a single ensemble is $\sigma$-convex but, if there is any other ensemble, it is not open.
+	What fails in this counterexample is completeness: the tails $\sum_{i>n} \frac{p_i}{\bar{P}_n} x_i$ (with $\bar{P}_n = \sum_{i > n} p_i$) are missing from $\Ens$, so $\ens[m]$ cannot be decomposed into a finite part and a tail. In the standard classical and quantum spaces, convex open sets are $\sigma$-convex; what completeness condition ensures this in general remains open. \draftcomment{For more details on completeness, see \ref{pm-es-ensembleSpaceCompleteness}.} Note also that the converse fails trivially: a singleton $\{\ens\}$ is $\sigma$-convex, yet is not open whenever $\Ens$ has more than one ensemble.
 \end{remark}
 \end{mathSection}
 
